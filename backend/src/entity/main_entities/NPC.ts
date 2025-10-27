@@ -1,0 +1,92 @@
+import { Entity, PrimaryGeneratedColumn, Column, OneToOne, JoinColumn, OneToMany} from "typeorm"
+import { NPC_Speed } from "./NPC_Speed"
+import { NPC_Skills } from "./NPC_Skills"
+import { NPC_Senses } from "./NPC_Senses"
+
+export enum NPCType {
+    HUMANOID = "Humanoid",
+    BEAST = "Beast",
+    UNDEAD = "Undead",
+    DRAGON = "Dragon",
+    ELEMENTAL = "Elemental",
+    FIEND = "Fiend",
+    CELESTIAL = "Celestial",
+    CONSTRUCT = "Construct",
+    MONSTROSITY = "Monstrosity",
+    ABERRATION = "Aberration",
+    PLANT = "Plant",
+    OOZE = "Ooze",
+    OTHER = "Other"
+}
+
+export enum Alignment {
+    LAWFUL_GOOD = "Lawful Good",
+    NEUTRAL_GOOD = "Neutral Good",
+    CHAOTIC_GOOD = "Chaotic Good",
+    LAWFUL_NEUTRAL = "Lawful Neutral",
+    TRUE_NEUTRAL = "True Neutral",
+    CHAOTIC_NEUTRAL = "Chaotic Neutral",
+    LAWFUL_EVIL = "Lawful Evil",
+    NEUTRAL_EVIL = "Neutral Evil",
+    CHAOTIC_EVIL = "Chaotic Evil"
+}
+
+export enum Size {
+    TINY = "Tiny",
+    SMALL = "Small",
+    MEDIUM = "Medium",
+    LARGE = "Large",
+    HUGE = "Huge",
+    GARGANTUAN = "Gargantuan"
+}
+
+@Entity()
+export class NPC {
+    @PrimaryGeneratedColumn("uuid")
+    id: string
+
+    @Column()
+    name: string
+
+    @Column()
+    species: string
+
+    @Column({ type: "enum", enum: NPCType })
+    creatureType: NPCType
+
+    @Column({ default: 1 })
+    challengeRating: number
+
+    @Column({ default: 0 })
+    experiencePoints: number
+
+    @Column({ type: "enum", enum: Alignment })
+    alignment: Alignment
+
+    @Column({ type: "enum", enum: Size, default: Size.MEDIUM })
+    size: Size
+
+    @Column()
+    armorClass: number
+
+    @Column()
+    hitPoints: number
+
+    @Column()
+    hitpointDice: string
+
+    @Column({ type: "uuid" })
+    createdByUserId: string
+
+
+    @OneToOne(() => NPC_Speed, { cascade: true, eager: true })
+    @JoinColumn()
+    speed: NPC_Speed
+
+    @OneToOne(() => NPC_Skills, { cascade: true, eager: true })
+    @JoinColumn()
+    skills: NPC_Skills
+
+    @OneToMany(() => NPC_Senses, senses => senses.npc, { cascade: true })
+    senses: NPC_Senses[]
+}

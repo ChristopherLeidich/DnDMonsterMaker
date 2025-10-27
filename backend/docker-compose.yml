@@ -1,0 +1,68 @@
+services:
+  maindb:
+    image: postgres:15
+    container_name: maindb
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: example
+      POSTGRES_DB: maindb
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d maindb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  userdb:
+    image: mongo:7.0  # Korrekter Image-Name
+    container_name: userdb
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongodb
+      MONGO_INITDB_ROOT_PASSWORD: example
+      MONGO_INITDB_DATABASE: userdb
+    ports:
+      - "27017:27017"
+    volumes:
+      - user_db_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]  # Aktualisierter Healthcheck
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  
+  backend:
+    build: .
+    container_name: backend
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      # PostgreSQL Umgebungsvariablen
+      - MAINDB_HOST=maindb
+      - MAINDB_PORT=5432
+      - MAINDB_USER=postgres
+      - MAINDB_PASSWORD=example
+      - MAINDB_NAME=maindb
+      # MongoDB Umgebungsvariablen
+      - MONGODB_URI=mongodb://mongodb:example@userdb:27017/userdb?authSource=admin
+      - USERDB_HOST=userdb
+      - USERDB_PORT=27017
+      - USERDB_USER=mongodb
+      - USERDB_PASSWORD=example
+      - USERDB_NAME=userdb
+      # JWT
+      - JWT_SECRET=01fdbd8c32d09923d9a7b31d6ccaedeb5c651011ba327418c21a08183532923f
+    depends_on:
+      maindb:
+        condition: service_healthy
+      userdb:
+        condition: service_healthy
+
+volumes:
+  db_data:
+  user_db_data:
