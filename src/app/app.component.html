@@ -1,5 +1,5 @@
 <mat-sidenav-container class="sidenav-container">
-  <mat-sidenav #sidenav mode="side" opened="true" class="sidenav">
+  <mat-sidenav #sidenav mode="side" position="end" opened="true" class="sidenav">
     <mat-toolbar color="primary">
       <button type="button" mat-icon-button (click)="sidenav.toggle()" aria-label="Toggle sidenav">
         <mat-icon>{{ sidenav.opened ? 'menu_open' : 'none' }}</mat-icon>
@@ -10,12 +10,14 @@
       <a mat-list-item class="matlistitem" routerLink="/homepage" (click)="sidenav.close()">
         Home
       </a>
-
+      <a mat-list-item class="matlistitem" routerLink="/add-character">
+        Add
+      </a>
 
     </mat-nav-list>
   </mat-sidenav>
   <mat-sidenav-content class="main-content">
-    <mat-toolbar class="outer-button" color="primary">
+    <mat-toolbar class="outer-button" color="primary" position="end">
       <button type="button" mat-icon-button (click)="sidenav.open()" aria-label="Toggle sidenav"
         [hidden]="sidenav.opened">
         <mat-icon>{{ sidenav.opened ? 'none' : 'menu' }}</mat-icon>

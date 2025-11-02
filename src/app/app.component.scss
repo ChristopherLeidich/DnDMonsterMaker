@@ -8,3 +8,14 @@
     background-color: #424242e1;
     padding: 20px;
 }
+
+.spacer {
+    flex: 1 1 auto;
+}
+
+.outer-button {
+    display: flex;
+    justify-content: flex-end;
+    position: absolute;
+    background: transparent;
+}

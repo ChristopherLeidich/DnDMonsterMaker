@@ -10,7 +10,7 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, MatSidenavModule, MatToolbarModule, MatListModule, MatIconModule, CommonModule, RouterModule, MatDialogModule],
+  imports: [RouterOutlet, MatSidenavModule, MatToolbarModule, MatListModule, MatIconModule, CommonModule, RouterModule, MatDialogModule, MatIconModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
   standalone: true
