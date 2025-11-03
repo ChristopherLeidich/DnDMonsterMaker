@@ -1,5 +1,3 @@
-import { Entity, PrimaryGeneratedColumn, Column } from "typeorm";
-
 export enum DamageType {
     ACID = "Acid",
     BLUDGEONING = "Bludgeoning",
@@ -15,4 +13,3 @@ export enum DamageType {
     SLASHING = "Slashing",
     THUNDER = "Thunder"
 }
-
