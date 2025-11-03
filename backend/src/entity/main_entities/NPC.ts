@@ -54,10 +54,10 @@ export class NPC {
     @Column({ type: "enum", enum: NPCType })
     creatureType: NPCType
 
-    @Column({ default: 1 })
-    challengeRating: number
+    @Column({ default: "0" })
+    challengeRating: string
 
-    @Column({ default: 0 })
+    @Column({ default: 10 })
     experiencePoints: number
 
     @Column({ type: "enum", enum: Alignment })
@@ -70,6 +70,9 @@ export class NPC {
     armorClass: number
 
     @Column()
+    armorClassNote: string
+
+    @Column()
     hitPoints: number
 
     @Column()
@@ -77,7 +80,6 @@ export class NPC {
 
     @Column({ type: "uuid" })
     createdByUserId: string
-
 
     @OneToOne(() => NPC_Speed, { cascade: true, eager: true })
     @JoinColumn()
