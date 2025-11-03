@@ -36,7 +36,8 @@
     "pg": "^8.14.1",
     "postgresql": "^0.0.1",
     "reflect-metadata": "^0.2.2",
-    "typeorm": "^0.3.27"
+    "typeorm": "^0.3.27",
+    "typeorm-seeding": "^1.6.1"
   },
   "scripts": {
     "dev": "ts-node -r dotenv/config src/index.ts",
