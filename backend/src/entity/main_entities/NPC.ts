@@ -41,6 +41,38 @@ export enum Size {
     GARGANTUAN = "Gargantuan"
 }
 
+export enum DamageType {
+    ACID = "Acid",
+    BLUDGEONING = "Bludgeoning",
+    COLD = "Cold",
+    FIRE = "Fire",
+    FORCE = "Force",
+    LIGHTNING = "Lightning",
+    NECROTIC = "Necrotic",
+    PIERCING = "Piercing",
+    POISON = "Poison",
+    PSYCHIC = "Psychic",
+    RADIANT = "Radiant",
+    SLASHING = "Slashing",
+    THUNDER = "Thunder"
+}
+
+export enum Condition {
+    BLINDED = "Blinded",
+    CHARMED = "Charmed",
+    DEAFENED = "Deafened",
+    FRIGHTENED = "Frightened",
+    GRAPPLED = "Grappled",
+    INCAPACITATED = "Incapacitated",
+    INVISIBLE = "Invisible",
+    PARALYZED = "Paralyzed",
+    PETRIFIED = "Petrified",
+    POISONED = "Poisoned",
+    PRONE = "Prone",
+    RESTRAINED = "Restrained",
+    STUNNED = "Stunned",
+    UNCONSCIOUS = "Unconscious"
+}
 @Entity()
 export class NPC {
     @PrimaryGeneratedColumn("uuid")
@@ -78,6 +110,18 @@ export class NPC {
 
     @Column()
     hitpointDice: string
+
+    @Column({ type: "enum", enum: DamageType, array: true })
+    DamageResistances: DamageType[];
+
+    @Column({ type: "enum", enum: DamageType, array: true })
+    DamageImmunities: DamageType[];
+
+    @Column({ type: "enum", enum: DamageType, array: true })
+    DamageVulnerabilities: DamageType[];
+
+    @Column({ type: "enum", enum: Condition, array: true })
+    Conditions: Condition[];
 
     @Column({ type: "uuid" })
     createdByUserId: string
