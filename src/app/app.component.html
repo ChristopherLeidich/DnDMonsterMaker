@@ -4,13 +4,13 @@
       <button type="button" mat-icon-button (click)="sidenav.toggle()" aria-label="Toggle sidenav">
         <mat-icon>{{ sidenav.opened ? 'menu_open' : 'none' }}</mat-icon>
       </button>
-      <span>Monstermaker</span>
+      <span id="sidenav_title">Monstermaker</span>
     </mat-toolbar>
     <mat-nav-list>
       <a mat-list-item class="matlistitem" routerLink="/homepage" (click)="sidenav.close()">
         Home
       </a>
-      <a mat-list-item class="matlistitem" routerLink="/add-character">
+      <a mat-list-item class="matlistitem" routerLink="/add-character" (click)="sidenav.close()">
         Add
       </a>
 
