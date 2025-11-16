@@ -13,10 +13,10 @@ export class UserDataService {
 
 
     getUserData() {
-      this.http.get<{ user_db_time: UserData[] }>('http://localhost:3000/users')
-        .subscribe(response => {
-          this.userDataSignal.set(response.user_db_time); // <-- Array extrahieren!
-      });
+        this.http.get<{ user_db_time: UserData[] }>('http://localhost:3000/users')
+            .subscribe(response => {
+                this.userDataSignal.set(response.user_db_time); // <-- Array extrahieren!
+            });
     }
     addUserData(userData: UserData) {
         this.http.post('http://localhost:3000/users', userData)
@@ -32,8 +32,8 @@ export class UserDataService {
     }
 
     deleteUser(id: number) {
-      this.http.delete(`http://localhost:3000/users/${id}`)
-      .subscribe(() => this.getUserData());
+        this.http.delete(`http://localhost:3000/users/${id}`)
+            .subscribe(() => this.getUserData());
     }
 
     registerUser(name: string, email: string, password: string) {

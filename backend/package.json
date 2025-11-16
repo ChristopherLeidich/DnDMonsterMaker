@@ -39,7 +39,7 @@
     "typeorm": "^0.3.27"
   },
   "scripts": {
-    "dev": "ts-node -r dotenv/config src/index.ts",
+    "dev": "node --loader ts-node/esm -r dotenv/config src/index.ts",
     "build": "tsc",
     "start": "node -r dotenv/config dist/index.js"
   }
