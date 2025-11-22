@@ -6,6 +6,7 @@
       </button>
       <span id="sidenav_title">Monstermaker</span>
     </mat-toolbar>
+
     <mat-nav-list>
       <a mat-list-item class="matlistitem" routerLink="/homepage" (click)="sidenav.close()">
         Home
@@ -15,6 +16,9 @@
       </a>
 
     </mat-nav-list>
+    <div class="profilecard_wrapper">
+      <app-profilecard></app-profilecard>
+    </div>
   </mat-sidenav>
   <mat-sidenav-content class="main-content">
     <mat-toolbar class="outer-button" color="primary" position="end">
