@@ -6,6 +6,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { MatCard } from '@angular/material/card';
+import { MatCard } from '@angular/material/card';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ProfilecardComponent } from './components/profilecard/profilecard.component';
 import { LoginComponent } from './components/login/login.component';
