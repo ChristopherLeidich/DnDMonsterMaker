@@ -34,7 +34,7 @@ export const userController = {
 
       res.json(user);
     } catch (err) {
-        res.status(500).json({ error: 'Failed to fetch user' });
+      res.status(500).json({ error: 'Failed to fetch user' });
     }
   },
 
