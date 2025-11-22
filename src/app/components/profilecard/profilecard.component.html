@@ -1,0 +1,15 @@
+<div id="profile_container">
+    <ng-template #profileTpl let-users>
+        <mat-card>
+            <mat-card-header>
+                <img mat-card-avatar class="profile-image"
+                    [src]="users.profile?.avatarUrl || 'assets/default-avatar.png'">
+                <mat-card-title>{{ users.username }}</mat-card-title>
+            </mat-card-header>
+        </mat-card>
+    </ng-template>
+
+    <ng-container *ngFor="let u of userservices.userData()">
+        <ng-container *ngTemplateOutlet="profileTpl; context: { $implicit: u }"></ng-container>
+    </ng-container>
+</div>
