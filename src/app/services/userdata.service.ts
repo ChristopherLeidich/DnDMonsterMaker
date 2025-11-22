@@ -13,13 +13,13 @@ export class UserDataService {
 
 
     getUserData() {
-        this.http.get<{ user_db_time: UserData[] }>('http://localhost:3000/users')
+        this.http.get<UserData[]>('http://localhost:3000/api/users/all')
             .subscribe(response => {
-                this.userDataSignal.set(response.user_db_time); // <-- Array extrahieren!
+                this.userDataSignal.set(response);
             });
     }
     addUserData(userData: UserData) {
-        this.http.post('http://localhost:3000/users', userData)
+        this.http.post('http://localhost:3000/api/users', userData)
             .subscribe(() => this.getUserData());
     }
     get userData() {
@@ -27,17 +27,17 @@ export class UserDataService {
     }
 
     updateUserData(id: number, userData: Partial<UserData>) {
-        this.http.put(`http://localhost:3000/users/${id}`, userData)
+        this.http.put(`http://localhost:3000/api/users/${id}`, userData)
             .subscribe(() => this.getUserData());
     }
 
     deleteUser(id: number) {
-        this.http.delete(`http://localhost:3000/users/${id}`)
+        this.http.delete(`http://localhost:3000/api/users/${id}`)
             .subscribe(() => this.getUserData());
     }
 
     registerUser(name: string, email: string, password: string) {
-        return this.http.post('http://localhost:3000/register', {
+        return this.http.post('http://localhost:3000/api/register', {
             name,
             email,
             password

@@ -8,16 +8,17 @@
 
         <ng-container matColumnDef="id">
           <th mat-header-cell *matHeaderCellDef>ID</th>
-          <td mat-cell *matCellDef="let user">{{user.id}}
-            <button mat-icon-button class="copy-button" (click)="copyToClipboard(user.id)" title="User ID kopieren">
+          <td mat-cell *matCellDef="let user">{{ user.id || user._id }}
+            <button mat-icon-button class="copy-button" (click)="copyToClipboard(user.id || user._id)"
+              title="User ID kopieren">
               <mat-icon class="copyicon">content_copy</mat-icon>
             </button>
           </td>
         </ng-container>
 
-        <ng-container matColumnDef="name">
-          <th mat-header-cell *matHeaderCellDef>Name</th>
-          <td mat-cell *matCellDef="let user">{{user.name}}</td>
+        <ng-container matColumnDef="username">
+          <th mat-header-cell *matHeaderCellDef>Username</th>
+          <td mat-cell *matCellDef="let user">{{user.username}}</td>
         </ng-container>
 
         <ng-container matColumnDef="email">
@@ -29,38 +30,24 @@
           </td>
         </ng-container>
 
-        <ng-container matColumnDef="is_dm">
-          <th mat-header-cell *matHeaderCellDef> DM Role </th>
-          <td mat-cell *matCellDef="let user"> {{user.is_dm}} </td>
+        <ng-container matColumnDef="role">
+          <th mat-header-cell *matHeaderCellDef> Role </th>
+          <td mat-cell *matCellDef="let user"> {{user.role}} </td>
         </ng-container>
 
-        <ng-container matColumnDef="is_admin">
-          <th mat-header-cell *matHeaderCellDef> Admin Status </th>
-          <td mat-cell *matCellDef="let user"> {{user.is_admin}} </td>
+        <ng-container matColumnDef="bio">
+          <th mat-header-cell *matHeaderCellDef> Bio </th>
+          <td mat-cell *matCellDef="let user"> {{ user.profile?.bio }} </td>
         </ng-container>
 
-        <ng-container matColumnDef="player_list">
-          <th mat-header-cell *matHeaderCellDef>Player List</th>
-          <td mat-cell *matCellDef="let user">
-            <ng-container *ngIf="user.player_list?.length; else noPlayers">
-              <ul>
-                <li *ngFor="let pid of user.player_list">{{ pid }}</li>
-              </ul>
-            </ng-container>
-            <ng-template #noPlayers>-</ng-template>
-          </td>
+        <ng-container matColumnDef="gender">
+          <th mat-header-cell *matHeaderCellDef>Gender</th>
+          <td mat-cell *matCellDef="let user"> {{ user.profile?.gender }} </td>
         </ng-container>
 
-        <ng-container matColumnDef="actions">
-          <th mat-header-cell *matHeaderCellDef>Actions</th>
-          <td mat-cell *matCellDef="let user">
-            <div class="action-buttons">
-              <button mat-flat-button color="primary" [routerLink]="['/edit', user.id]" title="Edit user"><span
-                  class="unicode-icon">✏️</span></button>
-              <button mat-flat-button color="warn" class="deletebutton" *ngIf="!user.is_admin" title="Delete user"><span
-                  class="unicode-icon">×</span></button>
-            </div>
-          </td>
+        <ng-container matColumnDef="avatarURL">
+          <th mat-header-cell *matHeaderCellDef>Avatar</th>
+          <td mat-cell *matCellDef="let user"> {{ user.profile?.avatarUrl || user.avatarURL }} </td>
         </ng-container>
 
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>

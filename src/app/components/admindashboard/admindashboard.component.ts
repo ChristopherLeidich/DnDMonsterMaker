@@ -12,15 +12,15 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { FormsModule } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-/*import { UserDataService } from '../../services/userdata.service';
+import { UserDataService } from '../../services/userdata.service';
 import { UserData } from '../../models/userdata.model';
-import { AuthService } from '../../services/auth/auth.service'; */
+import { AuthService } from '../../services/auth/auth.service';
 import { MatIconModule } from '@angular/material/icon';
 
 
 @Component({
   selector: 'app-admindashboard',
-  imports: [MatTableModule, MatPaginatorModule, MatSnackBarModule, MatButtonModule, MatCardModule, CommonModule, RouterModule, MatFormFieldModule, MatInputModule, FormsModule, MatIconModule],
+  imports: [MatTableModule, MatPaginatorModule, MatSnackBarModule, MatButtonModule, MatCardModule, CommonModule, RouterModule, MatFormFieldModule, MatInputModule, FormsModule, MatIconModule,],
   templateUrl: './admindashboard.component.html',
   styleUrl: './admindashboard.component.scss'
 })
@@ -28,28 +28,28 @@ export class AdmindashboardComponent {
   readonly username = model('');
   readonly password = model('');
   readonly dialog = inject(MatDialog);
-  //userservices = inject(UserDataService)
+  userservices = inject(UserDataService)
   snackBar = inject(MatSnackBarModule);
 
-  displayedColumns: string[] = ['id', 'name', 'email', 'is_dm', 'is_admin', 'player_list', 'actions'];
+  displayedColumns: string[] = ['id', 'username', 'email', 'role', 'bio', 'gender', 'avatarURL'];
 
-  //dataSourceUserData = new MatTableDataSource<UserData>();
+  dataSourceUserData = new MatTableDataSource<UserData>();
 
   totalItems: number = 0;
   pageSize: number = 10;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
-  //userData = this.userservices.userData();
+  userData = this.userservices.userData();
 
 
-  constructor(private _dialog: MatDialog, /*public authService: AuthService*/) {
-    //this.userservices.getUserData();
+  constructor(private _dialog: MatDialog, /* public authService: AuthService */) {
+    this.userservices.getUserData();
 
 
     effect(() => {
-      //const users = this.userservices.userData();
-      //this.dataSourceUserData.data = users;
+      const users = this.userservices.userData();
+      this.dataSourceUserData.data = users;
     });
 
   }
@@ -71,10 +71,10 @@ export class AdmindashboardComponent {
       }
     } */
 
-  /*   onPageChange(event: any) {
-      this.pageSize = event.pageSize;
-      this.dataSourceUserData.paginator = this.paginator;
-    } */
+  onPageChange(event: any) {
+    this.pageSize = event.pageSize;
+    this.dataSourceUserData.paginator = this.paginator;
+  }
 
   /*   ngAfterViewInit() {
       // Ensure the paginator is linked to the dataSource after the view has been initialized
