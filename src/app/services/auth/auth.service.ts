@@ -18,7 +18,7 @@ export class AuthService {
 
   getCurrentUser() {
     const token = localStorage.getItem('token');
-    return this.http.get<{ username: string, email: string, profile: any }>('http://localhost:3000/users/:id', {
+    return this.http.get<{ username: string, email: string, profile: any }>('http://localhost:3000/users/me', {
       headers: { Authorization: `Bearer ${token}` }
     });
   }
@@ -43,10 +43,6 @@ export class AuthService {
 
   isAuthenticated(): boolean {
     return this.isLoggedIn || !!localStorage.getItem('token');
-  }
-
-  isAdmin(): boolean {
-    return localStorage.getItem('isAdmin') === 'true';
   }
 
 }
