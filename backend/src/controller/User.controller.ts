@@ -8,9 +8,9 @@ const JWT_SECRET = process.env['JWT_SECRET'] || 'your-secret-key';
 export const userController = {
   async create(req: Request, res: Response) {
     try {
-      const { username, email, password } = req.body;
-      const user = new User({ username, email, password });
-      await user.save();
+      const { username, email, password, profile } = req.body;
+      const user = new User({ username, email, password, profile });
+      await user.save(); // pre('save') hasht Passwort
       const out = user.toObject();
       if (out?.password) {
         delete out.password;
@@ -82,11 +82,12 @@ export const userController = {
       const user = await User.findById(id);
       if (!user) return res.status(404).json({ error: 'Not found' });
 
-      const { username, email, password } = req.body;
+      const { username, email, password, profile } = req.body;
 
       if (username) user.username = username;
       if (email) user.email = email;
       if (password) user.password = password;
+      if (profile) user.profile = profile;
 
       await user.save();
 
@@ -106,7 +107,7 @@ export const userController = {
       const { id } = req.params;
       const user = await User.findById(id);
       if (!user) return res.status(404).json({ error: 'Not found' });
-      
+
       const { profile } = req.body;
 
       if (!user.profile) {

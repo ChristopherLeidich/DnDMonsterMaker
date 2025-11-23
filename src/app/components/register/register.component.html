@@ -1,6 +1,6 @@
-<h2 mat-dialog-title>Create a new Account</h2>
-
+<h1 mat-dialog-title>Register</h1>
 <mat-dialog-content>
+  <h3>Create a new Account</h3>
   <mat-form-field appearance="fill">
     <mat-label>Username</mat-label>
     <input matInput [(ngModel)]="username" name="username" required />
@@ -17,7 +17,7 @@
       type="email" />
     <mat-error *ngIf="errorMessage()">{{ errorMessage() }}</mat-error>
   </mat-form-field>
-
+  <h3>Profile Information</h3>
   <mat-form-field appearance="fill">
     <mat-label>Gender</mat-label>
     <input matInput [(ngModel)]="gender" name="gender" required />
