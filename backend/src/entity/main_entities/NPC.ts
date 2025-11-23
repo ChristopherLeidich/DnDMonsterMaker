@@ -75,6 +75,15 @@ export enum Condition {
     STUNNED = "Stunned",
     UNCONSCIOUS = "Unconscious"
 }
+
+export enum Attributes{
+    STRENGTH = "Strength",
+    DEXTERITY = "Dexterity",
+    CONSTITUTION = "Constitution",
+    INTELLIGENCE = "Intelligence",
+    WISDOM = "Wisdom",
+    CHARISMA = "Charisma"
+}
 @Entity()
 export class NPC {
     @PrimaryGeneratedColumn("uuid")
@@ -136,6 +145,15 @@ export class NPC {
 
     @Column({ default: 2})
     proficiencyBonus: number
+
+    @Column({ type: "enum", enum: Attributes, nullable: true })
+    SpellcastingAbility: Attributes
+
+    @Column({ nullable: true })
+    SpellSaveDC: number
+
+    @Column({ nullable: true })
+    SpellAttackBonus: number
 
     @Column({ type: "uuid" })
     createdByUserId: string
