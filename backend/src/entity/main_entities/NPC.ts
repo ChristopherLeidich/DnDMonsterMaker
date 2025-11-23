@@ -4,6 +4,7 @@ import { NPC_Skills } from "./NPC_Skills"
 import { NPC_Senses } from "./NPC_Senses"
 import { NPCAttributes } from "./NPC_Attributes"
 import { NPC_Traits } from "./NPC_Traits"
+import { NPC_Actions } from "./NPC_Actions"
 
 export enum NPCType {
     HUMANOID = "Humanoid",
@@ -156,4 +157,7 @@ export class NPC {
 
     @OneToMany(() => NPC_Traits, traits => traits.npc, { cascade: true })
     traits: NPC_Traits[]
+
+    @OneToMany(() => NPC_Actions, actions => actions.npc, { cascade: true })
+    actions: NPC_Actions[]
 }
