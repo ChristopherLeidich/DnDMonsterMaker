@@ -5,6 +5,7 @@ import { NPC_Senses } from "./NPC_Senses"
 import { NPCAttributes } from "./NPC_Attributes"
 import { NPC_Traits } from "./NPC_Traits"
 import { NPC_Actions } from "./NPC_Actions"
+import { NPC_Legendary_Actions } from "./NPC_Legendary"
 
 export enum NPCType {
     HUMANOID = "Humanoid",
@@ -155,6 +156,9 @@ export class NPC {
     @Column({ nullable: true })
     SpellAttackBonus: number
 
+    @Column({ type: "text", nullable: true, default: "Can take 3 Legendary Actions, choosing from the options below. Only one legendary action can be used at a time, and only at the end of another creature's turn. Spent legendary actions are regained at the start of each turn." })
+    LegendaryDescription: string
+
     @Column({ type: "uuid" })
     createdByUserId: string
 
@@ -178,4 +182,7 @@ export class NPC {
 
     @OneToMany(() => NPC_Actions, actions => actions.npc, { cascade: true })
     actions: NPC_Actions[]
+
+    @OneToMany(() => NPC_Legendary_Actions, legendaryActions => legendaryActions.npc, { cascade: true })
+    legendaryActions: NPC_Legendary_Actions[]
 }
