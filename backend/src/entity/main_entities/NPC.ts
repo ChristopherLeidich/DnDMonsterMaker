@@ -121,7 +121,7 @@ export class NPC {
     DamageVulnerabilities: DamageType[];
 
     @Column({ type: "enum", enum: Condition, array: true })
-    Conditions: Condition[];
+    ConditionImmunities: Condition[];
 
     @Column({ type: "uuid" })
     createdByUserId: string

@@ -3,8 +3,8 @@ import { ProficiencieLevel } from "./NPC_Skills";
 
 @Entity()
 export class NPCAttributes {
-    @PrimaryGeneratedColumn()
-    id: number;
+    @PrimaryGeneratedColumn("uuid")
+    id: string;
 
     @Column()
     strength: number;

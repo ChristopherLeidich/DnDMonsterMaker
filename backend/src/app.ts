@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import { userRoutes } from "./router/User.routes";
+import { npcRoutes } from "./router/NPC.routes";
 
 export function createApp() {
     const app = express();
@@ -13,6 +14,7 @@ export function createApp() {
     app.use(express.json());
 
     app.use("/api/users", userRoutes);
+    app.use("/api/npcs", npcRoutes);
 
     app.get("/health", (_req, res) => {
         res.json({ status: "ok", timestamp: new Date().toISOString() });

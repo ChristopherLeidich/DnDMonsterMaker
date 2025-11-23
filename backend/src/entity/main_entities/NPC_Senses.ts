@@ -8,7 +8,7 @@ export enum Senses {
     TRUESIGHT = "Truesight"
 }
 
-enum units {
+export enum units {
     FT = "ft",
     M = "m"
 }
@@ -21,7 +21,7 @@ export class NPC_Senses {
     @Column({ type: "enum", enum: Senses })
     type: Senses
 
-    @Column()
+    @Column({ default: 0 })
     range: number
 
     @Column({ type: "enum", enum: units })

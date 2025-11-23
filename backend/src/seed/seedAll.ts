@@ -1,5 +1,6 @@
 import { User, UserRole } from "../entity/user_entities/User";
 import { faker } from "@faker-js/faker";
+import { seedNPCs } from "./seedNPCs";
 
 export async function seedAll() {
   try {
@@ -27,6 +28,7 @@ export async function seedAll() {
     } else {
       console.log("ℹ️ Test user already exists");
     }
+    await seedNPCs(faker);
   } catch (err) {
     console.error("Seeding error:", err);
   }

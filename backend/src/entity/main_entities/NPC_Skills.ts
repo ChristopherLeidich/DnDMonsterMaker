@@ -23,7 +23,7 @@ export class NPC_Skills {
 
     // Strength
 
-    @Column()
+    @Column({default: 0})
     athletics: number
 
     @Column({ type: "enum", enum: Attributes, default: Attributes.STRENGTH })
@@ -34,7 +34,7 @@ export class NPC_Skills {
 
     // Dexterity
 
-    @Column()
+    @Column({default: 0})
     acrobatics: number
 
     @Column({ type: "enum", enum: Attributes, default: Attributes.DEXTERITY })
@@ -43,7 +43,7 @@ export class NPC_Skills {
     @Column({ type: "enum", enum: ProficiencieLevel, default: ProficiencieLevel.UNTRAINED })
     acrobaticsProficiencie: ProficiencieLevel
 
-    @Column()
+    @Column({default: 0})
     sleightOfHand: number
 
     @Column({ type: "enum", enum: Attributes, default: Attributes.DEXTERITY })
@@ -56,7 +56,7 @@ export class NPC_Skills {
 
     // Intelligence
 
-    @Column()
+    @Column({default: 0})
     arcana: number
 
     @Column({ type: "enum", enum: Attributes, default: Attributes.INTELLIGENCE })
@@ -65,7 +65,7 @@ export class NPC_Skills {
     @Column({ type: "enum", enum: ProficiencieLevel, default: ProficiencieLevel.UNTRAINED })
     arcanaProficiencie: ProficiencieLevel
 
-    @Column()
+    @Column({default: 0})
     history: number
 
     @Column({ type: "enum", enum: Attributes, default: Attributes.INTELLIGENCE })
@@ -74,7 +74,7 @@ export class NPC_Skills {
     @Column({ type: "enum", enum: ProficiencieLevel, default: ProficiencieLevel.UNTRAINED })
     historyProficiencie: ProficiencieLevel
 
-    @Column()
+    @Column({default: 0})
     investigation: number
 
     @Column({ type: "enum", enum: Attributes, default: Attributes.INTELLIGENCE })   
@@ -83,7 +83,7 @@ export class NPC_Skills {
     @Column({ type: "enum", enum: ProficiencieLevel, default: ProficiencieLevel.UNTRAINED })
     investigationProficiencie: ProficiencieLevel
 
-    @Column()
+    @Column({default: 0})
     nature: number
 
     @Column({ type: "enum", enum: Attributes, default: Attributes.INTELLIGENCE })
@@ -92,7 +92,7 @@ export class NPC_Skills {
     @Column({ type: "enum", enum: ProficiencieLevel, default: ProficiencieLevel.UNTRAINED })
     natureProficiencie: ProficiencieLevel
 
-    @Column()
+    @Column({default: 0})
     religion: number
 
     @Column({ type: "enum", enum: Attributes, default: Attributes.INTELLIGENCE })
@@ -103,7 +103,7 @@ export class NPC_Skills {
 
     // Wisdom
 
-    @Column()
+    @Column({default: 0})
     animalHandling: number
 
     @Column({ type: "enum", enum: Attributes, default: Attributes.WISDOM })
@@ -112,7 +112,7 @@ export class NPC_Skills {
     @Column({ type: "enum", enum: ProficiencieLevel, default: ProficiencieLevel.UNTRAINED })
     animalHandlingProficiencie: ProficiencieLevel
 
-    @Column()
+    @Column({default: 0})
     insight: number
 
     @Column({ type: "enum", enum: Attributes, default: Attributes.WISDOM })
@@ -121,7 +121,7 @@ export class NPC_Skills {
     @Column({ type: "enum", enum: ProficiencieLevel, default: ProficiencieLevel.UNTRAINED })
     insightProficiencie: ProficiencieLevel
 
-    @Column()
+    @Column({default: 0})
     medicine: number
 
     @Column({ type: "enum", enum: Attributes, default: Attributes.WISDOM })
@@ -130,7 +130,7 @@ export class NPC_Skills {
     @Column({ type: "enum", enum: ProficiencieLevel, default: ProficiencieLevel.UNTRAINED })
     medicineProficiencie: ProficiencieLevel
 
-    @Column()
+    @Column({default: 0})
     perception: number
 
     @Column({ type: "enum", enum: Attributes, default: Attributes.WISDOM })
@@ -139,7 +139,7 @@ export class NPC_Skills {
     @Column({ type: "enum", enum: ProficiencieLevel, default: ProficiencieLevel.UNTRAINED })
     perceptionProficiencie: ProficiencieLevel
 
-    @Column()
+    @Column({default: 0})
     survival: number
 
     @Column({ type: "enum", enum: Attributes, default: Attributes.WISDOM })
@@ -150,7 +150,7 @@ export class NPC_Skills {
 
     // Charisma
 
-    @Column()
+    @Column({default: 0})
     deception: number
 
     @Column({ type: "enum", enum: Attributes, default: Attributes.CHARISMA })
@@ -159,7 +159,7 @@ export class NPC_Skills {
     @Column({ type: "enum", enum: ProficiencieLevel, default: ProficiencieLevel.UNTRAINED })
     deceptionProficiencie: ProficiencieLevel
 
-    @Column()
+    @Column({default: 0})
     intimidation: number
 
     @Column({ type: "enum", enum: Attributes, default: Attributes.CHARISMA })
@@ -168,7 +168,7 @@ export class NPC_Skills {
     @Column({ type: "enum", enum: ProficiencieLevel, default: ProficiencieLevel.UNTRAINED })
     intimidationProficiencie: ProficiencieLevel
 
-    @Column()
+    @Column({default: 0})
     performance: number
 
     @Column({ type: "enum", enum: Attributes, default: Attributes.CHARISMA })
@@ -177,7 +177,7 @@ export class NPC_Skills {
     @Column({ type: "enum", enum: ProficiencieLevel, default: ProficiencieLevel.UNTRAINED })
     performanceProficiencie: ProficiencieLevel
 
-    @Column()
+    @Column({default: 0})
     persuasion: number
 
     @Column({ type: "enum", enum: Attributes, default: Attributes.CHARISMA })
