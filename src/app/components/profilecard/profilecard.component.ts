@@ -1,5 +1,4 @@
-<<<<<<< HEAD
-import { Component, effect, inject, Input, model } from '@angular/core';
+import { Component, effect, inject, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { UserData, UserProfile } from '../../models/userdata.model';
@@ -13,20 +12,7 @@ import { MatIcon } from "@angular/material/icon";
 
 @Component({
   selector: 'app-profilecard',
-  imports: [CommonModule, MatCardModule, MatButtonModule, MatIcon],
-=======
-import { Component, effect, inject, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { MatCardModule } from '@angular/material/card';
-import { UserData } from '../../models/userdata.model';
-import { UserDataService } from '../../services/userdata.service';
-import { MatTableDataSource } from '@angular/material/table';
-import { MatDialog } from '@angular/material/dialog';
-
-@Component({
-  selector: 'app-profilecard',
   imports: [CommonModule, MatCardModule],
->>>>>>> bec564a (added profile card component and fixed admindashboard)
   templateUrl: './profilecard.component.html',
   styleUrls: ['./profilecard.component.scss']
 })
