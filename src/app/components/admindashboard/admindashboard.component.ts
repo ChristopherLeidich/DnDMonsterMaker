@@ -31,7 +31,7 @@ export class AdmindashboardComponent {
   userservices = inject(UserDataService)
   snackBar = inject(MatSnackBarModule);
 
-  displayedColumns: string[] = ['id', 'username', 'email', 'role', 'bio', 'gender', 'avatarURL'];
+  displayedColumns: string[] = ['id', 'username', 'email', 'role', 'bio', 'gender', 'avatarUrl'];
 
   dataSourceUserData = new MatTableDataSource<UserData>();
 
