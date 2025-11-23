@@ -9,16 +9,16 @@ export class AuthService {
   private isLoggedIn = false;
 
   constructor(private http: HttpClient) { }
-  
 
-  login(name: string, password: string) {
+
+  login(username: string, password: string) {
     // Gib das Observable zurück, NICHT hier abonnieren!
-    return this.http.post<{ token: string }>('http://localhost:3000/login', { name, password });
+    return this.http.post<{ token: string }>('http://localhost:3000/login', { username, password });
   }
 
   getCurrentUser() {
     const token = localStorage.getItem('token');
-    return this.http.get<{ name: string, email: string }>('http://localhost:3000/users/me', {
+    return this.http.get<{ username: string, email: string, profile: any }>('http://localhost:3000/users/:id', {
       headers: { Authorization: `Bearer ${token}` }
     });
   }
@@ -27,8 +27,8 @@ export class AuthService {
     if (response && response.token) {
       localStorage.setItem('token', response.token);
       const decoded: any = jwtDecode(response.token);
-      localStorage.setItem('isAdmin', decoded.is_Admin ? 'true' : 'false');
-      localStorage.setItem('name', decoded.name);
+      localStorage.setItem('role', decoded.role);
+      localStorage.setItem('username', decoded.username);
       this.isLoggedIn = true;
     }
   }
@@ -36,8 +36,8 @@ export class AuthService {
   logout() {
     this.isLoggedIn = false;
     localStorage.removeItem('token');
-    localStorage.removeItem('isAdmin');
-    localStorage.removeItem('name');
+    localStorage.removeItem('role');
+    localStorage.removeItem('username');
     localStorage.clear;
   }
 

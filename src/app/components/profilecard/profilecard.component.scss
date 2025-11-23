@@ -6,6 +6,11 @@
     background: linear-gradient(135deg, #8e7b58, #bda06f);
 }
 
+.profile-header {
+    display: flex;
+    flex-direction: column;
+}
+
 .profile-image {
     width: 60px;
     height: 60px;
@@ -14,4 +19,23 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+}
+
+.profile-header-text {
+    display: inline-block;
+    text-align: left;
+    font-size: small;
+}
+
+.login-button {
+    width: fit-content;
+    margin-left: 20px;
+    font-size: large;
+    padding: 5px 15px;
+}
+
+.icon-and-login {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
