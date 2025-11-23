@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { User } from '../entity/user_entities/User';
-import bcrypt from 'bcryptjs/umd/types';
+import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
@@ -8,8 +8,8 @@ const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
 export const userController = {
   async create(req: Request, res: Response) {
     try {
-      const { username, email, password } = req.body;
-      const user = new User({ username, email, password });
+      const { username, email, password, profile } = req.body;
+      const user = new User({ username, email, password, profile });
       await user.save(); // pre('save') hasht Passwort
       const out = user.toObject();
       delete out?.password;
@@ -80,11 +80,12 @@ export const userController = {
       const user = await User.findById(id);
       if (!user) return res.status(404).json({ error: 'Not found' });
 
-      const { username, email, password } = req.body;
+      const { username, email, password, profile } = req.body;
 
       if (username) user.username = username;
       if (email) user.email = email;
       if (password) user.password = password;
+      if (profile) user.profile = profile;
 
       await user.save();
 
