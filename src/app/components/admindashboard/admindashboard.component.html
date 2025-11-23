@@ -48,11 +48,13 @@
         <ng-container matColumnDef="avatarUrl">
           <th mat-header-cell *matHeaderCellDef>Avatar</th>
           <td mat-cell *matCellDef="let user">
-<<<<<<< HEAD
-            <img class="user-img" [src]="user.profile.avatarUrl" alt="Avatar">
-=======
-            <img class="user-img" [src]="user.profile?.avatarUrl || user.avatarURL" alt="Avatar">
->>>>>>> bec564a (added profile card component and fixed admindashboard)
+            <<<<<<< HEAD <<<<<<< HEAD <img class="user-img" [src]="user.profile.avatarUrl" alt="Avatar">
+              =======
+              <img class="user-img" [src]="user.profile?.avatarUrl || user.avatarURL" alt="Avatar">
+              >>>>>>> bec564a (added profile card component and fixed admindashboard)
+              =======
+              <img class="user-img" [src]="user.avatarUrl" alt="Avatar">
+              >>>>>>> caf6229 (login and register drafts and updated rofile crad functionality)
           </td>
         </ng-container>
 
