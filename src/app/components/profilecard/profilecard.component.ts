@@ -1,4 +1,4 @@
-import { Component, effect, inject, Input } from '@angular/core';
+import { Component, effect, inject, Input, model } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { UserData, UserProfile } from '../../models/userdata.model';
@@ -12,7 +12,7 @@ import { MatIcon } from "@angular/material/icon";
 
 @Component({
   selector: 'app-profilecard',
-  imports: [CommonModule, MatCardModule],
+  imports: [CommonModule, MatCardModule, MatButtonModule, MatIcon],
   templateUrl: './profilecard.component.html',
   styleUrls: ['./profilecard.component.scss']
 })
