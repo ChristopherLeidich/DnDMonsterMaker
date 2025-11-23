@@ -1,1 +1,24 @@
 /* You can add global styles to this file, and also import other style files */
+html,
+body,
+.sidenav-container {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+
+.mat-drawer-inner-container .mdc-list-item__primary-text {
+    color: #ffffff !important;
+}
+
+.cdk-overlay-pane .mat-mdc-dialog-panel {
+    width: 1000px !important;
+    max-width: 1000px !important;
+    height: 700px !important;
+    max-height: 700px !important;
+    padding: 0;
+}
