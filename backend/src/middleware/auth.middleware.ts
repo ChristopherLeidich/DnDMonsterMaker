@@ -7,6 +7,7 @@ const JWT_SECRET = process.env.JWT_SECRET || "dein-geheimer-schlüssel";
 interface JwtPayload {
   id: string;
   username: string;
+  email: string;
   role: UserRole;
 }
 
