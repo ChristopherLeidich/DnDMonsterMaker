@@ -152,7 +152,7 @@ export const userController = {
         { expiresIn: "24h" }
       );
 
-      res.json({ token, user: { id: user.id, username: user.username, role: user.role } });
+      res.json({ token, user: { id: user.id, username: user.username, email: user.email, role: user.role } });
     } catch (err) {
       console.error(err);
       res.status(500).json({ error: "Login fehlgeschlagen" });
