@@ -2,6 +2,7 @@ import { Entity, PrimaryGeneratedColumn, Column, OneToOne, JoinColumn, OneToMany
 import { NPC_Speed } from "./NPC_Speed"
 import { NPC_Skills } from "./NPC_Skills"
 import { NPC_Senses } from "./NPC_Senses"
+import { NPCAttributes } from "./NPC_Attributes"
 
 export enum NPCType {
     HUMANOID = "Humanoid",
@@ -40,6 +41,38 @@ export enum Size {
     GARGANTUAN = "Gargantuan"
 }
 
+export enum DamageType {
+    ACID = "Acid",
+    BLUDGEONING = "Bludgeoning",
+    COLD = "Cold",
+    FIRE = "Fire",
+    FORCE = "Force",
+    LIGHTNING = "Lightning",
+    NECROTIC = "Necrotic",
+    PIERCING = "Piercing",
+    POISON = "Poison",
+    PSYCHIC = "Psychic",
+    RADIANT = "Radiant",
+    SLASHING = "Slashing",
+    THUNDER = "Thunder"
+}
+
+export enum Condition {
+    BLINDED = "Blinded",
+    CHARMED = "Charmed",
+    DEAFENED = "Deafened",
+    FRIGHTENED = "Frightened",
+    GRAPPLED = "Grappled",
+    INCAPACITATED = "Incapacitated",
+    INVISIBLE = "Invisible",
+    PARALYZED = "Paralyzed",
+    PETRIFIED = "Petrified",
+    POISONED = "Poisoned",
+    PRONE = "Prone",
+    RESTRAINED = "Restrained",
+    STUNNED = "Stunned",
+    UNCONSCIOUS = "Unconscious"
+}
 @Entity()
 export class NPC {
     @PrimaryGeneratedColumn("uuid")
@@ -78,8 +111,24 @@ export class NPC {
     @Column()
     hitpointDice: string
 
+    @Column({ type: "enum", enum: DamageType, array: true })
+    DamageResistances: DamageType[];
+
+    @Column({ type: "enum", enum: DamageType, array: true })
+    DamageImmunities: DamageType[];
+
+    @Column({ type: "enum", enum: DamageType, array: true })
+    DamageVulnerabilities: DamageType[];
+
+    @Column({ type: "enum", enum: Condition, array: true })
+    ConditionImmunities: Condition[];
+
     @Column({ type: "uuid" })
     createdByUserId: string
+
+    @OneToOne(() => NPCAttributes, { cascade: true, eager: true })
+    @JoinColumn()
+    attributes: NPCAttributes
 
     @OneToOne(() => NPC_Speed, { cascade: true, eager: true })
     @JoinColumn()
