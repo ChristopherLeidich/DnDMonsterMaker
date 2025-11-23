@@ -60,6 +60,9 @@ export async function seedNPCs(faker: Faker) {
         npc.passiveInvestigation = faker.number.int({ min: 10, max: 20 });
         npc.passiveInsight = faker.number.int({ min: 10, max: 20 });
         npc.proficiencyBonus = faker.number.int({ min: 1, max: 6 });
+        npc.SpellcastingAbility = getRandomEnumValue(Attributes);
+        npc.SpellSaveDC = faker.number.int({ min: 10, max: 20 });
+        npc.SpellAttackBonus = faker.number.int({ min: 1, max: 10 });
         npc.createdByUserId = "00000000-0000-0000-0000-000000000000";
 
     npc.attributes = new NPCAttributes();
