@@ -1,5 +1,9 @@
 import { Request, Response } from 'express';
 import { User } from '../entity/user_entities/User';
+import bcrypt from 'bcryptjs/umd/types';
+import jwt from 'jsonwebtoken';
+
+const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
 
 export const userController = {
   async create(req: Request, res: Response) {
@@ -32,6 +36,24 @@ export const userController = {
 
       if (!user) return res.status(404).json({ error: 'Not found' });
 
+      res.json(user);
+    } catch (err) {
+      res.status(500).json({ error: 'Failed to fetch user' });
+    }
+  },
+
+  async me(req: Request, res: Response) {
+    try {
+      const authHeader = req.headers.authorization;
+      if (!authHeader) {
+        return res.status(401).json({ error: 'No token provided' });
+      }
+      const token = authHeader.split(' ')[1];
+      const decoded: any = jwt.verify(token, JWT_SECRET);
+      const user = await User.findById(decoded.id).select('-password');
+      if (!user) {
+        return res.status(404).json({ error: 'User not found' });
+      }
       res.json(user);
     } catch (err) {
       res.status(500).json({ error: 'Failed to fetch user' });
@@ -99,6 +121,41 @@ export const userController = {
       res.status(204).send();
     } catch (err) {
       res.status(400).json({ error: 'Could not delete user' });
+    }
+  },
+
+  async login(req: Request, res: Response) {
+    try {
+      const { username, password } = req.body;
+
+      if (!username || !password) {
+        return res.status(400).json({ error: "Username und Password erforderlich" });
+      }
+
+      const user = await User.findOne({ where: { username } });
+
+      if (!user) {
+        return res.status(401).json({ error: "Benutzer nicht gefunden" });
+      }
+
+      // Passwort verifizieren
+      const isPasswordValid = await bcrypt.compare(password, user.password);
+
+      if (!isPasswordValid) {
+        return res.status(401).json({ error: "Ungültiges Passwort" });
+      }
+
+      // JWT Token generieren
+      const token = jwt.sign(
+        { id: user.id, username: user.username, role: user.role },
+        JWT_SECRET,
+        { expiresIn: "24h" }
+      );
+
+      res.json({ token, user: { id: user.id, username: user.username, role: user.role } });
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ error: "Login fehlgeschlagen" });
     }
   }
 };
