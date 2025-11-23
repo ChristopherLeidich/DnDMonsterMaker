@@ -18,8 +18,8 @@ export class NPC_Senses {
     @PrimaryGeneratedColumn("uuid")
     id: string
 
-    @Column({ type: "enum", enum: Senses })
-    type: Senses
+    @Column({ type: "varchar" })
+    type: Senses | string
 
     @Column({ default: 0 })
     range: number

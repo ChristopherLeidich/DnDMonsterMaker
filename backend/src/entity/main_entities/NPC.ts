@@ -3,6 +3,7 @@ import { NPC_Speed } from "./NPC_Speed"
 import { NPC_Skills } from "./NPC_Skills"
 import { NPC_Senses } from "./NPC_Senses"
 import { NPCAttributes } from "./NPC_Attributes"
+import { NPC_Traits } from "./NPC_Traits"
 
 export enum NPCType {
     HUMANOID = "Humanoid",
@@ -123,6 +124,18 @@ export class NPC {
     @Column({ type: "enum", enum: Condition, array: true })
     ConditionImmunities: Condition[];
 
+    @Column({ default: 10})
+    passivePerception: number
+
+    @Column({ default: 10})
+    passiveInvestigation: number
+
+    @Column({ default: 10})
+    passiveInsight: number
+
+    @Column({ default: 2})
+    proficiencyBonus: number
+
     @Column({ type: "uuid" })
     createdByUserId: string
 
@@ -140,4 +153,7 @@ export class NPC {
 
     @OneToMany(() => NPC_Senses, senses => senses.npc, { cascade: true })
     senses: NPC_Senses[]
+
+    @OneToMany(() => NPC_Traits, traits => traits.npc, { cascade: true })
+    traits: NPC_Traits[]
 }

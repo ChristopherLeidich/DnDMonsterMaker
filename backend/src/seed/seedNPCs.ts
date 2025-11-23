@@ -4,8 +4,9 @@ import { MovementType, NPC_Speed } from "../entity/main_entities/NPC_Speed";
 import { Attributes, NPC_Skills, ProficiencieLevel } from "../entity/main_entities/NPC_Skills";
 import { MainDataSource } from "../data-source";
 import { Faker } from "@faker-js/faker/.";
-import { NPC_Senses, units } from "../entity/main_entities/NPC_Senses";
+import { NPC_Senses, Senses, units } from "../entity/main_entities/NPC_Senses";
 import { get } from "http";
+import { NPC_Traits } from "../entity/main_entities/NPC_Traits";
 
 enum ArmorNotes {
   NATURAL_ARMOR = "Natural Armor",
@@ -55,6 +56,10 @@ export async function seedNPCs(faker: Faker) {
         npc.DamageImmunities = [getRandomEnumValue(DamageType)];
         npc.DamageVulnerabilities = [getRandomEnumValue(DamageType)];
         npc.ConditionImmunities = [getRandomEnumValue(Condition), getRandomEnumValue(Condition)];
+        npc.passivePerception = faker.number.int({ min: 10, max: 20 });
+        npc.passiveInvestigation = faker.number.int({ min: 10, max: 20 });
+        npc.passiveInsight = faker.number.int({ min: 10, max: 20 });
+        npc.proficiencyBonus = faker.number.int({ min: 1, max: 6 });
         npc.createdByUserId = "00000000-0000-0000-0000-000000000000";
 
     npc.attributes = new NPCAttributes();
@@ -125,7 +130,32 @@ export async function seedNPCs(faker: Faker) {
         npc.skills.perception = 2;
         npc.skills.perceptionAttribute = Attributes.WISDOM;
         npc.skills.perceptionProficiencie = ProficiencieLevel.UNTRAINED;
-    npc.senses = []; // Add senses as needed
+    
+    npc.senses = [];
+      const sense1 = new NPC_Senses();
+          sense1.type = Senses.DARKVISION;
+          sense1.range = 60;
+          sense1.unit = units.FT;
+        npc.senses.push(sense1);
+      
+      const sense2 = new NPC_Senses();
+          sense2.type = Senses.TREMORSENSE;
+          sense2.range = 30;
+          sense2.unit = units.FT;
+        npc.senses.push(sense2);
+        
+      const sense3 = new NPC_Senses();
+          sense3.type = "Keen Smell";
+          sense3.range = 0;
+          sense3.unit = units.FT;
+        npc.senses.push(sense3);
+
+    npc.traits = [];
+      const trait1 = new NPC_Traits();
+        trait1.traitTitle = faker.lorem.words(3);
+        trait1.traitDescription = faker.lorem.words(15);
+      npc.traits.push(trait1);
+
     await npcRepository.save(npc);
     console.log(`✅ NPC ${npc.name} created`);
   } catch (err) {
