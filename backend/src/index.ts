@@ -27,6 +27,7 @@ export async function startServer() {
         app.listen(PORT, () => {
             console.log(`🚀 Server running on http://localhost:${PORT}`);
             console.log(`📚 User API available at http://localhost:${PORT}/api/users`);
+            console.log(`📖 NPC API available at http://localhost:${PORT}/api/npcs/`);
             console.log(`🔍 DebugSetting UserData available at http://localhost:${PORT}/api/users/all`);
             console.log(`💓 Health check at http://localhost:${PORT}/health`);
         });
