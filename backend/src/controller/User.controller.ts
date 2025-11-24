@@ -32,7 +32,8 @@ export const userController = {
 
   async getById(req: Request, res: Response) {
     try {
-      const user = await User.findById(req.params.id).select('-password');
+      const { id } = req.params;
+      const user = await User.findById(id).select('-password');
 
       if (!user) return res.status(404).json({ error: 'Not found' });
 
@@ -62,7 +63,8 @@ export const userController = {
 
   async getProfile(req: Request, res: Response) {
     try {
-      const user = await User.findById(req.params.id).select('-password');
+      const { id } = req.params;
+      const user = await User.findById(id).select('-password');
 
       if (!user) return res.status(404).json({ error: 'Not found' });
 
@@ -74,7 +76,8 @@ export const userController = {
 
   async update(req: Request, res: Response) {
     try {
-      const user = await User.findById(req.params.id);
+      const { id } = req.params;
+      const user = await User.findById(id);
       if (!user) return res.status(404).json({ error: 'Not found' });
 
       const { username, email, password } = req.body;
@@ -96,7 +99,8 @@ export const userController = {
 
   async updateProfile(req: Request, res: Response) {
     try {
-      const user = await User.findById(req.params.id);
+      const { id } = req.params;
+      const user = await User.findById(id);
       if (!user) return res.status(404).json({ error: 'Not found' });
       const { profile } = req.body;
 
@@ -116,7 +120,8 @@ export const userController = {
 
   async remove(req: Request, res: Response) {
     try {
-      const user = await User.findByIdAndDelete(req.params.id);
+      const { id } = req.params;
+      const user = await User.findByIdAndDelete(id);
       if (!user) return res.status(404).json({ error: 'Not found' });
       return res.status(204).send();
     } catch (err) {
