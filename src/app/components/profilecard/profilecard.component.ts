@@ -32,8 +32,8 @@ export class ProfilecardComponent {
       // Derive logged-in state from the public getCurrentUser() method
       this.authService.getCurrentUser().subscribe(user => {
         this.isLoggedIn = !!user;
-        this.currentUser = user ?? null;
-        this.currentUserProfile = user?.profile ?? null;
+        this.currentUser ?? null;
+        this.currentUserProfile ?? null;
       });
     });
   }
