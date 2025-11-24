@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import { Component, effect, inject, Input } from '@angular/core';
+=======
+import { Component, effect, inject, Input, model } from '@angular/core';
+>>>>>>> 2ea476cec796dffba32d546a49b7b6e62494a622
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { UserData, UserProfile } from '../../models/userdata.model';
@@ -12,7 +16,11 @@ import { MatIcon } from "@angular/material/icon";
 
 @Component({
   selector: 'app-profilecard',
+<<<<<<< HEAD
   imports: [CommonModule, MatCardModule],
+=======
+  imports: [CommonModule, MatCardModule, MatButtonModule, MatIcon],
+>>>>>>> 2ea476cec796dffba32d546a49b7b6e62494a622
   templateUrl: './profilecard.component.html',
   styleUrls: ['./profilecard.component.scss']
 })
