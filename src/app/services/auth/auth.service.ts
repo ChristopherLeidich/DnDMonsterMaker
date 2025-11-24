@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { jwtDecode } from 'jwt-decode';
+import { userController } from '../../../../backend/src/controller/User.controller';
 
 @Injectable({
   providedIn: 'root'
@@ -13,12 +14,12 @@ export class AuthService {
 
   login(username: string, password: string) {
     // Gib das Observable zurück, NICHT hier abonnieren!
-    return this.http.post<{ token: string }>('http://localhost:3000/login', { username, password });
+    return this.http.post<{ token: string }>('http://localhost:3000/api/users/login', { username, password });
   }
 
   getCurrentUser() {
     const token = localStorage.getItem('token');
-    return this.http.get<{ username: string, email: string, profile: any }>('http://localhost:3000/users/me', {
+    return this.http.get<{ username: string, email: string, role: string }>('http://localhost:3000/api/users/me', {
       headers: { Authorization: `Bearer ${token}` }
     });
   }
