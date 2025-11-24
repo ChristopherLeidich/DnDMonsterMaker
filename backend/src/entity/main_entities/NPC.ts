@@ -3,6 +3,10 @@ import { NPC_Speed } from "./NPC_Speed"
 import { NPC_Skills } from "./NPC_Skills"
 import { NPC_Senses } from "./NPC_Senses"
 import { NPCAttributes } from "./NPC_Attributes"
+import { NPC_Traits } from "./NPC_Traits"
+import { NPC_Actions } from "./NPC_Actions"
+import { NPC_Legendary_Actions } from "./NPC_Legendary"
+import { NPC_Spells } from "./NPC_Spells"
 
 export enum NPCType {
     HUMANOID = "Humanoid",
@@ -73,6 +77,26 @@ export enum Condition {
     STUNNED = "Stunned",
     UNCONSCIOUS = "Unconscious"
 }
+
+export enum DiceValues {
+    D4 = "d4",
+    D6 = "d6",
+    D8 = "d8",
+    D10 = "d10",
+    D12 = "d12",
+    D20 = "d20",
+    D100 = "d100"
+}
+
+export enum Attributes{
+    STRENGTH = "Strength",
+    DEXTERITY = "Dexterity",
+    CONSTITUTION = "Constitution",
+    INTELLIGENCE = "Intelligence",
+    WISDOM = "Wisdom",
+    CHARISMA = "Charisma"
+}
+
 @Entity()
 export class NPC {
     @PrimaryGeneratedColumn("uuid")
@@ -123,6 +147,39 @@ export class NPC {
     @Column({ type: "enum", enum: Condition, array: true })
     ConditionImmunities: Condition[];
 
+    @Column({ default: 10})
+    passivePerception: number
+
+    @Column({ default: 10})
+    passiveInvestigation: number
+
+    @Column({ default: 10})
+    passiveInsight: number
+
+    @Column({ default: 2})
+    proficiencyBonus: number
+
+    @Column({ type: "boolean", default: false })
+    isSpellcaster: boolean
+
+    @Column({ nullable: true })
+    SpellcasterLevel: number
+
+    @Column({ type: "enum", enum: Attributes, nullable: true })
+    SpellcastingAbility: Attributes
+
+    @Column({ nullable: true })
+    SpellSaveDC: number
+
+    @Column({ nullable: true })
+    SpellAttackBonus: number
+
+    @Column({ type: "boolean", default: false })
+    hasLegendaryActions: boolean
+
+    @Column({ type: "text", nullable: true, default: "Can take 3 Legendary Actions, choosing from the options below. Only one legendary action can be used at a time, and only at the end of another creature's turn. Spent legendary actions are regained at the start of each turn." })
+    LegendaryDescription: string
+
     @Column({ type: "uuid" })
     createdByUserId: string
 
@@ -140,4 +197,16 @@ export class NPC {
 
     @OneToMany(() => NPC_Senses, senses => senses.npc, { cascade: true })
     senses: NPC_Senses[]
+
+    @OneToMany(() => NPC_Traits, traits => traits.npc, { cascade: true })
+    traits: NPC_Traits[]
+
+    @OneToMany(() => NPC_Actions, actions => actions.npc, { cascade: true })
+    actions: NPC_Actions[]
+
+    @OneToMany(() => NPC_Spells, spells => spells.npc, { cascade: true })
+    spells: NPC_Spells[]
+
+    @OneToMany(() => NPC_Legendary_Actions, legendaryActions => legendaryActions.npc, { cascade: true })
+    legendaryActions: NPC_Legendary_Actions[]
 }
