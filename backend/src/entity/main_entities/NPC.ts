@@ -162,6 +162,9 @@ export class NPC {
     @Column({ type: "boolean", default: false })
     isSpellcaster: boolean
 
+    @Column({ nullable: true })
+    SpellcasterLevel: number
+
     @Column({ type: "enum", enum: Attributes, nullable: true })
     SpellcastingAbility: Attributes
 
