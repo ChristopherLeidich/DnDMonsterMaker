@@ -6,6 +6,7 @@ import { NPCAttributes } from "./NPC_Attributes"
 import { NPC_Traits } from "./NPC_Traits"
 import { NPC_Actions } from "./NPC_Actions"
 import { NPC_Legendary_Actions } from "./NPC_Legendary"
+import { NPC_Spells } from "./NPC_Spells"
 
 export enum NPCType {
     HUMANOID = "Humanoid",
@@ -77,6 +78,16 @@ export enum Condition {
     UNCONSCIOUS = "Unconscious"
 }
 
+export enum DiceValues {
+    D4 = "d4",
+    D6 = "d6",
+    D8 = "d8",
+    D10 = "d10",
+    D12 = "d12",
+    D20 = "d20",
+    D100 = "d100"
+}
+
 export enum Attributes{
     STRENGTH = "Strength",
     DEXTERITY = "Dexterity",
@@ -85,6 +96,7 @@ export enum Attributes{
     WISDOM = "Wisdom",
     CHARISMA = "Charisma"
 }
+
 @Entity()
 export class NPC {
     @PrimaryGeneratedColumn("uuid")
@@ -147,6 +159,9 @@ export class NPC {
     @Column({ default: 2})
     proficiencyBonus: number
 
+    @Column({ type: "boolean", default: false })
+    isSpellcaster: boolean
+
     @Column({ type: "enum", enum: Attributes, nullable: true })
     SpellcastingAbility: Attributes
 
@@ -155,6 +170,9 @@ export class NPC {
 
     @Column({ nullable: true })
     SpellAttackBonus: number
+
+    @Column({ type: "boolean", default: false })
+    hasLegendaryActions: boolean
 
     @Column({ type: "text", nullable: true, default: "Can take 3 Legendary Actions, choosing from the options below. Only one legendary action can be used at a time, and only at the end of another creature's turn. Spent legendary actions are regained at the start of each turn." })
     LegendaryDescription: string
@@ -182,6 +200,9 @@ export class NPC {
 
     @OneToMany(() => NPC_Actions, actions => actions.npc, { cascade: true })
     actions: NPC_Actions[]
+
+    @OneToMany(() => NPC_Spells, spells => spells.npc, { cascade: true })
+    spells: NPC_Spells[]
 
     @OneToMany(() => NPC_Legendary_Actions, legendaryActions => legendaryActions.npc, { cascade: true })
     legendaryActions: NPC_Legendary_Actions[]

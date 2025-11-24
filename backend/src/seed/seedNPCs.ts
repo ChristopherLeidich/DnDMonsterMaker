@@ -1,11 +1,10 @@
-import { NPC, NPCType, Alignment, Size, DamageType, Condition } from "../entity/main_entities/NPC";
+import { NPC, NPCType, Alignment, Size, DamageType, Condition, DiceValues } from "../entity/main_entities/NPC";
 import { NPCAttributes } from "../entity/main_entities/NPC_Attributes";
 import { MovementType, NPC_Speed } from "../entity/main_entities/NPC_Speed";
 import { Attributes, NPC_Skills, ProficiencieLevel } from "../entity/main_entities/NPC_Skills";
 import { MainDataSource } from "../data-source";
 import { Faker } from "@faker-js/faker/.";
 import { NPC_Senses, Senses, units } from "../entity/main_entities/NPC_Senses";
-import { get } from "http";
 import { NPC_Traits } from "../entity/main_entities/NPC_Traits";
 
 enum ArmorNotes {
@@ -15,16 +14,6 @@ enum ArmorNotes {
   HEAVY_ARMOR = "Heavy Armor",
   BARK_SKIN = "Bark Skin",
   DRAGON_SCALE = "Dragon Scale"
-}
-
-enum DiceValues {
-    D4 = "d4",
-    D6 = "d6",
-    D8 = "d8",
-    D10 = "d10",
-    D12 = "d12",
-    D20 = "d20",
-    D100 = "d100"
 }
 
 export function getRandomEnumValue<T>(enumObj: T): T[keyof T] {
