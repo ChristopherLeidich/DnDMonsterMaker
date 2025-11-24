@@ -102,7 +102,13 @@ export const userController = {
       const { id } = req.params;
       const user = await User.findById(id);
       if (!user) return res.status(404).json({ error: 'Not found' });
+      
       const { profile } = req.body;
+
+      // Profile initialisieren falls undefined
+      if (!user.profile) {
+        user.profile = {};
+      }
 
       if (profile.bio) user.profile.bio = profile.bio;
       if (profile.gender) user.profile.gender = profile.gender;
