@@ -12,21 +12,21 @@ export const userController = {
       const user = new User({ username, email, password });
       await user.save(); // pre('save') hasht Passwort
       const out = user.toObject();
-      delete out.password;
-      res.status(201).json(out);
+      delete out?.password;
+      return res.status(201).json(out);
     } catch (err) {
       console.error(err);
-      res.status(400).json({ error: 'Could not create user' });
+      return res.status(400).json({ error: 'Could not create user' });
     }
   },
 
   async list(req: Request, res: Response) {
     try {
       const users = await User.find().select('-password');
-      res.json(users);
+      return res.json(users);
     } catch (err) {
       console.error("userController.list error:", err);
-      res.status(500).json({ error: 'Failed to fetch users' });
+      return res.status(500).json({ error: 'Failed to fetch users' });
     }
   },
 
@@ -36,9 +36,9 @@ export const userController = {
 
       if (!user) return res.status(404).json({ error: 'Not found' });
 
-      res.json(user);
+      return res.json(user);
     } catch (err) {
-      res.status(500).json({ error: 'Failed to fetch user' });
+      return res.status(500).json({ error: 'Failed to fetch user' });
     }
   },
 
@@ -66,9 +66,9 @@ export const userController = {
 
       if (!user) return res.status(404).json({ error: 'Not found' });
 
-      res.json(user.profile);
+      return res.json(user.profile);
     } catch (err) {
-      res.status(500).json({ error: 'Failed to fetch profile' });
+      return res.status(500).json({ error: 'Failed to fetch profile' });
     }
   },
 
@@ -86,11 +86,11 @@ export const userController = {
       await user.save();
 
       const out = user.toObject();
-      delete out.password;
+      delete out?.password;
 
-      res.json(out);
+      return res.json(out);
     } catch (err) {
-      res.status(400).json({ error: 'Could not update user' });
+      return res.status(400).json({ error: 'Could not update user' });
     }
   },
 
@@ -107,10 +107,10 @@ export const userController = {
       await user.save();
 
       const out = user.toObject();
-      delete out.password;
-      res.json(out);
+      delete out?.password;
+      return res.json(out);
     } catch (err) {
-      res.status(400).json({ error: 'Could not update profile' });
+      return res.status(400).json({ error: 'Could not update profile' });
     }
   },
 
@@ -118,9 +118,9 @@ export const userController = {
     try {
       const user = await User.findByIdAndDelete(req.params.id);
       if (!user) return res.status(404).json({ error: 'Not found' });
-      res.status(204).send();
+      return res.status(204).send();
     } catch (err) {
-      res.status(400).json({ error: 'Could not delete user' });
+      return res.status(400).json({ error: 'Could not delete user' });
     }
   },
 
@@ -152,10 +152,10 @@ export const userController = {
         { expiresIn: "24h" }
       );
 
-      res.json({ token, user: { id: user.id, username: user.username, email: user.email, role: user.role } });
+      return res.json({ token, user: { id: user.id, username: user.username, email: user.email, role: user.role } });
     } catch (err) {
       console.error(err);
-      res.status(500).json({ error: "Login fehlgeschlagen" });
+      return res.status(500).json({ error: "Login fehlgeschlagen" });
     }
   }
 };
