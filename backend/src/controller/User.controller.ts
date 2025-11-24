@@ -1,18 +1,20 @@
 import { Request, Response } from 'express';
 import { User } from '../entity/user_entities/User';
-import bcrypt from 'bcryptjs/umd/types';
+import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
+const JWT_SECRET = process.env['JWT_SECRET'] || 'your-secret-key';
 
 export const userController = {
   async create(req: Request, res: Response) {
     try {
       const { username, email, password } = req.body;
       const user = new User({ username, email, password });
-      await user.save(); // pre('save') hasht Passwort
+      await user.save();
       const out = user.toObject();
-      delete out?.password;
+      if (out?.password) {
+        delete out.password;
+      }
       return res.status(201).json(out);
     } catch (err) {
       console.error(err);
@@ -89,7 +91,9 @@ export const userController = {
       await user.save();
 
       const out = user.toObject();
-      delete out?.password;
+      if (out?.password) {
+        delete out.password;
+      }
 
       return res.json(out);
     } catch (err) {
@@ -105,19 +109,20 @@ export const userController = {
       
       const { profile } = req.body;
 
-      // Profile initialisieren falls undefined
       if (!user.profile) {
         user.profile = {};
       }
 
-      if (profile.bio) user.profile.bio = profile.bio;
-      if (profile.gender) user.profile.gender = profile.gender;
-      if (profile.avatarUrl) user.profile.avatarUrl = profile.avatarUrl;
+      if (profile?.bio) user.profile.bio = profile.bio;
+      if (profile?.gender) user.profile.gender = profile.gender;
+      if (profile?.avatarUrl) user.profile.avatarUrl = profile.avatarUrl;
 
       await user.save();
 
       const out = user.toObject();
-      delete out?.password;
+      if (out?.password) {
+        delete out.password;
+      }
       return res.json(out);
     } catch (err) {
       return res.status(400).json({ error: 'Could not update profile' });
@@ -143,20 +148,18 @@ export const userController = {
         return res.status(400).json({ error: "Username und Password erforderlich" });
       }
 
-      const user = await User.findOne({ where: { username } });
+      const user = await User.findOne({ username });
 
       if (!user) {
         return res.status(401).json({ error: "Benutzer nicht gefunden" });
       }
 
-      // Passwort verifizieren
       const isPasswordValid = await bcrypt.compare(password, user.password);
 
       if (!isPasswordValid) {
         return res.status(401).json({ error: "Ungültiges Passwort" });
       }
 
-      // JWT Token generieren
       const token = jwt.sign(
         { id: user.id, username: user.username, role: user.role },
         JWT_SECRET,
