@@ -6,6 +6,7 @@ import { MainDataSource } from "../data-source";
 import { Faker } from "@faker-js/faker/.";
 import { NPC_Senses, Senses, units } from "../entity/main_entities/NPC_Senses";
 import { NPC_Traits } from "../entity/main_entities/NPC_Traits";
+import { MagicSchool, NPC_Spells, SpellComponent, SpellLevel } from "../entity/main_entities/NPC_Spells";
 
 enum ArmorNotes {
   NATURAL_ARMOR = "Natural Armor",
@@ -13,7 +14,8 @@ enum ArmorNotes {
   MEDIUM_ARMOR = "Medium Armor",
   HEAVY_ARMOR = "Heavy Armor",
   BARK_SKIN = "Bark Skin",
-  DRAGON_SCALE = "Dragon Scale"
+  DRAGON_SCALE = "Dragon Scale",
+  MAGE_ARMOR = "Mage Armor"
 }
 
 export function getRandomEnumValue<T>(enumObj: T): T[keyof T] {
@@ -150,6 +152,24 @@ export async function seedNPCs(faker: Faker) {
         trait1.traitTitle = faker.lorem.words(3);
         trait1.traitDescription = faker.lorem.words(15);
       npc.traits.push(trait1);
+
+    npc.spells = [];
+      const spell1 = new NPC_Spells();
+        spell1.spellName = faker.lorem.words(2);
+        spell1.spellDescription = faker.lorem.sentences(2);
+        spell1.canbeUpcasted = faker.datatype.boolean();
+        spell1.spellUpcasting = faker.lorem.sentence();
+        spell1.damageDice = faker.number.int({ min: 1, max: 10 }) + faker.helpers.arrayElement(Object.values(DiceValues));
+        spell1.damageType = getRandomEnumValue(DamageType);
+        spell1.spellLevel = getRandomEnumValue(SpellLevel);
+        spell1.spellRange = "60 feet";
+        spell1.spellDuration = "Instantaneous";
+        spell1.spellCastingTime = "1 Action";
+        spell1.spellComponents = [SpellComponent.VERBAL, SpellComponent.SOMATIC, SpellComponent.MATERIAL + " (" + faker.food.ingredient() + ")"];
+        spell1.spellType = getRandomEnumValue(MagicSchool);
+        spell1.spellSaveDC = faker.number.int({ min: 10, max: 20 });
+        spell1.spellAttackBonus = faker.number.int({ min: 1, max: 10 });
+      npc.spells.push(spell1);
 
     await npcRepository.save(npc);
     console.log(`✅ NPC ${npc.name} created`);
