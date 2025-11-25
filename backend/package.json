@@ -43,7 +43,10 @@
     "dev": "node -r ts-node/register -r dotenv/config src/index.ts",
     "build": "tsc",
     "start": "node -r dotenv/config dist/index.js",
+    "dev:verbose": "LOGGING=true ts-node src/index.ts",
+    "dev:silent": "LOGGING=false ts-node src/index.ts",
     "docker:up": "docker-compose up -d",
+    "docker:up:verbose": "docker-compose up -d -e LOGGING=true",
     "docker:down": "docker-compose down",
     "docker:logs": "docker-compose logs -f",
     "docker:rebuild": "docker-compose up -d --build"
