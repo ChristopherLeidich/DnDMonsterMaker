@@ -47,7 +47,7 @@
     "dev:silent": "LOGGING=false ts-node src/index.ts",
     "docker:up": "docker-compose up -d",
     "docker:up:verbose": "docker-compose up -d -e LOGGING=true",
-    "docker:down": "docker-compose down",
+    "docker:down": "docker-compose down -v",
     "docker:logs": "docker-compose logs -f",
     "docker:rebuild": "docker-compose up -d --build"
   }
