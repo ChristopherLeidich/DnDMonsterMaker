@@ -1,9 +1,9 @@
-import "reflect-metadata"
-import { DataSource } from "typeorm"
-import { logger } from "./middleware/logger";
-import mongoose from "mongoose";
 import dotenv from "dotenv";
 dotenv.config();
+
+import "reflect-metadata"
+import { DataSource } from "typeorm"
+import mongoose from "mongoose";
 
 export const MainDataSource = new DataSource({
     type: "postgres",
@@ -32,7 +32,7 @@ export async function connectMongoDB(): Promise<typeof mongoose> {
       ? ENVmongoUri
       : `mongodb://${user}:${password}@${host}:${port}/${dbName}?authSource=admin`;
     
-      logger.info("Connecting to MongoDB at " + mongoUri.replace(/\/\/(.*)@/, "//***:***@"));
+      console.info("Connecting to MongoDB at " + mongoUri.replace(/\/\/(.*)@/, "//***:***@"));
 
     await mongoose.connect(mongoUri);
 
@@ -40,12 +40,12 @@ export async function connectMongoDB(): Promise<typeof mongoose> {
       throw new Error("MongoDB connection not established (readyState=" + mongoose.connection.readyState + ")");
     }
 
-    mongoose.connection.on("error", (err) => logger.error("MongoDB connection error:", err));
-    mongoose.connection.on("disconnected", () => logger.warn("MongoDB disconnected"));
+    mongoose.connection.on("error", (err) => console.error("MongoDB connection error:", err));
+    mongoose.connection.on("disconnected", () => console.warn("MongoDB disconnected"));
     
-    logger.info(`MongoDB Database: ${dbName} connected!`);
+    console.info(`MongoDB Database: ${dbName} connected!`);
   } catch (error) {
-    logger.error("MongoDB connection error:", error);
+    console.error("MongoDB connection error:", error);
     throw error;
   }
   return mongoose;
@@ -53,5 +53,5 @@ export async function connectMongoDB(): Promise<typeof mongoose> {
 
 export async function closeMongoDB(): Promise<void> {
   await mongoose.disconnect();
-  logger.info("MongoDB disconnected (closed)");
+  console.info("MongoDB disconnected (closed)");
 }

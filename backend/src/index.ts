@@ -3,38 +3,37 @@ dotenv.config();
 import { createApp } from "./app";
 import { connectMongoDB, MainDataSource } from "./data-source";
 import { seedAll } from "./seed/seedAll";
-import { logger } from "./middleware/logger";
 
 export async function startServer() {
     try {
         // 1. Datenbanken initialisieren
-        logger.info("Initializing Main Data Source...");
+        console.info("Initializing Main Data Source...");
         await MainDataSource.initialize();
-        logger.info("Main Data Source initialized!");
+        console.info("Main Data Source initialized!");
 
         // 2. MongoDB verbinden (warten bis verbunden)
-        logger.info("Connecting to MongoDB for User data...");
+        console.info("Connecting to MongoDB for User data...");
         await connectMongoDB();
-        logger.info("MongoDB for User data connected!");
+        console.info("MongoDB for User data connected!");
 
-        logger.info("Running seeds...");
+        console.info("Running seeds...");
         await seedAll(); // <-- HIER aufrufen
-        logger.info("✅ Seeding completed");
+        console.info("✅ Seeding completed");
 
         // 3. Server starten
         const app = createApp();
         const PORT = process.env.PORT ? parseInt(process.env.PORT) : 3000;
 
         app.listen(PORT, () => {
-            logger.success(`🚀 Server running on http://localhost:${PORT}`);
-            logger.info(`📚 User API available at http://localhost:${PORT}/api/users`);
-            logger.info(`📖 NPC API available at http://localhost:${PORT}/api/npcs/`);
-            logger.info(`🔍 DebugSetting UserData available at http://localhost:${PORT}/api/users/all`);
-            logger.info(`💓 Health check at http://localhost:${PORT}/health`);
+            console.info(`🚀 Server running on http://localhost:${PORT}`);
+            console.info(`📚 User API available at http://localhost:${PORT}/api/users`);
+            console.info(`📖 NPC API available at http://localhost:${PORT}/api/npcs/`);
+            console.info(`🔍 DebugSetting UserData available at http://localhost:${PORT}/api/users/all`);
+            console.info(`💓 Health check at http://localhost:${PORT}/health`);
         });
 
     } catch (error) {
-        logger.error("Server startup failed:", error);
+        console.error("Server startup failed:", error);
         process.exit(1);
     }
 }
