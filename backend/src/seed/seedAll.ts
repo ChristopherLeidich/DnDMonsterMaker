@@ -1,6 +1,7 @@
 import { User, UserRole } from "../entity/user_entities/User";
 import { faker } from "@faker-js/faker";
 import { seedNPCs } from "./seedNPCs";
+import { logger } from "../middleware/logger";
 
 export async function seedAll() {
   try {
@@ -23,13 +24,13 @@ export async function seedAll() {
         ]
       });
       await testUser.save();
-      console.log("✅ Test user created");
-      console.log(`New User: ${testUser}`);
+      logger.info("✅ Test user created");
+      logger.info(`New User: ${testUser}`);
     } else {
-      console.log("ℹ️ Test user already exists");
+      logger.info("ℹ️ Test user already exists");
     }
     await seedNPCs(faker);
   } catch (err) {
-    console.error("Seeding error:", err);
+    logger.error("Seeding error:", err);
   }
 }

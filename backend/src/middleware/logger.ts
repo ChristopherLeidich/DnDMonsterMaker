@@ -1,20 +1,29 @@
-const LOGGING_ENABLED = process.env.LOGGING === 'true';
+const LOGGING_ENABLED = process.env.LOGGING_ENABLED !== 'false';
 
 export const logger = {
   info: (message: string, data?: any) => {
-    if (LOGGING_ENABLED) console.log(`ℹ️  ${message}`, data || '');
+    console.log(`[DEBUG] LOGGING env: "${process.env.LOGGING}"`); // <-- Temporär
+    if (process.env.LOGGING === 'true') {
+      console.log(`ℹ️  ${message}`, data || '');
+    }
   },
   success: (message: string, data?: any) => {
-    if (LOGGING_ENABLED) console.log(`✅ ${message}`, data || '');
+    if (process.env.LOGGING === 'true') {
+      console.log(`✅ ${message}`, data || '');
+    }
   },
   error: (message: string, error?: any) => {
-    if (LOGGING_ENABLED) console.error(`❌ ${message}`, error || '');
+    if (process.env.LOGGING === 'true') {
+      console.error(`❌ ${message}`, error || '');
+    }
   },
   warn: (message: string, data?: any) => {
-    if (LOGGING_ENABLED) console.warn(`⚠️  ${message}`, data || '');
+    if (process.env.LOGGING === 'true') {
+      console.warn(`⚠️  ${message}`, data || '');
+    }
   },
   debug: (message: string, data?: any) => {
-    if (LOGGING_ENABLED && process.env.DEBUG === 'true') {
+    if (process.env.LOGGING === 'true' && process.env.DEBUG === 'true') {
       console.log(`🐛 ${message}`, data || '');
     }
   }
