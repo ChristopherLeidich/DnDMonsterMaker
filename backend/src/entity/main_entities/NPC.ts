@@ -177,7 +177,7 @@ export class NPC {
     @Column({ type: "boolean", default: false })
     hasLegendaryActions: boolean
 
-    @Column({ type: "text", nullable: true, default: "Can take 3 Legendary Actions, choosing from the options below. Only one legendary action can be used at a time, and only at the end of another creature's turn. Spent legendary actions are regained at the start of each turn." })
+    @Column({ type: "text", nullable: true })
     LegendaryDescription: string
 
     @Column({ type: "uuid" })

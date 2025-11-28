@@ -57,7 +57,7 @@ export async function seedNPCs(faker: Faker) {
         npc.SpellSaveDC = faker.number.int({ min: 10, max: 20 });
         npc.SpellAttackBonus = faker.number.int({ min: 1, max: 10 });
         npc.hasLegendaryActions = faker.datatype.boolean();
-        npc.LegendaryDescription = "Can take " + faker.number.int({ min: 1, max: 6 }) + " Legendary Actions, choosing from the options below. Only one legendary action can be used at a time, and only at the end of another creature's turn. Spent legendary actions are regained at the start of each turn.";
+        npc.LegendaryDescription = `Can take ${faker.number.int({ min: 1, max: 6 })} Legendary Actions, choosing from the options below. Only one legendary action can be used at a time, and only at the end of another creature's turn. Spent legendary actions are regained at the start of each turn.`;
         npc.createdByUserId = "00000000-0000-0000-0000-000000000000";
 
     npc.attributes = new NPCAttributes();
