@@ -12,6 +12,8 @@
     "@types/node": "^22.18.6",
     "@types/passport-jwt": "^4.0.1",
     "@types/passport-local": "^1.0.38",
+    "@types/winston": "^2.4.4",
+    "cross-env": "^10.1.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.2"
   },
@@ -35,13 +37,21 @@
     "passport-jwt": "^4.0.1",
     "passport-local": "^1.0.0",
     "pg": "^8.14.1",
+    "pino": "^10.1.0",
     "postgresql": "^0.0.1",
     "reflect-metadata": "^0.2.2",
-    "typeorm": "^0.3.27"
+    "typeorm": "^0.3.27",
+    "winston": "^3.18.3"
   },
   "scripts": {
     "dev": "node -r ts-node/register -r dotenv/config src/index.ts",
     "build": "tsc",
-    "start": "node -r dotenv/config dist/index.js"
+    "start": "node -r dotenv/config dist/index.js",
+    "dev:verbose": "cross-env LOGGING=true ts-node src/index.ts",
+    "dev:silent": "cross-env LOGGING=false ts-node src/index.ts",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down -v",
+    "docker:logs": "docker-compose logs -f",
+    "docker:rebuild": "docker-compose up -d --build"
   }
 }

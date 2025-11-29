@@ -23,10 +23,10 @@ export async function seedAll() {
         ]
       });
       await testUser.save();
-      console.log("✅ Test user created");
-      console.log(`New User: ${testUser}`);
+      console.info("✅ Test user created");
+      console.info(`New User: ${testUser}`);
     } else {
-      console.log("ℹ️ Test user already exists");
+      console.info("ℹ️ Test user already exists");
     }
     await seedNPCs(faker);
   } catch (err) {

@@ -28,7 +28,7 @@ export async function seedNPCs(faker: Faker) {
     const npcRepository = MainDataSource.getRepository(NPC);
     const existingNPC = await npcRepository.findOne({ where: {} });
     if (existingNPC) {
-      console.log(`ℹ️ NPC ${existingNPC.name} already exists`);
+      console.info(`ℹ️ NPC ${existingNPC.name} already exists`);
       return;
     }
     const npc = new NPC();
@@ -173,7 +173,7 @@ export async function seedNPCs(faker: Faker) {
       npc.spells.push(spell1);
 
     await npcRepository.save(npc);
-    console.log(`✅ NPC ${npc.name} created`);
+    console.info(`✅ NPC ${npc.name} created`);
   } catch (err) {
     console.error("Seeding NPCs error:", err);
   }
