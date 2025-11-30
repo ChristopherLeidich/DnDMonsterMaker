@@ -132,15 +132,19 @@
       <polyline points="0,0 400,2.5 0,5"></polyline>
     </svg>
 
-    <div class="statblock-section" *ngIf="currentNpc.actions && currentNpc.actions.length > 0">
-      <h2 class="section-heading">Actions</h2>
-      <div class="creature-action" *ngFor="let action of currentNpc.actions">
+    <div *ngFor="let actionGroup of getActionsByType()" class="statblock-section">
+      <h2 class="section-heading">{{ actionGroup.type }}</h2>
+      <div class="creature-action" *ngFor="let action of actionGroup.actions">
         <p class="action-content">
           <span class="action-title">{{ action.actionName }}.</span>
           <span class="action-text">{{ action.actionDescription }}</span>
         </p>
       </div>
     </div>
+
+    <svg class="divider-line" height="5" width="100%" *ngIf="currentNpc.hasLegendaryActions && currentNpc.legendaryActions && currentNpc.legendaryActions.length > 0">
+      <polyline points="0,0 400,2.5 0,5"></polyline>
+    </svg>
 
     <div class="statblock-section" *ngIf="currentNpc.hasLegendaryActions && currentNpc.legendaryActions && currentNpc.legendaryActions.length > 0">
       <h2 class="section-heading">Legendary Actions</h2>
