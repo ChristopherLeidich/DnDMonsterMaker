@@ -16,6 +16,7 @@ import { MatInputModule } from '@angular/material/input';
 import { RegisterComponent } from '../register/register.component';
 import { AuthService } from '../../services/auth/auth.service';
 import { Router } from '@angular/router';
+import { UserDataService } from '../../services/userdata.service';
 
 export interface DialogData {
   name: string;
@@ -33,15 +34,17 @@ export interface DialogData {
     MatDialogTitle,
     MatDialogContent,
     MatDialogClose,
-    MatDialogModule
+    MatDialogModule,
   ],
+  providers: [UserDataService]
 })
 
 export class LoginComponent {
   username = '';
   password = '';
+  errorMessage = '';
 
-  constructor(private authService: AuthService, private router: Router) { }
+  constructor(private authService: AuthService, private router: Router, private userDataService: UserDataService) { }
 
   readonly dialogRef = inject(MatDialogRef<LoginComponent>);
   readonly data = inject<DialogData>(MAT_DIALOG_DATA);
@@ -65,19 +68,36 @@ export class LoginComponent {
 
 
   onLogin() {
-    this.authService.login(this.username, this.password).subscribe({
-      next: (response) => {
-        this.authService.handleLoginResponse(response);
-        this.authService.getCurrentUser().subscribe(user => {
-          localStorage.setItem('name', user.username);
-          // Optional: Willkommensnachricht anzeigen
-        });
-        this.dialogRef.close();
-        this.router.navigate(['/dashboard']); // Navigiere zur Startseite oder Dashboard
-      },
-      error: () => {
-        alert('Login fehlgeschlagen!');
-      }
-    });
+    this.errorMessage = '';
+    if (!this.username || !this.password) {
+      this.errorMessage = 'Please enter username and password';
+      return;
+    }
+
+    this.authService.login(this.username, this.password)
+      .subscribe({
+        next: (res) => {
+          if (res?.token) {
+            localStorage.setItem('authToken', res.token);
+            const anyAuth = this.authService as any;
+            if (typeof anyAuth.setToken === 'function') {
+              anyAuth.setToken(res.token);
+            }
+
+            this.dialogRef.close();
+            this.router.navigate(['/homepage']);
+          } else {
+            this.errorMessage = 'Login failed: no token returned';
+          }
+        },
+        error: (err) => {
+          if (err?.status === 401) {
+            this.errorMessage = 'Invalid username or password';
+          } else {
+            this.errorMessage = 'Login failed. Please try again';
+          }
+          console.error('Login error', err);
+        }
+      });
   }
 }

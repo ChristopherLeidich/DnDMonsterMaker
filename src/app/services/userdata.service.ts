@@ -41,9 +41,11 @@ export class UserDataService {
             username,
             email,
             password,
-            gender,
-            bio,
-            avatarUrl
+            profile: { gender, bio, avatarUrl }
         });
+    }
+
+    loginUser(username: string, password: string) {
+        return this.http.post<{ token: string }>('http://localhost:3000/api/users/login', { username, password });
     }
 }
