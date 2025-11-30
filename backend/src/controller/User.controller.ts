@@ -13,7 +13,7 @@ export const userController = {
       await user.save(); // pre('save') hasht Passwort
       const out = user.toObject();
       if (out?.password) {
-        delete out.password;
+        delete (out as any).password;
       }
       return res.status(201).json(out);
     } catch (err) {
@@ -93,7 +93,7 @@ export const userController = {
 
       const out = user.toObject();
       if (out?.password) {
-        delete out.password;
+        delete (out as any).password;
       }
 
       return res.json(out);
@@ -122,7 +122,7 @@ export const userController = {
 
       const out = user.toObject();
       if (out?.password) {
-        delete out.password;
+        delete (out as any).password;
       }
       return res.json(out);
     } catch (err) {

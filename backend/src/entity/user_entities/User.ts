@@ -103,7 +103,7 @@ UserSchema.pre('save', async function (next: any) {
     }
 });
 
-UserSchema.methods.comparePassword = async function (candidatePassword: string): Promise<boolean> {
+UserSchema.methods['comparePassword'] = async function (candidatePassword: string): Promise<boolean> {
     // @ts-ignore
     return bcrypt.compare(candidatePassword, this.password);
 };

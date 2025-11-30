@@ -13,7 +13,7 @@ export class AuthService {
 
 
   login(username: string, password: string) {
-    // Gib das Observable zurück, NICHT hier abonnieren!
+    this.isLoggedIn = true;
     return this.http.post<{ token: string }>('http://localhost:3000/api/users/login', { username, password });
   }
 
