@@ -1,5 +1,4 @@
 import mongoose, { Schema, Document } from 'mongoose';
-import bcrypt from 'bcryptjs';
 import { IsEmail } from "class-validator"
 
 export enum UserRole {
@@ -26,7 +25,6 @@ export interface IUser extends Document {
     role: UserRole;
     profile?: IProfile;
     lists?: IList[];
-    comparePassword(candidatePassword: string): Promise<boolean>;
 }
 
 export const ListSchema: Schema = new Schema<IList>(
@@ -54,7 +52,7 @@ export const ProfileSchema: Schema = new Schema<IProfile>(
     { _id: false }
 );
 
-export const UserSchema: Schema = new Schema<IUser>(
+export const UserSchema: Schema<IUser> = new Schema<IUser>(
     {
         username: {
             type: String,
@@ -89,23 +87,5 @@ export const UserSchema: Schema = new Schema<IUser>(
         timestamps: true
     }
 );
-
-UserSchema.pre('save', async function (next: any) {
-    // Passwort nur bei Änderung hashen
-    if (!this.isModified || !this.isModified('password')) return next();
-    try {
-        const salt = await bcrypt.genSalt(10);
-        // @ts-ignore
-        this.password = bcrypt.hash(this.password, salt);
-        next();
-    } catch (err) {
-        next(err);
-    }
-});
-
-UserSchema.methods.comparePassword = async function (candidatePassword: string): Promise<boolean> {
-    // @ts-ignore
-    return bcrypt.compare(candidatePassword, this.password);
-};
 
 export const User = mongoose.model<IUser>('User', UserSchema);
