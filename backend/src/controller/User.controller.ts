@@ -19,7 +19,7 @@ export const userController = {
       
       const out = user.toObject();
       if (out?.password) {
-        delete out.password;
+        delete (out as any).password;
       }
       return res.status(201).json(out);
     } catch (err) {
@@ -88,7 +88,7 @@ export const userController = {
       const user = await User.findById(id);
       if (!user) return res.status(404).json({ error: 'Not found' });
 
-      const { username, email, password } = req.body;
+      const { username, email, password, profile } = req.body;
 
       if (username) user.username = username;
       if (email) user.email = email;
@@ -101,7 +101,7 @@ export const userController = {
 
       const out = user.toObject();
       if (out?.password) {
-        delete out.password;
+        delete (out as any).password;
       }
 
       return res.json(out);
@@ -116,7 +116,7 @@ export const userController = {
       const { id } = req.params;
       const user = await User.findById(id);
       if (!user) return res.status(404).json({ error: 'Not found' });
-      
+
       const { profile } = req.body;
 
       if (!user.profile) {
@@ -131,7 +131,7 @@ export const userController = {
 
       const out = user.toObject();
       if (out?.password) {
-        delete out.password;
+        delete (out as any).password;
       }
       return res.json(out);
     } catch (err) {

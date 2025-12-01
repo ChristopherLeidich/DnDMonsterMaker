@@ -36,11 +36,14 @@ export class UserDataService {
             .subscribe(() => this.getUserData());
     }
 
-    registerUser(name: string, email: string, password: string) {
-        return this.http.post('http://localhost:3000/api/register', {
-            name,
+    registerUser(username: string, email: string, password: string, gender: string, bio: string, avatarUrl: string) {
+        return this.http.post('http://localhost:3000/api/users/', {
+            username,
             email,
-            password
+            password,
+            gender,
+            bio,
+            avatarUrl
         });
     }
 }

@@ -20,7 +20,7 @@ import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-admindashboard',
-  imports: [MatTableModule, MatPaginatorModule, MatSnackBarModule, MatButtonModule, MatCardModule, CommonModule, RouterModule, MatFormFieldModule, MatInputModule, FormsModule, MatIconModule,],
+  imports: [MatTableModule, MatPaginatorModule, MatSnackBarModule, MatButtonModule, MatCardModule, CommonModule, RouterModule, MatFormFieldModule, MatInputModule, FormsModule, MatIconModule],
   templateUrl: './admindashboard.component.html',
   styleUrl: './admindashboard.component.scss'
 })
@@ -31,7 +31,7 @@ export class AdmindashboardComponent {
   userservices = inject(UserDataService)
   snackBar = inject(MatSnackBarModule);
 
-  displayedColumns: string[] = ['id', 'username', 'email', 'role', 'bio', 'gender', 'avatarURL'];
+  displayedColumns: string[] = ['id', 'username', 'email', 'role', 'bio', 'gender', 'avatarUrl'];
 
   dataSourceUserData = new MatTableDataSource<UserData>();
 
@@ -43,13 +43,14 @@ export class AdmindashboardComponent {
   userData = this.userservices.userData();
 
 
-  constructor(private _dialog: MatDialog, /* public authService: AuthService */) {
+  constructor() {
     this.userservices.getUserData();
 
 
     effect(() => {
       const users = this.userservices.userData();
       this.dataSourceUserData.data = users;
+      this.totalItems = users.length;
     });
 
   }
@@ -76,10 +77,10 @@ export class AdmindashboardComponent {
     this.dataSourceUserData.paginator = this.paginator;
   }
 
-  /*   ngAfterViewInit() {
-      // Ensure the paginator is linked to the dataSource after the view has been initialized
-      this.dataSourceUserData.paginator = this.paginator;
-    } */
+  ngAfterViewInit() {
+    // Ensure the paginator is linked to the dataSource after the view has been initialized
+    this.dataSourceUserData.paginator = this.paginator;
+  }
 
 
   onLogout(): void {
