@@ -9,7 +9,7 @@ export class NPC_Traits {
     @Column({default: "new trait"})
     traitTitle: string
 
-    @Column({default: "describe your trait here"})
+    @Column({type: "text", default: "describe your trait here"})
     traitDescription: string
 
     @ManyToOne(() => NPC, npc => npc.traits)

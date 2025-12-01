@@ -1,12 +1,13 @@
-import { NPC, NPCType, Alignment, Size, DamageType, Condition, DiceValues } from "../entity/main_entities/NPC";
+import { NPC } from "../entity/main_entities/NPC";
 import { NPCAttributes } from "../entity/main_entities/NPC_Attributes";
-import { MovementType, NPC_Speed } from "../entity/main_entities/NPC_Speed";
-import { Attributes, NPC_Skills, ProficiencieLevel } from "../entity/main_entities/NPC_Skills";
+import { NPC_Speed } from "../entity/main_entities/NPC_Speed";
+import { NPC_Skills } from "../entity/main_entities/NPC_Skills";
 import { MainDataSource } from "../data-source";
 import { Faker } from "@faker-js/faker/.";
-import { NPC_Senses, Senses, units } from "../entity/main_entities/NPC_Senses";
+import { NPC_Senses } from "../entity/main_entities/NPC_Senses";
 import { NPC_Traits } from "../entity/main_entities/NPC_Traits";
-import { MagicSchool, NPC_Spells, SpellComponent, SpellLevel } from "../entity/main_entities/NPC_Spells";
+import { NPC_Spells } from "../entity/main_entities/NPC_Spells";
+import { Alignment, Size, DamageType, Condition, NPCType, Attributes, DiceValues, SpellLevel, SpellComponent, MagicSchool, units, MovementType, Senses, ProficiencieLevel } from "../entity/main_entities/utilitys/enum";
 
 enum ArmorNotes {
   NATURAL_ARMOR = "Natural Armor",
@@ -57,7 +58,7 @@ export async function seedNPCs(faker: Faker) {
         npc.SpellSaveDC = faker.number.int({ min: 10, max: 20 });
         npc.SpellAttackBonus = faker.number.int({ min: 1, max: 10 });
         npc.hasLegendaryActions = faker.datatype.boolean();
-        npc.LegendaryDescription = `Can take ${faker.number.int({ min: 1, max: 6 })} Legendary Actions, choosing from the options below. Only one legendary action can be used at a time, and only at the end of another creature's turn. Spent legendary actions are regained at the start of each turn.`;
+        npc.LegendaryCount = faker.number.int({ min: 1, max: 6 });
         npc.createdByUserId = "00000000-0000-0000-0000-000000000000";
 
     npc.attributes = new NPCAttributes();

@@ -1,13 +1,7 @@
 import { Entity, PrimaryGeneratedColumn, Column } from "typeorm"
-import { units } from "./NPC_Senses"
+import { units, MovementType } from "./utilitys/enum"
 
-export enum MovementType {
-    WALK = "Walk",
-    FLY = "Fly",
-    SWIM = "Swim",
-    BURROW = "Burrow",
-    CLIMB = "Climb"
-}
+
 
 @Entity()
 export class NPC_Speed {
