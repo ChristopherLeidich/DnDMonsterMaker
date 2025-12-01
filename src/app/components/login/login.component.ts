@@ -17,6 +17,7 @@ import { RegisterComponent } from '../register/register.component';
 import { AuthService } from '../../services/auth/auth.service';
 import { Router } from '@angular/router';
 import { UserDataService } from '../../services/userdata.service';
+import { finalize, map, tap } from 'rxjs';
 
 export interface DialogData {
   name: string;
@@ -75,28 +76,27 @@ export class LoginComponent {
     }
 
     this.authService.login(this.username, this.password)
+      .pipe(
+        map(res => res?.token ?? null),
+        tap(token => {
+          if (token) {
+            // Make setToken public on the service; the service should be the single place to persist tokens.
+            this.authService.setToken(token);
+          }
+        }),
+        finalize(() => { /* loading = false */ })
+      )
       .subscribe({
-        next: (res) => {
-          if (res?.token) {
-            localStorage.setItem('authToken', res.token);
-            const anyAuth = this.authService as any;
-            if (typeof anyAuth.setToken === 'function') {
-              anyAuth.setToken(res.token);
-            }
-
+        next: token => {
+          if (token) {
             this.dialogRef.close();
             this.router.navigate(['/homepage']);
           } else {
             this.errorMessage = 'Login failed: no token returned';
           }
         },
-        error: (err) => {
-          if (err?.status === 401) {
-            this.errorMessage = 'Invalid username or password';
-          } else {
-            this.errorMessage = 'Login failed. Please try again';
-          }
-          console.error('Login error', err);
+        error: err => {
+          this.errorMessage = err?.status === 401 ? 'Invalid username or password' : 'Login failed. Please try again';
         }
       });
   }
