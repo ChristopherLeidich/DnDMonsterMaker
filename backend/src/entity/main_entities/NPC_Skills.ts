@@ -1,20 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column } from "typeorm"
-
-export enum Attributes {
-    STRENGTH = "Strength",
-    DEXTERITY = "Dexterity",
-    CONSTITUTION = "Constitution",
-    INTELLIGENCE = "Intelligence",
-    WISDOM = "Wisdom",
-    CHARISMA = "Charisma"
-}
-
-export enum ProficiencieLevel {
-    UNTRAINED = "Untrained",
-    HALF_PROFICIENT = "Half Proficient",
-    PROFICIENT = "Proficient",
-    EXPERT = "Expert"
-}
+import { Attributes, ProficiencieLevel } from "./utilitys/enum"
 
 @Entity()
 export class NPC_Skills {

@@ -1,18 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from "typeorm"
-import { DamageType, NPC } from "./NPC"
-
-export enum ActionTypes {
-    BONUS_ACTION = "Bonus Action",
-    REACTION = "Reaction",
-    ACTION = "Action",
-    FREE_ACTION = "Free Action"
-}
-
-export enum AttackTypes {
-    MELEE_WEAPON_ATTACK = "Melee Weapon Attack",
-    RANGED_WEAPON_ATTACK = "Ranged Weapon Attack",
-    COMBAT_ACTION = "Combat Action",
-}
+import { NPC } from "./NPC"
+import { DamageType, ActionTypes, AttackTypes } from "./utilitys/enum"
 
 @Entity()
 export class NPC_Actions {

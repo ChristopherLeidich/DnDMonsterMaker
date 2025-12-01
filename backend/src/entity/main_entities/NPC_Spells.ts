@@ -1,35 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from "typeorm"
-import { DamageType, DiceValues, NPC } from "./NPC"
-
-export enum SpellLevel {
-    CANTRIP = "Cantrip",
-    LEVEL_1 = "1st Level",
-    LEVEL_2 = "2nd Level",
-    LEVEL_3 = "3rd Level",
-    LEVEL_4 = "4th Level",
-    LEVEL_5 = "5th Level",
-    LEVEL_6 = "6th Level",
-    LEVEL_7 = "7th Level",
-    LEVEL_8 = "8th Level",
-    LEVEL_9 = "9th Level"
-}
-
-export enum MagicSchool {
-    ABJURATION = "Abjuration",
-    CONJURATION = "Conjuration",
-    DIVINATION = "Divination",
-    ENCHANTMENT = "Enchantment",
-    EVOCATION = "Evocation",
-    ILLUSION = "Illusion",
-    NECROMANCY = "Necromancy",
-    TRANSMUTATION = "Transmutation"
-}
-
-export enum SpellComponent {
-    VERBAL = "Verbal",
-    SOMATIC = "Somatic",
-    MATERIAL = "Material"
-}
+import { NPC } from "./NPC"
+import { MagicSchool, SpellLevel, DamageType } from "./utilitys/enum"
 
 @Entity()
 export class NPC_Spells {
