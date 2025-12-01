@@ -1,23 +1,29 @@
 import { Request, Response } from 'express';
-import { User } from '../entity/user_entities/User';
-import bcrypt from 'bcryptjs';
+import { User, UserRole } from '../entity/user_entities/User';
+import { userService } from '../services/userService';
 import jwt from 'jsonwebtoken';
+import logger from '../utils/logger';
 
 const JWT_SECRET = process.env['JWT_SECRET'] || 'your-secret-key';
 
 export const userController = {
   async create(req: Request, res: Response) {
     try {
-      const { username, email, password, profile } = req.body;
-      const user = new User({ username, email, password, profile });
-      await user.save(); // pre('save') hasht Passwort
+      const { username, email, password } = req.body;
+      
+      // ✅ Nutze userService zum Hashen
+      const hashedPassword = await userService.hashPassword(password);
+      
+      const user = new User({ username, email, password: hashedPassword });
+      await user.save();
+      
       const out = user.toObject();
       if (out?.password) {
         delete (out as any).password;
       }
       return res.status(201).json(out);
     } catch (err) {
-      console.error(err);
+      logger.error("Create user error:", err);
       return res.status(400).json({ error: 'Could not create user' });
     }
   },
@@ -86,8 +92,10 @@ export const userController = {
 
       if (username) user.username = username;
       if (email) user.email = email;
-      if (password) user.password = password;
-      if (profile) user.profile = profile;
+      if (password) {
+        // ✅ Hash neues Passwort
+        user.password = await userService.hashPassword(password);
+      }
 
       await user.save();
 
@@ -98,6 +106,7 @@ export const userController = {
 
       return res.json(out);
     } catch (err) {
+      logger.error("Update user error:", err);
       return res.status(400).json({ error: 'Could not update user' });
     }
   },
@@ -155,21 +164,30 @@ export const userController = {
         return res.status(401).json({ error: "Benutzer nicht gefunden" });
       }
 
-      const isPasswordValid = await bcrypt.compare(password, user.password);
+      // ✅ Nutze userService zum Vergleichen
+      const isPasswordValid = await userService.comparePassword(password, user.password);
 
       if (!isPasswordValid) {
         return res.status(401).json({ error: "Ungültiges Passwort" });
       }
 
       const token = jwt.sign(
-        { id: user.id, username: user.username, role: user.role },
+        { id: user._id, username: user.username, role: user.role },
         JWT_SECRET,
         { expiresIn: "24h" }
       );
 
-      return res.json({ token, user: { id: user.id, username: user.username, email: user.email, role: user.role } });
+      return res.json({ 
+        token, 
+        user: { 
+          id: user._id, 
+          username: user.username, 
+          email: user.email, 
+          role: user.role 
+        } 
+      });
     } catch (err) {
-      console.error(err);
+      logger.error("Login error:", err);
       return res.status(500).json({ error: "Login fehlgeschlagen" });
     }
   }

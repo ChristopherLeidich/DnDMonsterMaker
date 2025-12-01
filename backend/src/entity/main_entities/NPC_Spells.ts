@@ -1,58 +1,29 @@
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from "typeorm"
-import { DamageType, DiceValues, NPC } from "./NPC"
-
-export enum SpellLevel {
-    CANTRIP = "Cantrip",
-    LEVEL_1 = "1st Level",
-    LEVEL_2 = "2nd Level",
-    LEVEL_3 = "3rd Level",
-    LEVEL_4 = "4th Level",
-    LEVEL_5 = "5th Level",
-    LEVEL_6 = "6th Level",
-    LEVEL_7 = "7th Level",
-    LEVEL_8 = "8th Level",
-    LEVEL_9 = "9th Level"
-}
-
-export enum MagicSchool {
-    ABJURATION = "Abjuration",
-    CONJURATION = "Conjuration",
-    DIVINATION = "Divination",
-    ENCHANTMENT = "Enchantment",
-    EVOCATION = "Evocation",
-    ILLUSION = "Illusion",
-    NECROMANCY = "Necromancy",
-    TRANSMUTATION = "Transmutation"
-}
-
-export enum SpellComponent {
-    VERBAL = "Verbal",
-    SOMATIC = "Somatic",
-    MATERIAL = "Material"
-}
+import { NPC } from "./NPC"
+import { MagicSchool, SpellLevel, DamageType } from "./utilitys/enum"
 
 @Entity()
 export class NPC_Spells {
     @PrimaryGeneratedColumn("uuid")
     id: string
 
-    @Column({ default: "New Spell" })
-    spellName: string
+    @Column({ nullable: true })
+    spellName: string | null
 
     @Column({ type: "enum", enum: MagicSchool, nullable: true })
-    spellType: MagicSchool | null
+    spellType: MagicSchool | null | string
 
-    @Column({ default: "Describe the spell here." })
-    spellDescription: string
+    @Column({ nullable: true })
+    spellDescription: string | null
 
     @Column({ type: "boolean", nullable: true })
     canbeUpcasted: boolean | null
 
-    @Column({ default: "Upcasting description goes here.", nullable: true })
+    @Column({ nullable: true })
     spellUpcasting: string | null
 
-    @Column({ type: "enum", enum: SpellLevel, default: SpellLevel.CANTRIP })
-    spellLevel: SpellLevel
+    @Column({ type: "enum", enum: SpellLevel, nullable: true })
+    spellLevel: SpellLevel | null
 
     @Column({ nullable: true })
     spellRange: string | null

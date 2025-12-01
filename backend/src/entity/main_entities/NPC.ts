@@ -7,95 +7,7 @@ import { NPC_Traits } from "./NPC_Traits"
 import { NPC_Actions } from "./NPC_Actions"
 import { NPC_Legendary_Actions } from "./NPC_Legendary"
 import { NPC_Spells } from "./NPC_Spells"
-
-export enum NPCType {
-    HUMANOID = "Humanoid",
-    BEAST = "Beast",
-    UNDEAD = "Undead",
-    DRAGON = "Dragon",
-    ELEMENTAL = "Elemental",
-    FIEND = "Fiend",
-    CELESTIAL = "Celestial",
-    CONSTRUCT = "Construct",
-    MONSTROSITY = "Monstrosity",
-    ABERRATION = "Aberration",
-    PLANT = "Plant",
-    OOZE = "Ooze",
-    OTHER = "Other"
-}
-
-export enum Alignment {
-    LAWFUL_GOOD = "Lawful Good",
-    NEUTRAL_GOOD = "Neutral Good",
-    CHAOTIC_GOOD = "Chaotic Good",
-    LAWFUL_NEUTRAL = "Lawful Neutral",
-    TRUE_NEUTRAL = "True Neutral",
-    CHAOTIC_NEUTRAL = "Chaotic Neutral",
-    LAWFUL_EVIL = "Lawful Evil",
-    NEUTRAL_EVIL = "Neutral Evil",
-    CHAOTIC_EVIL = "Chaotic Evil"
-}
-
-export enum Size {
-    TINY = "Tiny",
-    SMALL = "Small",
-    MEDIUM = "Medium",
-    LARGE = "Large",
-    HUGE = "Huge",
-    GARGANTUAN = "Gargantuan"
-}
-
-export enum DamageType {
-    ACID = "Acid",
-    BLUDGEONING = "Bludgeoning",
-    COLD = "Cold",
-    FIRE = "Fire",
-    FORCE = "Force",
-    LIGHTNING = "Lightning",
-    NECROTIC = "Necrotic",
-    PIERCING = "Piercing",
-    POISON = "Poison",
-    PSYCHIC = "Psychic",
-    RADIANT = "Radiant",
-    SLASHING = "Slashing",
-    THUNDER = "Thunder"
-}
-
-export enum Condition {
-    BLINDED = "Blinded",
-    CHARMED = "Charmed",
-    DEAFENED = "Deafened",
-    FRIGHTENED = "Frightened",
-    GRAPPLED = "Grappled",
-    INCAPACITATED = "Incapacitated",
-    INVISIBLE = "Invisible",
-    PARALYZED = "Paralyzed",
-    PETRIFIED = "Petrified",
-    POISONED = "Poisoned",
-    PRONE = "Prone",
-    RESTRAINED = "Restrained",
-    STUNNED = "Stunned",
-    UNCONSCIOUS = "Unconscious"
-}
-
-export enum DiceValues {
-    D4 = "d4",
-    D6 = "d6",
-    D8 = "d8",
-    D10 = "d10",
-    D12 = "d12",
-    D20 = "d20",
-    D100 = "d100"
-}
-
-export enum Attributes{
-    STRENGTH = "Strength",
-    DEXTERITY = "Dexterity",
-    CONSTITUTION = "Constitution",
-    INTELLIGENCE = "Intelligence",
-    WISDOM = "Wisdom",
-    CHARISMA = "Charisma"
-}
+import { Alignment, Size, DamageType, Condition, NPCType, Attributes } from "./utilitys/enum"
 
 @Entity()
 export class NPC {
@@ -109,7 +21,7 @@ export class NPC {
     species: string
 
     @Column({ type: "enum", enum: NPCType })
-    creatureType: NPCType
+    creatureType: NPCType | string
 
     @Column({ default: "0" })
     challengeRating: string
@@ -177,8 +89,8 @@ export class NPC {
     @Column({ type: "boolean", default: false })
     hasLegendaryActions: boolean
 
-    @Column({ type: "text", nullable: true })
-    LegendaryDescription: string
+    @Column({ type: "number", nullable: true })
+    LegendaryCount: number
 
     @Column({ type: "uuid" })
     createdByUserId: string

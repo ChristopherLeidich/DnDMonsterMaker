@@ -1,17 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from "typeorm"
 import { NPC } from "./NPC"
-
-export enum Senses {
-    BLINDSIGHT = "Blindsight",
-    DARKVISION = "Darkvision",
-    TREMORSENSE = "Tremorsense",
-    TRUESIGHT = "Truesight"
-}
-
-export enum units {
-    FT = "ft",
-    M = "m"
-}
+import { Senses, units } from "./utilitys/enum"
 
 @Entity()
 export class NPC_Senses {
