@@ -40,7 +40,7 @@ export class NPC_Spells {
     spellName: string
 
     @Column({ type: "enum", enum: MagicSchool, nullable: true })
-    spellType: MagicSchool | null
+    spellType: MagicSchool | null | string
 
     @Column({ default: "Describe the spell here." })
     spellDescription: string

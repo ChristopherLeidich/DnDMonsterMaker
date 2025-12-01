@@ -109,7 +109,7 @@ export class NPC {
     species: string
 
     @Column({ type: "enum", enum: NPCType })
-    creatureType: NPCType
+    creatureType: NPCType | string
 
     @Column({ default: "0" })
     challengeRating: string
