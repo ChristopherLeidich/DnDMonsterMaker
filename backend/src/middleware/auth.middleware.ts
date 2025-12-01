@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from "express";
 import * as jwt from "jsonwebtoken";
 import { UserRole } from "../entity/user_entities/User";
 
-const JWT_SECRET = process.env.JWT_SECRET || "dein-geheimer-schlüssel";
+const JWT_SECRET = process.env.JWT_SECRET;
 
 interface JwtPayload {
   id: string;
