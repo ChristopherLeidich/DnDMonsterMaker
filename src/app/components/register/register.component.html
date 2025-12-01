@@ -1,0 +1,40 @@
+<h1 mat-dialog-title>Register</h1>
+<mat-dialog-content>
+  <h3>Create a new Account</h3>
+  <mat-form-field appearance="fill">
+    <mat-label>Username</mat-label>
+    <input matInput [(ngModel)]="username" name="username" required />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Password</mat-label>
+    <input matInput [(ngModel)]="password" name="password" type="password" required />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Email</mat-label>
+    <input matInput [formControl]="email" placeholder="pat@example.com" (blur)="updateErrorMessage()" required
+      type="email" />
+    <mat-error *ngIf="errorMessage()">{{ errorMessage() }}</mat-error>
+  </mat-form-field>
+  <h3>Profile Information</h3>
+  <mat-form-field appearance="fill">
+    <mat-label>Gender</mat-label>
+    <input matInput [(ngModel)]="gender" name="gender" required />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Bio</mat-label>
+    <textarea matInput [(ngModel)]="bio" name="bio" required></textarea>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Avatar URL</mat-label>
+    <input matInput [(ngModel)]="avatarUrl" name="avatarUrl" required />
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button (click)="register()">Register</button>
+  <button mat-button [mat-dialog-close]="username" cdkFocusInitial>Continue</button>
+</mat-dialog-actions>
