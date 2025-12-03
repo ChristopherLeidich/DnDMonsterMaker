@@ -1,0 +1,64 @@
+<div class="monster-list-container">
+  <div class="list-header">
+    <h1>Monster Collection</h1>
+    <p class="subtitle">Browse all creatures from the bestiary</p>
+  </div>
+
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="loading-spinner"></div>
+    <p>Loading monsters...</p>
+  </div>
+
+  <div class="error-state" *ngIf="errorMessage && !isLoading">
+    <p class="error-message">{{ errorMessage }}</p>
+    <button class="retry-button" (click)="loadAllMonsters()">Retry</button>
+  </div>
+
+  <div class="monsters-grid" *ngIf="!isLoading && !errorMessage">
+    <div 
+      class="monster-card" 
+      *ngFor="let monster of allMonsters"
+      (click)="openMonsterDetail(monster.id)"
+    >
+      <div class="card-header">
+        <h2 class="monster-name">{{ monster.name }}</h2>
+        <span class="challenge-rating">{{ getChallengeRatingDisplay(monster.challengeRating) }}</span>
+      </div>
+
+      <div class="card-body">
+        <div class="monster-info-row">
+          <span class="info-label">Type:</span>
+          <span class="info-value">{{ getMonsterTypeAndSize(monster) }}</span>
+        </div>
+
+        <div class="monster-info-row">
+          <span class="info-label">Alignment:</span>
+          <span class="info-value">{{ monster.alignment }}</span>
+        </div>
+
+        <div class="monster-stats">
+          <div class="stat-box">
+            <span class="stat-label">AC</span>
+            <span class="stat-value">{{ monster.armorClass }}</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">HP</span>
+            <span class="stat-value">{{ monster.hitPoints }}</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">XP</span>
+            <span class="stat-value">{{ monster.experiencePoints }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <span class="view-details">View Details →</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && !errorMessage && allMonsters.length === 0">
+    <p>No monsters found in the bestiary.</p>
+  </div>
+</div>

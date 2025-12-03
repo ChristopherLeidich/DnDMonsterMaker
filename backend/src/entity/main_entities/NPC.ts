@@ -89,7 +89,7 @@ export class NPC {
     @Column({ type: "boolean", default: false })
     hasLegendaryActions: boolean
 
-    @Column({ type: "number", nullable: true })
+    @Column({ type: "int", nullable: true, default: 3 })
     LegendaryCount: number
 
     @Column({ type: "uuid" })

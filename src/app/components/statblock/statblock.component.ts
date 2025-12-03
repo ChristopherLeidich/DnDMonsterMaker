@@ -3,13 +3,15 @@ import { CommonModule } from '@angular/common';
 import { NPC } from '../../models/npc.interfaces';
 import { NpcService } from '../../services/npc.service';
 
-@Component(
-{
-    selector: 'app-statblock',
-    imports: [CommonModule],
-    templateUrl: './statblock.component.html',
-    styleUrl: './statblock.component.scss'
-})
+@Component
+(
+    {
+        selector: 'app-statblock',
+        imports: [CommonModule],
+        templateUrl: './statblock.component.html',
+        styleUrl: './statblock.component.scss'
+    }
+)
 export class StatblockComponent implements OnInit 
 {
     @Input() npcId?: string;
@@ -19,9 +21,7 @@ export class StatblockComponent implements OnInit
     isLoading = true;
     errorMessage = '';
 
-    constructor(private npcService: NpcService) 
-    {
-    }
+    constructor(private npcService: NpcService) {}
 
     ngOnInit(): void 
     {
@@ -42,20 +42,22 @@ export class StatblockComponent implements OnInit
 
     private loadNpcById(npcId: string): void 
     {
-        this.npcService.getNpcById(npcId).subscribe(
-        {
-            next: (npcResponse) => 
+        this.npcService.getNpcById(npcId).subscribe
+        (
             {
-                this.currentNpc = npcResponse;
-                this.isLoading = false;
-            },
-            error: (errorResponse) => 
-            {
-                console.error('Error loading NPC:', errorResponse);
-                this.errorMessage = 'Failed to load monster data';
-                this.isLoading = false;
+                next: (npcResponse) => 
+                {
+                    this.currentNpc = npcResponse;
+                    this.isLoading = false;
+                },
+                error: (errorResponse) => 
+                {
+                    console.error('Error loading NPC:', errorResponse);
+                    this.errorMessage = 'Failed to load monster data';
+                    this.isLoading = false;
+                }
             }
-        });
+        );
     }
 
     getActionsByType(): { type: string; actions: any[] }[] 
@@ -68,28 +70,31 @@ export class StatblockComponent implements OnInit
         const actionTypeOrder = ['Action', 'Bonus Action', 'Reaction', 'Free Action'];
         const groupedActions = new Map<string, any[]>();
 
-        this.currentNpc.actions.forEach(action => 
-        {
-            const typeKey = action.actionType;
-            if (!groupedActions.has(typeKey)) 
+        this.currentNpc.actions.forEach
+        (action => 
             {
-                groupedActions.set(typeKey, []);
+                const typeKey = action.actionType;
+                if (!groupedActions.has(typeKey)) 
+                {
+                    groupedActions.set(typeKey, []);
+                }
+                groupedActions.get(typeKey)?.push(action);
             }
-            groupedActions.get(typeKey)?.push(action);
-        });
+        );
 
         const result: { type: string; actions: any[] }[] = [];
 
-        actionTypeOrder.forEach(type => 
-        {
-            if (groupedActions.has(type)) 
+        actionTypeOrder.forEach
+        (type => 
             {
-                const actionsOfType = groupedActions.get(type) || [];
-                const displayType = type === 'Action' ? 'Actions' : type + 's';
-                result.push({ type: displayType, actions: actionsOfType });
+                if (groupedActions.has(type)) 
+                {
+                    const actionsOfType = groupedActions.get(type) || [];
+                    const displayType = type === 'Action' ? 'Actions' : type + 's';
+                    result.push({ type: displayType, actions: actionsOfType });
+                }
             }
-        });
-
+        );
         return result;
     }
 
@@ -124,7 +129,8 @@ export class StatblockComponent implements OnInit
             hasLegendaryActions: true,
             LegendaryDescription: 'The dragon can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature\'s turn. The dragon regains spent legendary actions at the start of its turn.',
             createdByUserId: 'mock-user',
-            attributes: {
+            attributes: 
+            {
                 id: 'attr-1',
                 strength: 30,
                 strength_modifier: 10,
@@ -151,7 +157,8 @@ export class StatblockComponent implements OnInit
                 charisma_save: 13,
                 charisma_save_proficiency: 'Proficient' as any
             },
-            speed: {
+            speed: 
+            {
                 id: 'speed-1',
                 units: 'ft' as any,
                 walk: 40,
@@ -166,7 +173,8 @@ export class StatblockComponent implements OnInit
                 climbType: 'Climb' as any
             },
             skills: {} as any,
-            senses: [
+            senses: 
+            [
                 {
                     id: 'sense-1',
                     type: 'Blindsight',
@@ -180,7 +188,8 @@ export class StatblockComponent implements OnInit
                     unit: 'ft' as any
                 }
             ],
-            traits: [
+            traits: 
+            [
                 {
                     id: 'trait-1',
                     traitTitle: 'Legendary Resistance (3/Day)',
@@ -192,7 +201,8 @@ export class StatblockComponent implements OnInit
                     traitDescription: 'Each creature of the dragon\'s choice that is within 120 feet of the dragon and aware of it must succeed on a DC 21 Wisdom saving throw or become frightened for 1 minute.'
                 }
             ],
-            actions: [
+            actions: 
+            [
                 {
                     id: 'action-1',
                     actionName: 'Multiattack',
@@ -274,7 +284,8 @@ export class StatblockComponent implements OnInit
                     damageType: null
                 }
             ],
-            spells: [
+            spells: 
+            [
                 {
                     id: 'spell-1',
                     spellName: 'Prestidigitation',
@@ -361,7 +372,8 @@ export class StatblockComponent implements OnInit
                     damageType: 'Fire'
                 }
             ],
-            legendaryActions: [
+            legendaryActions: 
+            [
                 {
                     id: 'legendary-1',
                     actionName: 'Detect',
@@ -453,7 +465,8 @@ export class StatblockComponent implements OnInit
             return [];
         }
 
-        const spellLevelOrder = [
+        const spellLevelOrder = 
+        [
             'Cantrip',
             '1st Level',
             '2nd Level',
@@ -468,39 +481,43 @@ export class StatblockComponent implements OnInit
 
         const groupedSpells = new Map<string, string[]>();
 
-        this.currentNpc.spells.forEach(spell => 
-        {
-            const levelKey = spell.spellLevel;
-            if (!groupedSpells.has(levelKey)) 
+        this.currentNpc.spells.forEach
+        (spell => 
             {
-                groupedSpells.set(levelKey, []);
+                const levelKey = spell.spellLevel;
+                if (!groupedSpells.has(levelKey)) 
+                {
+                    groupedSpells.set(levelKey, []);
+                }
+                groupedSpells.get(levelKey)?.push(spell.spellName);
             }
-            groupedSpells.get(levelKey)?.push(spell.spellName);
-        });
+        );
 
         const result: { label: string; spells: string[] }[] = [];
 
-        spellLevelOrder.forEach(level => 
-        {
-            if (groupedSpells.has(level)) 
+        spellLevelOrder.forEach
+        (level => 
             {
-                const spellNames = groupedSpells.get(level) || [];
-                let label = '';
+                if (groupedSpells.has(level)) 
+                {
+                    const spellNames = groupedSpells.get(level) || [];
+                    let label = '';
 
-                if (level === 'Cantrip') 
-                {
-                    label = 'Cantrips (at will)';
-                } 
-                else 
-                {
-                    const levelNum = parseInt(level.charAt(0));
-                    const slots = this.calculateSpellSlots(levelNum);
-                    label = `${level} (${slots} slot${slots > 1 ? 's' : ''})`;
+                    if (level === 'Cantrip') 
+                    {
+                        label = 'Cantrips (at will)';
+                    } 
+                    else 
+                    {
+                        const levelNum = parseInt(level.charAt(0));
+                        const slots = this.calculateSpellSlots(levelNum);
+                        label = `${level} (${slots} slot${slots > 1 ? 's' : ''})`;
+                    }
+
+                    result.push({ label, spells: spellNames });
                 }
-
-                result.push({ label, spells: spellNames });
             }
-        });
+        );
 
         return result;
     }
@@ -509,7 +526,11 @@ export class StatblockComponent implements OnInit
     {
         const casterLevel = this.currentNpc?.SpellcasterLevel || 1;
         
-        const spellSlotTable: { [key: number]: number[] } = {
+        const spellSlotTable: 
+        {
+            [key: number]: number[]
+        } = 
+        {
             1: [2, 0, 0, 0, 0, 0, 0, 0, 0],
             2: [3, 0, 0, 0, 0, 0, 0, 0, 0],
             3: [4, 2, 0, 0, 0, 0, 0, 0, 0],
