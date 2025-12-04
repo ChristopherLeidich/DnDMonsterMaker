@@ -1,4 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column, OneToOne, JoinColumn, OneToMany} from "typeorm"
+import { Entity, PrimaryGeneratedColumn, Column, OneToOne, JoinColumn, OneToMany } from "typeorm"
 import { NPC_Speed } from "./NPC_Speed"
 import { NPC_Skills } from "./NPC_Skills"
 import { NPC_Senses } from "./NPC_Senses"
@@ -59,16 +59,16 @@ export class NPC {
     @Column({ type: "enum", enum: Condition, array: true })
     ConditionImmunities: Condition[];
 
-    @Column({ default: 10})
+    @Column({ default: 10 })
     passivePerception: number
 
-    @Column({ default: 10})
+    @Column({ default: 10 })
     passiveInvestigation: number
 
-    @Column({ default: 10})
+    @Column({ default: 10 })
     passiveInsight: number
 
-    @Column({ default: 2})
+    @Column({ default: 2 })
     proficiencyBonus: number
 
     @Column({ type: "boolean", default: false })
@@ -89,7 +89,7 @@ export class NPC {
     @Column({ type: "boolean", default: false })
     hasLegendaryActions: boolean
 
-    @Column({ type: "number", nullable: true })
+    @Column({ nullable: true })
     LegendaryCount: number
 
     @Column({ type: "uuid" })

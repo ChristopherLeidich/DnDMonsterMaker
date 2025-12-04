@@ -2,15 +2,21 @@
 <mat-dialog-content>
     <mat-form-field appearance="fill">
         <label>Username</label>
-        <input matInput [(ngModel)]="username" />
+        <input matInput [(ngModel)]="username" [disabled]="loading" />
     </mat-form-field>
     <mat-form-field appearance="fill">
         <label>Password</label>
-        <input matInput [(ngModel)]="password" type="password" />
+        <input matInput [(ngModel)]="password" type="password" [disabled]="loading" />
     </mat-form-field>
+    <div *ngIf="errorMessage" class="login-error" role="alert">
+        {{ errorMessage }}
+    </div>
 </mat-dialog-content>
 <mat-dialog-actions>
-    <button mat-button (click)="openRegister()">Register</button>
-    <button mat-button (click)="onLogin()">Login</button>
-    <button mat-button [mat-dialog-close]="username" cdkFocusInitial>Continue</button>
+    <button mat-button (click)="openRegister()" [disabled]="loading">Register</button>
+    <button mat-button (click)="onLogin()" [disabled]="loading">
+        <span *ngIf="loading">Logging in...</span>
+        <span *ngIf="!loading">Login</span>
+    </button>
+    <button mat-button [mat-dialog-close]="username" cdkFocusInitial [disabled]="loading">Continue</button>
 </mat-dialog-actions>

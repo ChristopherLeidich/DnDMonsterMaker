@@ -17,7 +17,9 @@ import { RegisterComponent } from '../register/register.component';
 import { AuthService } from '../../services/auth/auth.service';
 import { Router } from '@angular/router';
 import { UserDataService } from '../../services/userdata.service';
-import { finalize, map, tap } from 'rxjs';
+import { catchError, EMPTY, finalize, map, tap } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
+import { CommonModule } from '@angular/common';
 
 export interface DialogData {
   name: string;
@@ -36,6 +38,7 @@ export interface DialogData {
     MatDialogContent,
     MatDialogClose,
     MatDialogModule,
+    CommonModule
   ],
   providers: [UserDataService]
 })
@@ -44,6 +47,7 @@ export class LoginComponent {
   username = '';
   password = '';
   errorMessage = '';
+  loading: boolean = false;
 
   constructor(private authService: AuthService, private router: Router, private userDataService: UserDataService) { }
 
@@ -75,28 +79,37 @@ export class LoginComponent {
       return;
     }
 
+    this.loading = true;
     this.authService.login(this.username, this.password)
       .pipe(
-        map(res => res?.token ?? null),
-        tap(token => {
-          if (token) {
-            // Make setToken public on the service; the service should be the single place to persist tokens.
-            this.authService.setToken(token);
-          }
-        }),
-        finalize(() => { /* loading = false */ })
-      )
-      .subscribe({
-        next: token => {
-          if (token) {
-            this.dialogRef.close();
-            this.router.navigate(['/homepage']);
+        map((res: any) => res?.token ?? null),   // adjust type if needed
+        tap(token => { if (token) this.authService.setToken(token); }),
+        catchError((err: HttpErrorResponse) => {
+          // Extract message robustly from different backend shapes
+          const serverMsg =
+            err.error?.message ||       // { message: '...' }
+            err.error?.error ||         // { error: '...' }
+            (typeof err.error === 'string' ? err.error : null); // plain text body
+          // Fallbacks
+          if (serverMsg) {
+            this.errorMessage = serverMsg;
+          } else if (err.status === 0) {
+            this.errorMessage = 'Network error: cannot reach server';
+          } else if (err.status === 401) {
+            this.errorMessage = 'Invalid username or password';
           } else {
-            this.errorMessage = 'Login failed: no token returned';
+            this.errorMessage = `Login failed (${err.status}): ${err.statusText || 'server error'}`;
           }
-        },
-        error: err => {
-          this.errorMessage = err?.status === 401 ? 'Invalid username or password' : 'Login failed. Please try again';
+          return EMPTY; // stop the stream; UI updated by setting this.errorMessage
+        }),
+        finalize(() => this.loading = false)
+      )
+      .subscribe(token => {
+        if (token) {
+          this.dialogRef.close();
+          this.router.navigate(['/homepage']);
+        } else if (!this.errorMessage) {
+          this.errorMessage = 'Login failed: no token returned';
         }
       });
   }

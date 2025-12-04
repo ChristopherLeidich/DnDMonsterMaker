@@ -2,9 +2,7 @@
     <ng-template #profileTpl let-users>
         <mat-card *ngIf="isLoggedIn && currentUser" class="profile-card">
             <mat-card-header>
-                <img *ngIf="currentUserProfile?.avatarUrl" [src]="currentUserProfile?.avatarUrl" alt="Avatar"
-                    class="avatar">
-
+                <img [src]="currentUserProfile?.avatarUrl" alt="Avatar" class="profile-image" />
                 <mat-card-title>{{ currentUser.username }}</mat-card-title>
                 <mat-card-subtitle>{{ currentUser.email }}</mat-card-subtitle>
             </mat-card-header>

@@ -15,7 +15,7 @@ router.get("/", authMiddleware.verifyToken, authMiddleware.isAdmin, userControll
 // Geschützt: einzelnen User anzeigen (eigener Account oder Admin)
 router.get("/:id", authMiddleware.verifyToken, userController.getById);
 
-router.get("/me", authMiddleware.verifyToken, userController.me);
+router.get("/me", userController.me);
 
 router.get("/:id/profile", authMiddleware.verifyToken, userController.getProfile);
 

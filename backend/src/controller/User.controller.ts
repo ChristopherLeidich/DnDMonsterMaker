@@ -3,6 +3,7 @@ import { User, UserRole } from '../entity/user_entities/User';
 import { userService } from '../services/userService';
 import jwt from 'jsonwebtoken';
 import logger from '../utils/logger';
+import { profile } from 'console';
 
 const JWT_SECRET = process.env['JWT_SECRET'] || 'your-secret-key';
 
@@ -10,13 +11,13 @@ export const userController = {
   async create(req: Request, res: Response) {
     try {
       const { username, email, password } = req.body;
-      
+
       // ✅ Nutze userService zum Hashen
       const hashedPassword = await userService.hashPassword(password);
-      
+
       const user = new User({ username, email, password: hashedPassword });
       await user.save();
-      
+
       const out = user.toObject();
       if (out?.password) {
         delete (out as any).password;
@@ -172,19 +173,20 @@ export const userController = {
       }
 
       const token = jwt.sign(
-        { id: user._id, username: user.username, role: user.role },
+        { id: user._id, username: user.username, email: user.email, role: user.role },
         JWT_SECRET,
         { expiresIn: "24h" }
       );
 
-      return res.json({ 
-        token, 
-        user: { 
-          id: user._id, 
-          username: user.username, 
-          email: user.email, 
-          role: user.role 
-        } 
+      return res.json({
+        token,
+        user: {
+          id: user._id,
+          username: user.username,
+          email: user.email,
+          role: user.role,
+          profile: user.profile,
+        }
       });
     } catch (err) {
       logger.error("Login error:", err);
