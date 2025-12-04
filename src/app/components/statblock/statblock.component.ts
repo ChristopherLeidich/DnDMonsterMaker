@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ActivatedRoute } from '@angular/router';
 import { NPC } from '../../models/npc.interfaces';
 import { NpcService } from '../../services/npc.service';
 
@@ -21,15 +22,25 @@ export class StatblockComponent implements OnInit
     isLoading = true;
     errorMessage = '';
 
-    constructor(private npcService: NpcService) {}
+    constructor(
+        private npcService: NpcService,
+        private route: ActivatedRoute
+    ) 
+    {}
 
     ngOnInit(): void 
     {
+        const routeId = this.route.snapshot.paramMap.get('id');
+
         if (this.npcData) 
         {
             this.currentNpc = this.npcData;
             this.isLoading = false;
         } 
+        else if (routeId) 
+        {
+            this.loadNpcById(routeId);
+        }
         else if (this.npcId) 
         {
             this.loadNpcById(this.npcId);
@@ -100,7 +111,8 @@ export class StatblockComponent implements OnInit
 
     private loadMockData(): void 
     {
-        this.currentNpc = {
+        this.currentNpc =
+        {
             id: 'mock-1',
             name: 'Ancient Red Dragon',
             species: 'Dragon',
@@ -284,7 +296,7 @@ export class StatblockComponent implements OnInit
                     damageType: null
                 }
             ],
-            spells: 
+            spells:
             [
                 {
                     id: 'spell-1',
@@ -481,43 +493,39 @@ export class StatblockComponent implements OnInit
 
         const groupedSpells = new Map<string, string[]>();
 
-        this.currentNpc.spells.forEach
-        (spell => 
+        this.currentNpc.spells.forEach(spell => 
+        {
+            const levelKey = spell.spellLevel;
+            if (!groupedSpells.has(levelKey)) 
             {
-                const levelKey = spell.spellLevel;
-                if (!groupedSpells.has(levelKey)) 
-                {
-                    groupedSpells.set(levelKey, []);
-                }
-                groupedSpells.get(levelKey)?.push(spell.spellName);
+                groupedSpells.set(levelKey, []);
             }
-        );
+            groupedSpells.get(levelKey)?.push(spell.spellName);
+        });
 
         const result: { label: string; spells: string[] }[] = [];
 
-        spellLevelOrder.forEach
-        (level => 
+        spellLevelOrder.forEach(level => 
+        {
+            if (groupedSpells.has(level)) 
             {
-                if (groupedSpells.has(level)) 
+                const spellNames = groupedSpells.get(level) || [];
+                let label = '';
+
+                if (level === 'Cantrip') 
                 {
-                    const spellNames = groupedSpells.get(level) || [];
-                    let label = '';
-
-                    if (level === 'Cantrip') 
-                    {
-                        label = 'Cantrips (at will)';
-                    } 
-                    else 
-                    {
-                        const levelNum = parseInt(level.charAt(0));
-                        const slots = this.calculateSpellSlots(levelNum);
-                        label = `${level} (${slots} slot${slots > 1 ? 's' : ''})`;
-                    }
-
-                    result.push({ label, spells: spellNames });
+                    label = 'Cantrips (at will)';
+                } 
+                else 
+                {
+                    const levelNum = parseInt(level.charAt(0));
+                    const slots = this.calculateSpellSlots(levelNum);
+                    label = `${level} (${slots} slot${slots > 1 ? 's' : ''})`;
                 }
+
+                result.push({ label, spells: spellNames });
             }
-        );
+        });
 
         return result;
     }
@@ -526,10 +534,7 @@ export class StatblockComponent implements OnInit
     {
         const casterLevel = this.currentNpc?.SpellcasterLevel || 1;
         
-        const spellSlotTable: 
-        {
-            [key: number]: number[]
-        } = 
+        const spellSlotTable: { [key: number]: number[] } = 
         {
             1: [2, 0, 0, 0, 0, 0, 0, 0, 0],
             2: [3, 0, 0, 0, 0, 0, 0, 0, 0],
