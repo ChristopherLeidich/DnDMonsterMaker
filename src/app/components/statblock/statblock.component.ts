@@ -21,6 +21,7 @@ export class StatblockComponent implements OnInit
     currentNpc?: NPC;
     isLoading = true;
     errorMessage = '';
+    isMenuOpen = false;
 
     constructor
     (
@@ -107,7 +108,6 @@ export class StatblockComponent implements OnInit
                 }
             }
         );
-
         return result;
     }
 
@@ -443,7 +443,6 @@ export class StatblockComponent implements OnInit
         {
             speedParts.push(`climb ${speedData.climb} ${speedData.units}`);
         }
-
         return speedParts.join(', ');
     }
 
@@ -458,8 +457,7 @@ export class StatblockComponent implements OnInit
             `${sense.type} ${sense.range} ${sense.unit}`
         );
         
-        senseParts.push(`passive Perception ${this.currentNpc.passivePerception}`);
-        
+        senseParts.push(`passive Perception ${this.currentNpc.passivePerception}`);        
         return senseParts.join(', ');
     }
 
@@ -479,8 +477,7 @@ export class StatblockComponent implements OnInit
             return [];
         }
 
-        const spellLevelOrder = 
-        [
+        const spellLevelOrder = [
             'Cantrip',
             '1st Level',
             '2nd Level',
@@ -527,6 +524,7 @@ export class StatblockComponent implements OnInit
                         const slots = this.calculateSpellSlots(levelNum);
                         label = `${level} (${slots} slot${slots > 1 ? 's' : ''})`;
                     }
+
                     result.push({ label, spells: spellNames });
                 }
             }
@@ -571,6 +569,72 @@ export class StatblockComponent implements OnInit
         if (this.currentNpc?.id) 
         {
             this.router.navigate(['/monster', this.currentNpc.id, 'edit']);
+            this.isMenuOpen = false;
         }
+    }
+
+    toggleMenu
+    (
+        event: Event
+    ): void 
+    {
+        event.stopPropagation();
+        this.isMenuOpen = !this.isMenuOpen;
+    }
+
+    private closeMenuOnOutsideClick
+    (
+        event: Event
+    ): void 
+    {
+        const target = event.target as HTMLElement;
+        if (!target.closest('.header-menu')) 
+        {
+            this.isMenuOpen = false;
+        }
+    }
+
+    confirmDelete(): void 
+    {
+        if (!this.currentNpc) 
+        {
+            return;
+        }
+
+        const monsterName = this.currentNpc.name;
+        const confirmationMessage = `Are you sure you want to delete "${monsterName}"? This action cannot be undone.`;
+        
+        if (confirm(confirmationMessage)) 
+        {
+            this.deleteMonster();
+        }
+        
+        this.isMenuOpen = false;
+    }
+
+    private deleteMonster(): void 
+    {
+        if (!this.currentNpc?.id) 
+        {
+            return;
+        }
+
+        this.isLoading = true;
+        
+        this.npcService.deleteNpc(this.currentNpc.id).subscribe
+        (
+            { next: () => 
+                {
+                    console.log('Monster deleted successfully');
+                    this.router.navigate(['/monster-list']);
+                },
+                error: (errorResponse) => 
+                {
+                    console.error('Error deleting monster:', errorResponse);
+                    this.errorMessage = 'Failed to delete monster';
+                    this.isLoading = false;
+                }
+            }
+        );
     }
 }

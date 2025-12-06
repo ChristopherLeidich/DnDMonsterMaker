@@ -18,14 +18,37 @@
     <div 
       class="monster-card" 
       *ngFor="let monster of allMonsters"
-      (click)="openMonsterDetail(monster.id)"
     >
       <div class="card-header">
-        <h2 class="monster-name">{{ monster.name }}</h2>
-        <span class="challenge-rating">{{ getChallengeRatingDisplay(monster.challengeRating) }}</span>
+        <div class="header-content" (click)="openMonsterDetail(monster.id)">
+          <h2 class="monster-name">{{ monster.name }}</h2>
+          <span class="challenge-rating">{{ getChallengeRatingDisplay(monster.challengeRating) }}</span>
+        </div>
+        <div class="card-menu">
+          <button 
+            class="menu-trigger" 
+            (click)="toggleMenu($event, monster.id)"
+            [attr.aria-expanded]="openMenuId === monster.id"
+          >
+            ⋮
+          </button>
+          <div 
+            class="menu-dropdown" 
+            *ngIf="openMenuId === monster.id"
+          >
+            <button class="menu-item edit-item" (click)="editMonster($event, monster.id)">
+              <span class="menu-icon">✏️</span>
+              Edit
+            </button>
+            <button class="menu-item delete-item" (click)="deleteMonster($event, monster.id)">
+              <span class="menu-icon">🗑️</span>
+              Delete
+            </button>
+          </div>
+        </div>
       </div>
 
-      <div class="card-body">
+      <div class="card-body" (click)="openMonsterDetail(monster.id)">
         <div class="monster-info-row">
           <span class="info-label">Type:</span>
           <span class="info-value">{{ getMonsterTypeAndSize(monster) }}</span>
@@ -52,7 +75,7 @@
         </div>
       </div>
 
-      <div class="card-footer">
+      <div class="card-footer" (click)="openMonsterDetail(monster.id)">
         <span class="view-details">View Details →</span>
       </div>
     </div>

@@ -1,16 +1,35 @@
 <div class="statblock-container">
   <div class="statblock" *ngIf="!isLoading && currentNpc">
     
-    <div class="statblock-actions">
-      <button class="edit-button" (click)="navigateToEdit()">
-        <span class="edit-icon">✏️</span>
-        Edit Monster
-      </button>
-    </div>
-
     <div class="statblock-header">
-      <h1 class="creature-name">{{ currentNpc.name }}</h1>
-      <p class="creature-type-alignment">{{ currentNpc.size }} {{ currentNpc.creatureType }}, {{ currentNpc.alignment }}</p>
+      <div class="header-content">
+        <div class="header-text">
+          <h1 class="creature-name">{{ currentNpc.name }}</h1>
+          <p class="creature-type-alignment">{{ currentNpc.size }} {{ currentNpc.creatureType }}, {{ currentNpc.alignment }}</p>
+        </div>
+        <div class="header-menu">
+          <button 
+            class="menu-trigger" 
+            (click)="toggleMenu($event)"
+            [attr.aria-expanded]="isMenuOpen"
+          >
+            ⋮
+          </button>
+          <div 
+            class="menu-dropdown" 
+            *ngIf="isMenuOpen"
+          >
+            <button class="menu-item edit-item" (click)="navigateToEdit()">
+              <span class="menu-icon">✏️</span>
+              Edit Monster
+            </button>
+            <button class="menu-item delete-item" (click)="confirmDelete()">
+              <span class="menu-icon">🗑️</span>
+              Delete Monster
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <svg class="divider-line" height="5" width="100%">
