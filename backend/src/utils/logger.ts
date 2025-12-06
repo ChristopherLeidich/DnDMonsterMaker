@@ -9,7 +9,7 @@ if (!fs.existsSync(logsDir)) {
 }
 
 const logger = winston.createLogger({
-  level: process.env.LOGGING === "true" ? "info" : "error",
+  level: process.env["LOGGING"] === "true" ? "info" : "error",
   format: winston.format.combine(
     winston.format.timestamp({ format: "YYYY-MM-DD HH:mm:ss" }),
     winston.format.printf(({ timestamp, level, message }) => {
@@ -34,12 +34,12 @@ const logger = winston.createLogger({
 });
 
 // Console Output nur wenn LOGGING=true
-if (process.env.LOGGING === "true") {
+if (process.env["LOGGING"] === "true") {
   logger.add(new winston.transports.Console());
 }
 
 // Bei "production" nur Warn/Errors loggen
-if (process.env.NODE_ENV === "production") {
+if (process.env["NODE_ENV"] === "production") {
   logger.level = "warn";
 }
 

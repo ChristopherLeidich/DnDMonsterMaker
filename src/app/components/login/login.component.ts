@@ -16,6 +16,11 @@ import { MatInputModule } from '@angular/material/input';
 import { RegisterComponent } from '../register/register.component';
 import { AuthService } from '../../services/auth/auth.service';
 import { Router } from '@angular/router';
+import { UserDataService } from '../../services/userdata.service';
+import { catchError, EMPTY, finalize, map, tap } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
+import { CommonModule } from '@angular/common';
+import { UserData } from '../../models/userdata.model';
 
 export interface DialogData {
   name: string;
@@ -33,15 +38,19 @@ export interface DialogData {
     MatDialogTitle,
     MatDialogContent,
     MatDialogClose,
-    MatDialogModule
+    MatDialogModule,
+    CommonModule
   ],
+  providers: [UserDataService]
 })
 
 export class LoginComponent {
   username = '';
   password = '';
+  errorMessage = '';
+  loading: boolean = false;
 
-  constructor(private authService: AuthService, private router: Router) { }
+  constructor(private authService: AuthService, private router: Router, private userDataService: UserDataService) { }
 
   readonly dialogRef = inject(MatDialogRef<LoginComponent>);
   readonly data = inject<DialogData>(MAT_DIALOG_DATA);
@@ -65,19 +74,41 @@ export class LoginComponent {
 
 
   onLogin() {
-    this.authService.login(this.username, this.password).subscribe({
-      next: (response) => {
-        this.authService.handleLoginResponse(response);
-        this.authService.getCurrentUser().subscribe(user => {
-          localStorage.setItem('name', user.username);
-          // Optional: Willkommensnachricht anzeigen
-        });
-        this.dialogRef.close();
-        this.router.navigate(['/dashboard']); // Navigiere zur Startseite oder Dashboard
-      },
-      error: () => {
-        alert('Login fehlgeschlagen!');
-      }
-    });
+    this.errorMessage = '';
+    if (!this.username || !this.password) {
+      this.errorMessage = 'Please enter username and password';
+      return;
+    }
+
+    this.loading = true;
+    this.authService.login(this.username, this.password)
+      .pipe(
+        map((res: { token: string }) => res?.token ?? null),
+        catchError((err: HttpErrorResponse) => {
+          const serverMsg =
+            err.error?.message ||
+            err.error?.error ||
+            (typeof err.error === 'string' ? err.error : null);
+          if (serverMsg) {
+            this.errorMessage = serverMsg;
+          } else if (err.status === 0) {
+            this.errorMessage = 'Network error: cannot reach server';
+          } else if (err.status === 401) {
+            this.errorMessage = 'Invalid username or password';
+          } else {
+            this.errorMessage = `Login failed (${err.status}): ${err.statusText || 'server error'}`;
+          }
+          return EMPTY; // stop the stream; UI updated by setting this.errorMessage
+        }),
+        finalize(() => this.loading = false)
+      )
+      .subscribe(token => {
+        if (token) {
+          this.dialogRef.close();
+          this.router.navigate(['/homepage']);
+        } else if (!this.errorMessage) {
+          this.errorMessage = 'Login failed: no token returned';
+        }
+      });
   }
 }

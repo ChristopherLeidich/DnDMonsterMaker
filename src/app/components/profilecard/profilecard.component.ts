@@ -1,53 +1,23 @@
-
-import { Component, effect, inject, Input, model } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
-import { UserData, UserProfile } from '../../models/userdata.model';
-import { UserDataService } from '../../services/userdata.service';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
 import { LoginComponent } from '../login/login.component';
-import { MatButton, MatButtonModule } from '@angular/material/button';
 import { AuthService } from '../../services/auth/auth.service';
-import { MatIcon } from "@angular/material/icon";
+import { Router } from '@angular/router';
+import { UserData, UserProfile } from '../../models/userdata.model';
 
 @Component({
   selector: 'app-profilecard',
-  imports: [CommonModule, MatCardModule, MatButtonModule, MatIcon],
   templateUrl: './profilecard.component.html',
-  styleUrls: ['./profilecard.component.scss']
+  styleUrls: ['./profilecard.component.scss'],
+  imports: [CommonModule, MatCardModule, MatButtonModule, MatIconModule]
 })
-export class ProfilecardComponent {
-  @Input() user: UserData | null = null;
+export class ProfilecardComponent implements OnInit {
+  private authService = inject(AuthService);
+  private dialog = inject(MatDialog);
+  private router = inject(Router);
 
-  authService = inject(AuthService);
-  userDataService = inject(UserDataService);
-
-  currentUser: UserData | null = null;
-  currentUserProfile: UserProfile | null = null;
-  isLoggedIn = false;
-
-  constructor(private dialog: MatDialog) {
-    // Subscribe to auth state
-    effect(() => {
-      // Derive logged-in state from the public getCurrentUser() method
-      this.authService.getCurrentUser().subscribe(user => {
-        this.isLoggedIn = !!user;
-        this.currentUser ?? null;
-        this.currentUserProfile ?? null;
-      });
-    });
-  }
-
-  openLogin(): void {
-    const dialogRef = this.dialog.open(LoginComponent);
-    dialogRef.afterClosed().subscribe(() => {
-      // Auth state will update automatically via effect
-    });
-  }
-
-  logout(): void {
-    this.authService.logout();
-    this.currentUser = null;
-  }
 }
