@@ -1,16 +1,19 @@
 <h1 mat-dialog-title>Login to your Account</h1>
 <mat-dialog-content>
-    <mat-form-field appearance="fill">
-        <label>Username</label>
-        <input matInput [(ngModel)]="username" />
-    </mat-form-field>
-    <mat-form-field appearance="fill">
-        <label>Password</label>
-        <input matInput [(ngModel)]="password" type="password" />
-    </mat-form-field>
+    <form (ngSubmit)="submit()">
+        <div>
+            <label>Username</label>
+            <input [(ngModel)]="username" name="username" required />
+        </div>
+        <div>
+            <label>Password</label>
+            <input [(ngModel)]="password" type="password" name="password" required />
+        </div>
+        <button type="submit" [disabled]="loading">Login</button>
+        <p *ngIf="error" style="color:red">{{ error }}</p>
+    </form>
 </mat-dialog-content>
 <mat-dialog-actions>
     <button mat-button (click)="openRegister()">Register</button>
-    <button mat-button (click)="onLogin()">Login</button>
     <button mat-button [mat-dialog-close]="username" cdkFocusInitial>Continue</button>
 </mat-dialog-actions>

@@ -1,49 +1,45 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { jwtDecode } from 'jwt-decode';
-import { userController } from '../../../../backend/src/controller/User.controller';
+import { tap } from 'rxjs/operators';
+import { Observable } from 'rxjs';
 
-@Injectable({
-  providedIn: 'root'
-})
+interface LoginResponse {
+  token: string;
+  user: { id: string; username: string; email: string; role: string };
+}
+
+@Injectable({ providedIn: 'root' })
 export class AuthService {
-  private isLoggedIn = false;
+  private readonly API = 'http://localhost:3000/api/users';
+  private readonly TOKEN_KEY = 'auth_token';
+  private readonly USER_KEY = 'auth_user';
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
-
-  login(username: string, password: string) {
-    this.isLoggedIn = true;
-    return this.http.post<{ token: string }>('http://localhost:3000/api/users/login', { username, password });
+  login(username: string, password: string): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.API}/login`, { username, password }).pipe(
+      tap((res) => {
+        localStorage.setItem(this.TOKEN_KEY, res.token);
+        localStorage.setItem(this.USER_KEY, JSON.stringify(res.user));
+      })
+    );
   }
 
-  getCurrentUser() {
-    const token = localStorage.getItem('token');
-    return this.http.get<{ username: string, email: string, role: string }>('http://localhost:3000/api/users/me', {
-      headers: { Authorization: `Bearer ${token}` }
-    });
+  logout(): void {
+    localStorage.removeItem(this.TOKEN_KEY);
+    localStorage.removeItem(this.USER_KEY);
   }
 
-  handleLoginResponse(response: { token: string }) {
-    if (response && response.token) {
-      localStorage.setItem('token', response.token);
-      const decoded: any = jwtDecode(response.token);
-      localStorage.setItem('role', decoded.role);
-      localStorage.setItem('username', decoded.username);
-      this.isLoggedIn = true;
-    }
+  getToken(): string | null {
+    return localStorage.getItem(this.TOKEN_KEY);
   }
 
-  logout() {
-    this.isLoggedIn = false;
-    localStorage.removeItem('token');
-    localStorage.removeItem('role');
-    localStorage.removeItem('username');
-    localStorage.clear;
+  getUser(): { id: string; username: string; email: string; role: string } | null {
+    const raw = localStorage.getItem(this.USER_KEY);
+    return raw ? JSON.parse(raw) : null;
   }
 
   isAuthenticated(): boolean {
-    return this.isLoggedIn || !!localStorage.getItem('token');
+    return !!this.getToken();
   }
-
 }

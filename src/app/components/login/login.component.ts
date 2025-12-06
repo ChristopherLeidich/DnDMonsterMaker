@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, importProvidersFrom, inject, model, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import {
@@ -23,25 +23,17 @@ export interface DialogData {
 }
 
 @Component({
-  selector: 'login-component',
+  selector: 'app-login',
   templateUrl: './login.component.html',
-  imports: [
-    MatFormFieldModule,
-    MatInputModule,
-    FormsModule,
-    MatButtonModule,
-    MatDialogTitle,
-    MatDialogContent,
-    MatDialogClose,
-    MatDialogModule
-  ],
+  styleUrls: ['./login.component.scss']
 })
-
 export class LoginComponent {
   username = '';
   password = '';
+  loading = false;
+  error: string | null = null;
 
-  constructor(private authService: AuthService, private router: Router) { }
+  constructor(private auth: AuthService, private router: Router) {}
 
   readonly dialogRef = inject(MatDialogRef<LoginComponent>);
   readonly data = inject<DialogData>(MAT_DIALOG_DATA);
@@ -63,20 +55,17 @@ export class LoginComponent {
     });
   }
 
-
-  onLogin() {
-    this.authService.login(this.username, this.password).subscribe({
-      next: (response) => {
-        this.authService.handleLoginResponse(response);
-        this.authService.getCurrentUser().subscribe(user => {
-          localStorage.setItem('name', user.username);
-          // Optional: Willkommensnachricht anzeigen
-        });
-        this.dialogRef.close();
-        this.router.navigate(['/dashboard']); // Navigiere zur Startseite oder Dashboard
+  submit(): void {
+    this.error = null;
+    this.loading = true;
+    this.auth.login(this.username, this.password).subscribe({
+      next: () => {
+        this.loading = false;
+        this.router.navigate(['/']);
       },
-      error: () => {
-        alert('Login fehlgeschlagen!');
+      error: (err) => {
+        this.loading = false;
+        this.error = err?.error?.error || 'Login fehlgeschlagen';
       }
     });
   }
