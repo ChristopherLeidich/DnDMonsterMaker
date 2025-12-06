@@ -20,6 +20,7 @@ import { UserDataService } from '../../services/userdata.service';
 import { catchError, EMPTY, finalize, map, tap } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
+import { UserData } from '../../models/userdata.model';
 
 export interface DialogData {
   name: string;
@@ -82,15 +83,12 @@ export class LoginComponent {
     this.loading = true;
     this.authService.login(this.username, this.password)
       .pipe(
-        map((res: any) => res?.token ?? null),   // adjust type if needed
-        tap(token => { if (token) this.authService.setToken(token); }),
+        map((res: { token: string }) => res?.token ?? null),
         catchError((err: HttpErrorResponse) => {
-          // Extract message robustly from different backend shapes
           const serverMsg =
-            err.error?.message ||       // { message: '...' }
-            err.error?.error ||         // { error: '...' }
-            (typeof err.error === 'string' ? err.error : null); // plain text body
-          // Fallbacks
+            err.error?.message ||
+            err.error?.error ||
+            (typeof err.error === 'string' ? err.error : null);
           if (serverMsg) {
             this.errorMessage = serverMsg;
           } else if (err.status === 0) {

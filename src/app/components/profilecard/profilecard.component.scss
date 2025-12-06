@@ -15,10 +15,9 @@
     width: 60px;
     height: 60px;
     border-radius: 50%;
-    background-image: var(--avatar-url);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    object-fit: cover;
+    object-position: center;
+    display: block;
 }
 
 .profile-header-text {
