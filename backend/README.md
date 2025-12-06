@@ -6,5 +6,6 @@ Steps to run this project:
 2. Setup database settings inside `data-source.ts` file
 3. Run `npm start` command
 
-4. To Start everything simply run `docker-compose up --build`
-5. To remove all Containers ad Volumes run `docker-compose down -v`
+4. To Start everything simply run `npm run docker:up`
+    - To start the docker with log Messages simpliy run `npm run docker:up:loud` instead
+5. To remove all Containers ad Volumes run `docker-compose down -v` or `npm run docker:down`
