@@ -1,6 +1,13 @@
 <div class="statblock-container">
   <div class="statblock" *ngIf="!isLoading && currentNpc">
     
+    <div class="statblock-actions">
+      <button class="edit-button" (click)="navigateToEdit()">
+        <span class="edit-icon">✏️</span>
+        Edit Monster
+      </button>
+    </div>
+
     <div class="statblock-header">
       <h1 class="creature-name">{{ currentNpc.name }}</h1>
       <p class="creature-type-alignment">{{ currentNpc.size }} {{ currentNpc.creatureType }}, {{ currentNpc.alignment }}</p>

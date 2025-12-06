@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NPC } from '../../models/npc.interfaces';
 import { NpcService } from '../../services/npc.service';
 
@@ -22,16 +22,17 @@ export class StatblockComponent implements OnInit
     isLoading = true;
     errorMessage = '';
 
-    constructor(
+    constructor
+    (
         private npcService: NpcService,
-        private route: ActivatedRoute
-    ) 
-    {}
+        private route: ActivatedRoute,
+        private router: Router
+    ) {}
 
     ngOnInit(): void 
     {
         const routeId = this.route.snapshot.paramMap.get('id');
-
+        
         if (this.npcData) 
         {
             this.currentNpc = this.npcData;
@@ -106,12 +107,13 @@ export class StatblockComponent implements OnInit
                 }
             }
         );
+
         return result;
     }
 
     private loadMockData(): void 
     {
-        this.currentNpc =
+        this.currentNpc = 
         {
             id: 'mock-1',
             name: 'Ancient Red Dragon',
@@ -296,7 +298,7 @@ export class StatblockComponent implements OnInit
                     damageType: null
                 }
             ],
-            spells:
+            spells: 
             [
                 {
                     id: 'spell-1',
@@ -493,40 +495,42 @@ export class StatblockComponent implements OnInit
 
         const groupedSpells = new Map<string, string[]>();
 
-        this.currentNpc.spells.forEach(spell => 
-        {
-            const levelKey = spell.spellLevel;
-            if (!groupedSpells.has(levelKey)) 
+        this.currentNpc.spells.forEach
+        (spell => 
             {
-                groupedSpells.set(levelKey, []);
+                const levelKey = spell.spellLevel;
+                if (!groupedSpells.has(levelKey)) 
+                {
+                    groupedSpells.set(levelKey, []);
+                }
+                groupedSpells.get(levelKey)?.push(spell.spellName);
             }
-            groupedSpells.get(levelKey)?.push(spell.spellName);
-        });
+        );
 
         const result: { label: string; spells: string[] }[] = [];
 
-        spellLevelOrder.forEach(level => 
-        {
-            if (groupedSpells.has(level)) 
+        spellLevelOrder.forEach
+        (level => 
             {
-                const spellNames = groupedSpells.get(level) || [];
-                let label = '';
+                if (groupedSpells.has(level)) 
+                {
+                    const spellNames = groupedSpells.get(level) || [];
+                    let label = '';
 
-                if (level === 'Cantrip') 
-                {
-                    label = 'Cantrips (at will)';
-                } 
-                else 
-                {
-                    const levelNum = parseInt(level.charAt(0));
-                    const slots = this.calculateSpellSlots(levelNum);
-                    label = `${level} (${slots} slot${slots > 1 ? 's' : ''})`;
+                    if (level === 'Cantrip') 
+                    {
+                        label = 'Cantrips (at will)';
+                    } 
+                    else 
+                    {
+                        const levelNum = parseInt(level.charAt(0));
+                        const slots = this.calculateSpellSlots(levelNum);
+                        label = `${level} (${slots} slot${slots > 1 ? 's' : ''})`;
+                    }
+                    result.push({ label, spells: spellNames });
                 }
-
-                result.push({ label, spells: spellNames });
             }
-        });
-
+        );
         return result;
     }
 
@@ -560,5 +564,13 @@ export class StatblockComponent implements OnInit
 
         const slots = spellSlotTable[casterLevel] || [0, 0, 0, 0, 0, 0, 0, 0, 0];
         return slots[spellLevel - 1] || 0;
+    }
+
+    navigateToEdit(): void 
+    {
+        if (this.currentNpc?.id) 
+        {
+            this.router.navigate(['/monster', this.currentNpc.id, 'edit']);
+        }
     }
 }

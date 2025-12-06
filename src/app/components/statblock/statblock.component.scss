@@ -260,4 +260,44 @@
         box-shadow: none;
         page-break-inside: avoid;
     }
+
+    .statblock-actions 
+    {
+        display: none;
+    }
+}
+
+.statblock-actions 
+{
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+}
+
+.edit-button 
+{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: #58180d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.edit-button:hover 
+{
+    background: #7a1f11;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(88, 24, 13, 0.3);
+}
+
+.edit-icon 
+{
+    font-size: 1.2rem;
 }
