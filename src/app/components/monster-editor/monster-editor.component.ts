@@ -5,13 +5,15 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NpcService } from '../../services/npc.service';
 import { NPCType, Alignment, Size } from '../../models/npc.enums';
 
-@Component(
-{
-    selector: 'app-monster-editor',
-    imports: [CommonModule, ReactiveFormsModule],
-    templateUrl: './monster-editor.component.html',
-    styleUrl: './monster-editor.component.scss'
-})
+@Component
+(
+    {
+        selector: 'app-monster-editor',
+        imports: [CommonModule, ReactiveFormsModule],
+        templateUrl: './monster-editor.component.html',
+        styleUrl: './monster-editor.component.scss'
+    }
+)
 export class MonsterEditorComponent implements OnInit 
 {
     monsterForm!: FormGroup;
@@ -24,14 +26,13 @@ export class MonsterEditorComponent implements OnInit
     alignments = Object.values(Alignment);
     sizes = Object.values(Size);
 
-    constructor(
+    constructor
+    (
         private formBuilder: FormBuilder,
         private npcService: NpcService,
         private route: ActivatedRoute,
         private router: Router
-    ) 
-    {
-    }
+    ) {}
 
     ngOnInit(): void 
     {
@@ -41,30 +42,32 @@ export class MonsterEditorComponent implements OnInit
 
     private initializeForm(): void 
     {
-        this.monsterForm = this.formBuilder.group(
-        {
-            name: ['', [Validators.required, Validators.minLength(2)]],
-            species: ['', Validators.required],
-            creatureType: [NPCType.HUMANOID, Validators.required],
-            alignment: [Alignment.TRUE_NEUTRAL, Validators.required],
-            size: [Size.MEDIUM, Validators.required],
-            challengeRating: ['1', Validators.required],
-            experiencePoints: [200, [Validators.required, Validators.min(0)]],
-            armorClass: [10, [Validators.required, Validators.min(1)]],
-            armorClassNote: [''],
-            hitPoints: [10, [Validators.required, Validators.min(1)]],
-            hitpointDice: ['2d8', Validators.required],
-            proficiencyBonus: [2, [Validators.required, Validators.min(1)]],
-            passivePerception: [10, Validators.required],
-            passiveInvestigation: [10, Validators.required],
-            passiveInsight: [10, Validators.required],
-            strength: [10, [Validators.required, Validators.min(1), Validators.max(30)]],
-            dexterity: [10, [Validators.required, Validators.min(1), Validators.max(30)]],
-            constitution: [10, [Validators.required, Validators.min(1), Validators.max(30)]],
-            intelligence: [10, [Validators.required, Validators.min(1), Validators.max(30)]],
-            wisdom: [10, [Validators.required, Validators.min(1), Validators.max(30)]],
-            charisma: [10, [Validators.required, Validators.min(1), Validators.max(30)]]
-        });
+        this.monsterForm = this.formBuilder.group
+        (
+            {
+                name: ['', [Validators.required, Validators.minLength(2)]],
+                species: ['', Validators.required],
+                creatureType: [NPCType.HUMANOID, Validators.required],
+                alignment: [Alignment.TRUE_NEUTRAL, Validators.required],
+                size: [Size.MEDIUM, Validators.required],
+                challengeRating: ['1', Validators.required],
+                experiencePoints: [200, [Validators.required, Validators.min(0)]],
+                armorClass: [10, [Validators.required, Validators.min(1)]],
+                armorClassNote: [''],
+                hitPoints: [10, [Validators.required, Validators.min(1)]],
+                hitpointDice: ['2d8', Validators.required],
+                proficiencyBonus: [2, [Validators.required, Validators.min(1)]],
+                passivePerception: [10, Validators.required],
+                passiveInvestigation: [10, Validators.required],
+                passiveInsight: [10, Validators.required],
+                strength: [10, [Validators.required, Validators.min(1), Validators.max(99)]],
+                dexterity: [10, [Validators.required, Validators.min(1), Validators.max(99)]],
+                constitution: [10, [Validators.required, Validators.min(1), Validators.max(99)]],
+                intelligence: [10, [Validators.required, Validators.min(1), Validators.max(99)]],
+                wisdom: [10, [Validators.required, Validators.min(1), Validators.max(99)]],
+                charisma: [10, [Validators.required, Validators.min(1), Validators.max(99)]]
+            }
+        );
     }
 
     private checkEditMode(): void 
@@ -82,48 +85,52 @@ export class MonsterEditorComponent implements OnInit
     private loadMonsterForEdit(monsterId: string): void 
     {
         this.isLoading = true;
-        this.npcService.getNpcById(monsterId).subscribe(
-        {
-            next: (monster) => 
+        this.npcService.getNpcById(monsterId).subscribe
+        (
             {
-                this.populateForm(monster);
-                this.isLoading = false;
-            },
-            error: (error) => 
-            {
-                console.error('Error loading monster:', error);
-                this.errorMessage = 'Failed to load monster data';
-                this.isLoading = false;
+                next: (monster) => 
+                {
+                    this.populateForm(monster);
+                    this.isLoading = false;
+                },
+                error: (error) => 
+                {
+                    console.error('Error loading monster:', error);
+                    this.errorMessage = 'Failed to load monster data';
+                    this.isLoading = false;
+                }
             }
-        });
+        );
     }
 
     private populateForm(monster: any): void 
     {
-        this.monsterForm.patchValue(
-        {
-            name: monster.name,
-            species: monster.species,
-            creatureType: monster.creatureType,
-            alignment: monster.alignment,
-            size: monster.size,
-            challengeRating: monster.challengeRating,
-            experiencePoints: monster.experiencePoints,
-            armorClass: monster.armorClass,
-            armorClassNote: monster.armorClassNote,
-            hitPoints: monster.hitPoints,
-            hitpointDice: monster.hitpointDice,
-            proficiencyBonus: monster.proficiencyBonus,
-            passivePerception: monster.passivePerception,
-            passiveInvestigation: monster.passiveInvestigation,
-            passiveInsight: monster.passiveInsight,
-            strength: monster.attributes?.strength || 10,
-            dexterity: monster.attributes?.dexterity || 10,
-            constitution: monster.attributes?.constitution || 10,
-            intelligence: monster.attributes?.intelligence || 10,
-            wisdom: monster.attributes?.wisdom || 10,
-            charisma: monster.attributes?.charisma || 10
-        });
+            this.monsterForm.patchValue
+        (
+            {
+                name: monster.name,
+                species: monster.species,
+                creatureType: monster.creatureType,
+                alignment: monster.alignment,
+                size: monster.size,
+                challengeRating: monster.challengeRating,
+                experiencePoints: monster.experiencePoints,
+                armorClass: monster.armorClass,
+                armorClassNote: monster.armorClassNote,
+                hitPoints: monster.hitPoints,
+                hitpointDice: monster.hitpointDice,
+                proficiencyBonus: monster.proficiencyBonus,
+                passivePerception: monster.passivePerception,
+                passiveInvestigation: monster.passiveInvestigation,
+                passiveInsight: monster.passiveInsight,
+                strength: monster.attributes?.strength || 10,
+                dexterity: monster.attributes?.dexterity || 10,
+                constitution: monster.attributes?.constitution || 10,
+                intelligence: monster.attributes?.intelligence || 10,
+                wisdom: monster.attributes?.wisdom || 10,
+                charisma: monster.attributes?.charisma || 10
+            }
+        );
     }
 
     onSubmit(): void 
@@ -176,7 +183,8 @@ export class MonsterEditorComponent implements OnInit
             isSpellcaster: false,
             hasLegendaryActions: false,
             createdByUserId: '00000000-0000-0000-0000-000000000000',
-            attributes: {
+            attributes: 
+            {
                 strength: formValue.strength,
                 strength_modifier: abilityModifier(formValue.strength),
                 strength_save: abilityModifier(formValue.strength),
@@ -202,7 +210,8 @@ export class MonsterEditorComponent implements OnInit
                 charisma_save: abilityModifier(formValue.charisma),
                 charisma_save_proficiency: 'Untrained'
             },
-            speed: {
+            speed: 
+            {
                 units: 'ft',
                 walk: 30,
                 walkType: 'Walk',
@@ -226,47 +235,53 @@ export class MonsterEditorComponent implements OnInit
 
     private createMonster(monsterData: any): void 
     {
-        this.npcService.createNpc(monsterData).subscribe(
-        {
-            next: (createdMonster) => 
+        this.npcService.createNpc(monsterData).subscribe
+        (
             {
-                console.log('Monster created:', createdMonster);
-                this.router.navigate(['/monster', createdMonster.id]);
-            },
-            error: (error) => 
-            {
-                console.error('Error creating monster:', error);
-                this.errorMessage = 'Failed to create monster';
-                this.isLoading = false;
+                next: (createdMonster) => 
+                {
+                    console.log('Monster created:', createdMonster);
+                    this.router.navigate(['/monster', createdMonster.id]);
+                },
+                error: (error) => 
+                {
+                    console.error('Error creating monster:', error);
+                    this.errorMessage = 'Failed to create monster';
+                    this.isLoading = false;
+                }
             }
-        });
+        );
     }
 
     private updateMonster(monsterId: string, monsterData: any): void 
     {
-        this.npcService.updateNpc(monsterId, monsterData).subscribe(
-        {
-            next: (updatedMonster) => 
+        this.npcService.updateNpc(monsterId, monsterData).subscribe
+        (
             {
-                console.log('Monster updated:', updatedMonster);
-                this.router.navigate(['/monster', updatedMonster.id]);
-            },
-            error: (error) => 
-            {
-                console.error('Error updating monster:', error);
-                this.errorMessage = 'Failed to update monster';
-                this.isLoading = false;
+                next: (updatedMonster) => 
+                {
+                    console.log('Monster updated:', updatedMonster);
+                    this.router.navigate(['/monster', updatedMonster.id]);
+                },
+                error: (error) => 
+                {
+                    console.error('Error updating monster:', error);
+                    this.errorMessage = 'Failed to update monster';
+                    this.isLoading = false;
+                }
             }
-        });
+        );
     }
 
     private markFormGroupTouched(formGroup: FormGroup): void 
     {
-        Object.keys(formGroup.controls).forEach(key => 
-        {
-            const control = formGroup.get(key);
-            control?.markAsTouched();
-        });
+        Object.keys(formGroup.controls).forEach
+        (key => 
+            {
+                const control = formGroup.get(key);
+                control?.markAsTouched();
+            }
+        );
     }
 
     onCancel(): void 
