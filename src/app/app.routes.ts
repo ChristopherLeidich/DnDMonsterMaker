@@ -7,5 +7,6 @@ import { LoginComponent } from './components/login/login.component';
 export const routes: Routes = [
     { path: 'login', component: LoginComponent },
     { path: 'admin', canActivate: [AuthGuard], loadComponent: () => import('./components/adminpage/adminpage.component').then(m => m.AdminpageComponent) },
-    { path: '', loadComponent: () => import('./components/homepage/homepage.component').then(m => m.HomepageComponent) }
+    { path: '', redirectTo: '/homepage', pathMatch: 'full' },
+    { path: 'homepage', component: HomepageComponent },
 ];

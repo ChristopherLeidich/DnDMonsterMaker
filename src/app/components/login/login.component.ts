@@ -16,6 +16,7 @@ import { MatInputModule } from '@angular/material/input';
 import { RegisterComponent } from '../register/register.component';
 import { AuthService } from '../../services/auth/auth.service';
 import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
 
 export interface DialogData {
   name: string;
@@ -25,6 +26,8 @@ export interface DialogData {
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
+  imports: [MatButtonModule, MatFormFieldModule, MatInputModule, FormsModule, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle, MatDialogModule, CommonModule],
+  standalone: true,
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent {
@@ -33,7 +36,7 @@ export class LoginComponent {
   loading = false;
   error: string | null = null;
 
-  constructor(private auth: AuthService, private router: Router) {}
+  constructor(private auth: AuthService, private router: Router) { }
 
   readonly dialogRef = inject(MatDialogRef<LoginComponent>);
   readonly data = inject<DialogData>(MAT_DIALOG_DATA);

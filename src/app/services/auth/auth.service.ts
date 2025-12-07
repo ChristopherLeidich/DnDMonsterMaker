@@ -14,7 +14,7 @@ export class AuthService {
   private readonly TOKEN_KEY = 'auth_token';
   private readonly USER_KEY = 'auth_user';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   login(username: string, password: string): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(`${this.API}/login`, { username, password }).pipe(
@@ -23,6 +23,10 @@ export class AuthService {
         localStorage.setItem(this.USER_KEY, JSON.stringify(res.user));
       })
     );
+  }
+
+  register(username: string, email: string, password: string, gender: string, bio: string, avatarUrl: string): Observable<any> {
+    return this.http.post(`${this.API}/register`, { username, email, password, gender, bio, avatarUrl });
   }
 
   logout(): void {

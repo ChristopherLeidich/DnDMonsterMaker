@@ -26,7 +26,7 @@ import { MatInputModule } from '@angular/material/input';
 import { merge } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UserData } from '../../models/userdata.model';
-import { UserDataService } from '../../services/userdata.service';
+import { AuthService } from '../../services/auth/auth.service';
 
 @Component({
   selector: 'app-register',
@@ -65,7 +65,7 @@ export class RegisterComponent {
   ]);
   errorMessage = signal('');
 
-  constructor(private userDataService: UserDataService) {
+  constructor(private authService: AuthService) {
     merge(this.email.statusChanges, this.email.valueChanges)
       .pipe(takeUntilDestroyed())
       .subscribe(() => this.updateErrorMessage());
@@ -95,7 +95,7 @@ export class RegisterComponent {
       this.errorMessage.set('All fields are required');
       return;
     }
-    this.userDataService.registerUser(this.username, this.email.value, this.password, this.gender, this.bio, this.avatarUrl)
+    this.authService.register(this.username, this.email.value, this.password, this.gender, this.bio, this.avatarUrl)
       .subscribe({
         next: () => {
           this.dialogRef.close();
