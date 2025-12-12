@@ -33,8 +33,6 @@ export interface DialogData {
 export class LoginComponent {
   username = '';
   password = '';
-  loading = false;
-  error: string | null = null;
 
   constructor(private auth: AuthService, private router: Router) { }
 
@@ -47,9 +45,7 @@ export class LoginComponent {
   }
 
   openRegister(): void {
-    const dialogRef = this.dialog.open(RegisterComponent, {
-      data: { username: this.username, password: this.password },
-    });
+    const dialogRef = this.dialog.open(RegisterComponent);
     dialogRef.afterClosed().subscribe((result: undefined) => {
       console.log('The dialog was closed');
       if (result !== undefined) {
@@ -59,16 +55,9 @@ export class LoginComponent {
   }
 
   submit(): void {
-    this.error = null;
-    this.loading = true;
     this.auth.login(this.username, this.password).subscribe({
       next: () => {
-        this.loading = false;
-        this.router.navigate(['/']);
-      },
-      error: (err) => {
-        this.loading = false;
-        this.error = err?.error?.error || 'Login fehlgeschlagen';
+        this.router.navigate(['homepage']);
       }
     });
   }

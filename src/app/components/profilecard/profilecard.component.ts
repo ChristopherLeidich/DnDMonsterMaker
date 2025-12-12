@@ -17,25 +17,18 @@ import { MatIconModule } from "@angular/material/icon";
   styleUrls: ['./profilecard.component.scss']
 })
 export class ProfilecardComponent {
-  @Input() user: UserData | null = null;
 
   authService = inject(AuthService);
-
-  currentUser: UserData | null = null;
-  currentUserProfile: UserProfile | null = null;
-  isLoggedIn = false;
+  isLoggedIn = this.authService.isAuthenticated();
 
   constructor(private dialog: MatDialog) {
   }
 
   openLogin(): void {
     const dialogRef = this.dialog.open(LoginComponent);
-    dialogRef.afterClosed().subscribe(() => {
-    });
   }
 
   logout(): void {
     this.authService.logout();
-    this.currentUser = null;
   }
 }
