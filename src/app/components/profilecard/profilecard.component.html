@@ -1,6 +1,6 @@
 <div id="profile_container">
     <ng-template #profileTpl let-users>
-        <mat-card *ngIf="isLoggedIn" class="profile-card">
+        <mat-card class="profile-card">
             <mat-card-header>
                 <img [src]="" alt="Avatar" class="avatar">
 
@@ -16,11 +16,11 @@
             </mat-card-actions>
 
         </mat-card>
-        <button *ngIf="!isLoggedIn" mat-raised-button color="primary" (click)="openLogin()">
+        <button mat-raised-button color="primary" (click)="openLogin()">
             <mat-icon>login</mat-icon> Login
         </button>
     </ng-template>
 
-    <ng-container>
+    <ng-container *ngTemplateOutlet="profileTpl; context: { $implicit: currentUser }">
     </ng-container>
 </div>

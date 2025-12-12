@@ -20,6 +20,7 @@ export class ProfilecardComponent {
 
   authService = inject(AuthService);
   isLoggedIn = this.authService.isAuthenticated();
+  currentUser = this.authService.getUser();
 
   constructor(private dialog: MatDialog) {
   }
