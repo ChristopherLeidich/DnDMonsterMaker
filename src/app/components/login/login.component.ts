@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, Optional } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import {
@@ -27,7 +27,6 @@ export interface DialogData {
   selector: 'app-login',
   templateUrl: './login.component.html',
   imports: [MatButtonModule, MatFormFieldModule, MatInputModule, FormsModule, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle, MatDialogModule, CommonModule],
-  standalone: true,
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent {
@@ -56,8 +55,13 @@ export class LoginComponent {
 
   submit(): void {
     this.auth.login(this.username, this.password).subscribe({
-      next: () => {
+      next: (res) => {
+        this.auth.setLoggedInUser(res.user);
+        this.dialogRef.close();
         this.router.navigate(['homepage']);
+      },
+      error: (err) => {
+        console.error("Login failed", err);
       }
     });
   }

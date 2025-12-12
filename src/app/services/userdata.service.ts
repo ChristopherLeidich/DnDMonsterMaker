@@ -10,12 +10,10 @@ export class UserdataService {
 
   constructor(private http: HttpClient, private authService: AuthService) { }
 
-  getMe(): Observable<any> {
-    const token = this.authService.getToken(); // or from your auth service
-
-    return this.http.get(`${this.API}/me`, {
+  getMe(): Observable<UserData> {
+    return this.http.get<UserData>(`${this.API}/me`, {
       headers: {
-        Authorization: `Bearer ${token}`
+        Authorization: `Bearer ${localStorage.getItem(this.authService.TOKEN_KEY)}`,
       }
     });
   }

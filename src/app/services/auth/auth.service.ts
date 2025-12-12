@@ -1,18 +1,22 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { tap } from 'rxjs/operators';
-import { Observable } from 'rxjs';
+import { map, tap } from 'rxjs/operators';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { UserData, UserProfile, UserRole } from '../../models/userdata.model';
 
 interface LoginResponse {
   token: string;
-  user: { id: string; username: string; email: string; role: string };
+  user: { id: string; username: string; email: string; role: UserRole; profile: UserProfile; };
 }
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly API = 'http://localhost:3000/api/users';
-  private readonly TOKEN_KEY = 'auth_token';
-  private readonly USER_KEY = 'auth_user';
+  TOKEN_KEY = '';
+  USER_KEY = 'auth_user';
+  private loginUserSubject = new BehaviorSubject<UserData | null>(null);
+  currentUser$ = this.loginUserSubject.asObservable();
+  isLoggedIn$!: Observable<boolean>;
 
   constructor(private http: HttpClient) { }
 
@@ -25,6 +29,21 @@ export class AuthService {
     );
   }
 
+  setLoggedInUser(user: UserData) {
+    this.loginUserSubject.next(user);
+  }
+
+  getLoggedInUser(): UserData | null {
+    return this.loginUserSubject.value;
+  }
+
+  checkLoggedInUser() {
+    this.isLoggedIn$ = this.loginUserSubject.pipe(
+      map(user => !!user)
+    );
+    return this.isLoggedIn$;
+  }
+
   register(username: string, email: string, password: string, gender: string, bio: string, avatarUrl: string): Observable<any> {
     return this.http.post(`${this.API}/register`, { username, email, password, gender, bio, avatarUrl });
   }
@@ -32,6 +51,8 @@ export class AuthService {
   logout(): void {
     localStorage.removeItem(this.TOKEN_KEY);
     localStorage.removeItem(this.USER_KEY);
+    this.loginUserSubject.next(null);
+    this.checkLoggedInUser();
   }
 
   getToken(): string | null {
