@@ -14,7 +14,7 @@
   </div>
 
   <form [formGroup]="monsterForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading" class="monster-form">
-    
+
     <div class="form-section">
       <h2 class="section-title">Basic Information</h2>
       
@@ -242,6 +242,159 @@
           >
         </div>
       </div>
+    </div>
+
+    <!-- TRAITS & SPECIAL ABILITIES -->
+    <div class="form-section">
+      <h2 class="section-title">Traits & Special Abilities</h2>
+      
+      <div class="traits-list" formArrayName="traits">
+        <div 
+          *ngFor="let trait of traitsFormArray.controls; let i = index" 
+          [formGroupName]="i"
+          class="trait-item"
+        >
+          <div class="trait-header">
+            <h3 class="trait-number">Trait {{ i + 1 }}</h3>
+            <button 
+              type="button" 
+              class="btn-remove-trait" 
+              (click)="removeTrait(i)"
+            >
+              Remove
+            </button>
+          </div>
+
+          <div class="form-field">
+            <label [for]="'traitTitle' + i">Trait Name *</label>
+            <input 
+              type="text" 
+              [id]="'traitTitle' + i" 
+              formControlName="traitTitle"
+              placeholder="e.g. Pack Tactics"
+            >
+          </div>
+
+          <div class="form-field">
+            <label [for]="'traitDescription' + i">Trait Description *</label>
+            <textarea 
+              [id]="'traitDescription' + i" 
+              formControlName="traitDescription"
+              rows="3"
+              placeholder="e.g. The creature has advantage on attack rolls against a creature if..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="empty-state" *ngIf="traitsFormArray.length === 0">
+          <p>No traits added yet. Click "Add Trait" to give your monster special abilities!</p>
+        </div>
+      </div>
+
+      <button type="button" class="btn-add-trait" (click)="addTrait()">
+        + Add Trait
+      </button>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="form-section">
+      <h2 class="section-title">Actions</h2>
+      
+      <div class="actions-list" formArrayName="actions">
+        <div 
+          *ngFor="let action of actionsFormArray.controls; let i = index" 
+          [formGroupName]="i"
+          class="action-item"
+        >
+          <div class="action-header">
+            <h3 class="action-number">Action {{ i + 1 }}</h3>
+            <button 
+              type="button" 
+              class="btn-remove-action" 
+              (click)="removeAction(i)"
+            >
+              Remove
+            </button>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label [for]="'actionName' + i">Action Name *</label>
+              <input 
+                type="text" 
+                [id]="'actionName' + i" 
+                formControlName="actionName"
+                placeholder="e.g. Bite, Claw, Multiattack"
+              >
+            </div>
+
+            <div class="form-field">
+              <label [for]="'actionType' + i">Action Type *</label>
+              <select [id]="'actionType' + i" formControlName="actionType">
+                <option *ngFor="let type of actionTypes" [value]="type">{{ type }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label [for]="'actionDescription' + i">Action Description *</label>
+            <textarea 
+              [id]="'actionDescription' + i" 
+              formControlName="actionDescription"
+              rows="3"
+              placeholder="e.g. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage."
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label [for]="'attackType' + i">Attack Type</label>
+              <select [id]="'attackType' + i" formControlName="attackType">
+                <option [value]="null">None</option>
+                <option *ngFor="let type of attackTypes" [value]="type">{{ type }}</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label [for]="'attackBonus' + i">Attack Bonus</label>
+              <input 
+                type="number" 
+                [id]="'attackBonus' + i" 
+                formControlName="attackBonus"
+                placeholder="e.g. 5"
+              >
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label [for]="'damageDice' + i">Damage Dice</label>
+              <input 
+                type="text" 
+                [id]="'damageDice' + i" 
+                formControlName="damageDice"
+                placeholder="e.g. 1d8+3 or 2d6+2"
+              >
+            </div>
+
+            <div class="form-field">
+              <label [for]="'damageType' + i">Damage Type</label>
+              <select [id]="'damageType' + i" formControlName="damageType">
+                <option [value]="null">None</option>
+                <option *ngFor="let type of damageTypes" [value]="type">{{ type }}</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="empty-state" *ngIf="actionsFormArray.length === 0">
+          <p>No actions added yet. Click "Add Action" to give your monster combat abilities!</p>
+        </div>
+      </div>
+
+      <button type="button" class="btn-add-action" (click)="addAction()">
+        + Add Action
+      </button>
     </div>
 
     <div class="form-actions">

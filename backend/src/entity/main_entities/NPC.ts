@@ -110,10 +110,10 @@ export class NPC {
     @OneToMany(() => NPC_Senses, senses => senses.npc, { cascade: true })
     senses: NPC_Senses[]
 
-    @OneToMany(() => NPC_Traits, traits => traits.npc, { cascade: true })
+    @OneToMany(() => NPC_Traits, traits => traits.npc, { cascade: true, eager: true })
     traits: NPC_Traits[]
 
-    @OneToMany(() => NPC_Actions, actions => actions.npc, { cascade: true })
+    @OneToMany(() => NPC_Actions, actions => actions.npc, { cascade: true, eager: true })
     actions: NPC_Actions[]
 
     @OneToMany(() => NPC_Spells, spells => spells.npc, { cascade: true })

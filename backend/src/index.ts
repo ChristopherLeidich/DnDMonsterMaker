@@ -30,6 +30,8 @@ export async function startServer() {
             console.info(`📖 NPC API available at http://localhost:${PORT}/api/npcs/`);
             console.info(`🔍 DebugSetting UserData available at http://localhost:${PORT}/api/users/all`);
             console.info(`💓 Health check at http://localhost:${PORT}/health`);
+            console.info(`🚀 Server running on http://localhost:${PORT}`);
+            console.info('=== TEST123 - VOLUME MOUNTING WORKS ===');
         });
 
     } catch (error) {
