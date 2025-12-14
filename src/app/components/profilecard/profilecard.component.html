@@ -1,25 +1,38 @@
 <div id="profile_container">
-    <ng-template #profileTpl let-users>
-        <mat-card *ngIf="isLoggedIn && currentUser" class="profile-card">
-            <mat-card-header>
-                <img [src]="getCurrentUserProfile?.avatarUrl" alt="{{ currentUser.username }}'s avatar"
-                    class="profile-image" />
-                <mat-card-title>{{ currentUser.username }}</mat-card-title>
-                <mat-card-subtitle>{{ currentUser.email }}</mat-card-subtitle>
+
+    <!-- NOT LOGGED IN -->
+    <button *ngIf="!(isLoggedIn$ | async)" mat-raised-button class="auth-button" color="primary" (click)="openLogin()">
+        <mat-icon>login</mat-icon>
+        Login
+    </button>
+
+    <!-- LOGGED IN -->
+    <mat-card *ngIf="isLoggedIn$ | async" class="profile-card">
+        <ng-container *ngIf="currentUser$ | async as currentUser">
+
+            <mat-card-header class="profile-header">
+                <img [src]="currentUser.profile.avatarUrl" alt="Avatar" class="avatar" />
             </mat-card-header>
-            <mat-card-content>
-                <p>Bio: {{ currentUserProfile?.bio }}</p>
-                <p>Gender: {{ currentUserProfile?.gender }}</p>
+            <div class="profile-text">
+                <mat-card-title>
+                    Username: {{ currentUser.username }}
+                </mat-card-title>
+
+                <mat-card-subtitle>
+                    Email: {{ currentUser.email }}
+                </mat-card-subtitle>
+            </div>
+
+            <mat-card-content class="profile-body">
+                <p>Bio: {{ currentUser.profile.bio }}</p>
+                <p>Gender: {{ currentUser.profile.gender }}</p>
             </mat-card-content>
-            <mat-card-actions>
-                <button mat-button (click)="logout()">Logout</button>
+
+            <mat-card-actions class="profile-actions">
+                <button mat-button class="auth-button" (click)="logout()">Logout</button>
             </mat-card-actions>
 
-        </mat-card>
-        <button *ngIf="!isLoggedIn" mat-raised-button color="primary" (click)="openLogin()">
-            <mat-icon>login</mat-icon> Login
-        </button>
-    </ng-template>
+        </ng-container>
+    </mat-card>
 
-    <ng-container *ngTemplateOutlet="profileTpl; context: { $implicit: currentUser }"></ng-container>
 </div>

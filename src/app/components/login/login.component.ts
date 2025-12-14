@@ -1,26 +1,14 @@
-import { ChangeDetectionStrategy, Component, importProvidersFrom, inject, model, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import {
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-  MatDialogActions,
-  MatDialogClose,
-  MatDialogContent,
-  MatDialogRef,
-  MatDialogTitle,
-  MatDialog,
-} from '@angular/material/dialog';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { MatDialog, MatDialogRef, MatDialogModule, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+
 import { RegisterComponent } from '../register/register.component';
 import { AuthService } from '../../services/auth/auth.service';
-import { Router } from '@angular/router';
-import { UserDataService } from '../../services/userdata.service';
-import { catchError, EMPTY, finalize, map, tap } from 'rxjs';
-import { HttpErrorResponse } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
-import { UserData } from '../../models/userdata.model';
 
 export interface DialogData {
   name: string;
@@ -28,87 +16,73 @@ export interface DialogData {
 }
 
 @Component({
-  selector: 'login-component',
+  selector: 'app-login',
+  standalone: true,
   templateUrl: './login.component.html',
+  styleUrls: ['./login.component.scss'],
   imports: [
+    CommonModule,
+    FormsModule,
+    MatDialogModule,
     MatFormFieldModule,
     MatInputModule,
-    FormsModule,
-    MatButtonModule,
-    MatDialogTitle,
-    MatDialogContent,
-    MatDialogClose,
-    MatDialogModule,
-    CommonModule
-  ],
-  providers: [UserDataService]
+    MatButtonModule
+  ]
 })
-
 export class LoginComponent {
   username = '';
   password = '';
   errorMessage = '';
   loading: boolean = false;
 
-  constructor(private authService: AuthService, private router: Router, private userDataService: UserDataService) { }
+  loading = false;
+  errorMessage = '';
 
-  readonly dialogRef = inject(MatDialogRef<LoginComponent>);
-  readonly data = inject<DialogData>(MAT_DIALOG_DATA);
-  readonly dialog = inject(MatDialog);
+  dialogRef = inject(MatDialogRef<LoginComponent>);
+  dialog = inject(MatDialog);
+  data = inject<DialogData>(MAT_DIALOG_DATA);
 
-  onNoClick(): void {
+  constructor(
+    private auth: AuthService,
+    private router: Router,
+  ) { }
+
+  onClose(): void {
     this.dialogRef.close();
   }
 
   openRegister(): void {
-    const dialogRef = this.dialog.open(RegisterComponent, {
-      data: { username: this.username, password: this.password },
-    });
-    dialogRef.afterClosed().subscribe((result: undefined) => {
-      console.log('The dialog was closed');
-      if (result !== undefined) {
+    const dialogRef = this.dialog.open(RegisterComponent);
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
         this.username = result;
       }
     });
   }
 
-
-  onLogin() {
-    this.errorMessage = '';
+  submit(): void {
     if (!this.username || !this.password) {
-      this.errorMessage = 'Please enter username and password';
+      this.errorMessage = 'Please enter a username and password.';
       return;
     }
 
     this.loading = true;
-    this.authService.login(this.username, this.password)
-      .pipe(
-        map((res: { token: string }) => res?.token ?? null),
-        catchError((err: HttpErrorResponse) => {
-          const serverMsg =
-            err.error?.message ||
-            err.error?.error ||
-            (typeof err.error === 'string' ? err.error : null);
-          if (serverMsg) {
-            this.errorMessage = serverMsg;
-          } else if (err.status === 0) {
-            this.errorMessage = 'Network error: cannot reach server';
-          } else if (err.status === 401) {
-            this.errorMessage = 'Invalid username or password';
-          } else {
-            this.errorMessage = `Login failed (${err.status}): ${err.statusText || 'server error'}`;
-          }
-          return EMPTY; // stop the stream; UI updated by setting this.errorMessage
-        }),
-        finalize(() => this.loading = false)
-      )
-      .subscribe(token => {
-        if (token) {
-          this.dialogRef.close();
-          this.router.navigate(['/homepage']);
-        } else if (!this.errorMessage) {
-          this.errorMessage = 'Login failed: no token returned';
-        }
-      });
+    this.errorMessage = '';
+
+    this.auth.login(this.username, this.password).subscribe({
+      next: () => {
+        this.dialogRef.close();    // login successful → close dialog
+        this.router.navigate(['homepage']);
+      },
+      error: (err) => {
+        this.loading = false;
+        this.errorMessage =
+          err.error?.message || 'Invalid username or password.';
+      },
+      complete: () => {
+        this.loading = false;
+      }
+    });
   }
 }

@@ -1,22 +1,33 @@
-<h1 mat-dialog-title>Login to your Account</h1>
+<h2 mat-dialog-title>Login</h2>
+
 <mat-dialog-content>
-    <mat-form-field appearance="fill">
-        <label>Username</label>
-        <input matInput [(ngModel)]="username" [disabled]="loading" />
-    </mat-form-field>
-    <mat-form-field appearance="fill">
-        <label>Password</label>
-        <input matInput [(ngModel)]="password" type="password" [disabled]="loading" />
-    </mat-form-field>
-    <div *ngIf="errorMessage" class="login-error" role="alert">
+
+    <div class="error" *ngIf="errorMessage">
         {{ errorMessage }}
     </div>
+
+    <mat-form-field appearance="outline" style="width: 100%;">
+        <mat-label>Username</mat-label>
+        <input matInput [(ngModel)]="username" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" style="width: 100%;">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" [(ngModel)]="password" />
+    </mat-form-field>
+
 </mat-dialog-content>
-<mat-dialog-actions>
-    <button mat-button (click)="openRegister()" [disabled]="loading">Register</button>
-    <button mat-button (click)="onLogin()" [disabled]="loading">
-        <span *ngIf="loading">Logging in...</span>
-        <span *ngIf="!loading">Login</span>
+
+<mat-dialog-actions align="end">
+
+    <button mat-button (click)="openRegister()" color="primary">
+        Register
     </button>
-    <button mat-button [mat-dialog-close]="username" cdkFocusInitial [disabled]="loading">Continue</button>
+
+    <button mat-button (click)="onClose()">Cancel</button>
+
+    <button mat-raised-button color="accent" (click)="submit()" [disabled]="loading">
+        {{ loading ? 'Logging in...' : 'Login' }}
+    </button>
+
 </mat-dialog-actions>
