@@ -11,14 +11,12 @@
     flex-direction: column;
 }
 
-.profile-image {
-    width: 60px;
-    height: 60px;
+.avatar {
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
-    background-image: var(--avatar-url);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    object-fit: cover; // prevents stretching
+    border: 2px solid white; // optional
 }
 
 .profile-header-text {

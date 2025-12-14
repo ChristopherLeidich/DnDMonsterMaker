@@ -8,17 +8,20 @@ import { AuthService } from './auth/auth.service';
 export class UserdataService {
   private readonly API = 'http://localhost:3000/api/users';
 
-  constructor(private http: HttpClient, private authService: AuthService) { }
+  constructor(private http: HttpClient) { }
 
+  // Fetch fresh profile data (useful on app load or refresh)
   getMe(): Observable<UserData> {
-    return this.http.get<UserData>(`${this.API}/me`, {
-      headers: {
-        Authorization: `Bearer ${localStorage.getItem(this.authService.TOKEN_KEY)}`,
-      }
-    });
+    return this.http.get<UserData>(`${this.API}/me`);
   }
 
-  getAllUsers() {
+  // Admin / social feature
+  getAllUsers(): Observable<UserData[]> {
     return this.http.get<UserData[]>(`${this.API}/all`);
+  }
+
+  // Example: profile update
+  updateProfile(profile: Partial<UserData>) {
+    return this.http.put(`${this.API}/me`, profile);
   }
 }

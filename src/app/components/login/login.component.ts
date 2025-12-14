@@ -1,22 +1,14 @@
-import { Component, inject, Optional } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import {
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-  MatDialogActions,
-  MatDialogClose,
-  MatDialogContent,
-  MatDialogRef,
-  MatDialogTitle,
-  MatDialog,
-} from '@angular/material/dialog';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { MatDialog, MatDialogRef, MatDialogModule, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+
 import { RegisterComponent } from '../register/register.component';
 import { AuthService } from '../../services/auth/auth.service';
-import { Router } from '@angular/router';
-import { CommonModule } from '@angular/common';
 
 export interface DialogData {
   name: string;
@@ -25,43 +17,69 @@ export interface DialogData {
 
 @Component({
   selector: 'app-login',
+  standalone: true,
   templateUrl: './login.component.html',
-  imports: [MatButtonModule, MatFormFieldModule, MatInputModule, FormsModule, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle, MatDialogModule, CommonModule],
-  styleUrls: ['./login.component.scss']
+  styleUrls: ['./login.component.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatDialogModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule
+  ]
 })
 export class LoginComponent {
   username = '';
   password = '';
 
-  constructor(private auth: AuthService, private router: Router) { }
+  loading = false;
+  errorMessage = '';
 
-  readonly dialogRef = inject(MatDialogRef<LoginComponent>);
-  readonly data = inject<DialogData>(MAT_DIALOG_DATA);
-  readonly dialog = inject(MatDialog);
+  dialogRef = inject(MatDialogRef<LoginComponent>);
+  dialog = inject(MatDialog);
+  data = inject<DialogData>(MAT_DIALOG_DATA);
 
-  onNoClick(): void {
+  constructor(
+    private auth: AuthService,
+    private router: Router,
+  ) { }
+
+  onClose(): void {
     this.dialogRef.close();
   }
 
   openRegister(): void {
     const dialogRef = this.dialog.open(RegisterComponent);
-    dialogRef.afterClosed().subscribe((result: undefined) => {
-      console.log('The dialog was closed');
-      if (result !== undefined) {
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
         this.username = result;
       }
     });
   }
 
   submit(): void {
+    if (!this.username || !this.password) {
+      this.errorMessage = 'Please enter a username and password.';
+      return;
+    }
+
+    this.loading = true;
+    this.errorMessage = '';
+
     this.auth.login(this.username, this.password).subscribe({
-      next: (res) => {
-        this.auth.setLoggedInUser(res.user);
-        this.dialogRef.close();
+      next: () => {
+        this.dialogRef.close();    // login successful → close dialog
         this.router.navigate(['homepage']);
       },
       error: (err) => {
-        console.error("Login failed", err);
+        this.loading = false;
+        this.errorMessage =
+          err.error?.message || 'Invalid username or password.';
+      },
+      complete: () => {
+        this.loading = false;
       }
     });
   }

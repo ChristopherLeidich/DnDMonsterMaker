@@ -1,108 +1,65 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  FormsModule,
-  FormControl,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import {
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-  MatDialogActions,
-  MatDialogClose,
-  MatDialogContent,
-  MatDialogRef,
-  MatDialogTitle,
-} from '@angular/material/dialog';
+import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
+import { MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { merge } from 'rxjs';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { UserData } from '../../models/userdata.model';
+import { MatButtonModule } from '@angular/material/button';
 import { AuthService } from '../../services/auth/auth.service';
 
 @Component({
   selector: 'app-register',
   standalone: true,
+  templateUrl: './register.component.html',
+  styleUrls: ['./register.component.scss'],
   imports: [
     CommonModule,
+    ReactiveFormsModule,
+    MatDialogModule,
     MatFormFieldModule,
     MatInputModule,
-    FormsModule,
-    ReactiveFormsModule,
-    MatButtonModule,
-    MatDialogTitle,
-    MatDialogContent,
-    MatDialogActions,
-    MatDialogClose,
-    MatDialogModule,
-  ],
-  templateUrl: './register.component.html',
-  styleUrl: './register.component.scss',
+    MatButtonModule
+  ]
 })
 export class RegisterComponent {
-  readonly dialogRef = inject(MatDialogRef<RegisterComponent>);
-  readonly data = inject<UserData>(MAT_DIALOG_DATA);
+  private dialogRef = inject(MatDialogRef<RegisterComponent>);
+  private auth = inject(AuthService);
+  private fb = inject(FormBuilder);
+  loading = false;
+  errorMessage = '';
 
-  // ✅ Add these fields so ngModel in the template has something to bind to
-  username: string = '';
-  password: string = '';
-  gender: string = '';
-  bio: string = '';
-  avatarUrl: string = '';
+  form = this.fb.group({
+    username: ['', Validators.required],
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', Validators.required],
+    gender: ['', Validators.required],
+    bio: ['', Validators.required],
+    avatarUrl: ['', Validators.required],
+  });
 
+  submit(): void {
+    if (this.form.invalid) return;
 
-  readonly email = new FormControl('', [
-    Validators.required,
-    Validators.email,
-  ]);
-  errorMessage = signal('');
+    this.loading = true;
+    this.errorMessage = '';
 
-  constructor(private authService: AuthService) {
-    merge(this.email.statusChanges, this.email.valueChanges)
-      .pipe(takeUntilDestroyed())
-      .subscribe(() => this.updateErrorMessage());
+    this.auth.register(this.form.value as any).subscribe({
+      next: () => {
+        // Close dialog and return username to login dialog
+        this.dialogRef.close(this.form.value.username);
+      },
+      error: (err) => {
+        this.errorMessage =
+          err.error?.message || 'Registration failed.';
+        this.loading = false;
+      },
+      complete: () => {
+        this.loading = false;
+      }
+    });
   }
 
-  updateErrorMessage() {
-    if (this.email.hasError('required')) {
-      this.errorMessage.set('You must enter a value');
-    } else if (this.email.hasError('email')) {
-      this.errorMessage.set('Not a valid email');
-    } else {
-      this.errorMessage.set('');
-    }
-  }
-
-  onNoClick(): void {
+  cancel(): void {
     this.dialogRef.close();
-  }
-
-  // ✅ Optional: this is only necessary if your HTML uses `username()` (function) instead of `username` (property)
-  usernameFn(): string {
-    return this.username;
-  }
-
-  register() {
-    if (!this.username || !this.email.value || !this.password || !this.gender || !this.bio || !this.avatarUrl) {
-      this.errorMessage.set('All fields are required');
-      return;
-    }
-    this.authService.register(this.username, this.email.value, this.password, this.gender, this.bio, this.avatarUrl)
-      .subscribe({
-        next: () => {
-          this.dialogRef.close();
-        },
-        error: (err) => {
-          this.errorMessage.set(err.error?.error || 'Registration failed');
-        }
-      });
   }
 }
