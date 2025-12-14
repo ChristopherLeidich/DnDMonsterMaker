@@ -38,10 +38,10 @@ export class LoginComponent {
 
   dialogRef = inject(MatDialogRef<LoginComponent>);
   dialog = inject(MatDialog);
+  auth = inject(AuthService);
   data = inject<DialogData>(MAT_DIALOG_DATA);
 
   constructor(
-    private auth: AuthService,
     private router: Router,
   ) { }
 

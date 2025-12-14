@@ -11,21 +11,21 @@
         <ng-container *ngIf="currentUser$ | async as currentUser">
 
             <mat-card-header class="profile-header">
-                <img [src]="currentUser.profile.avatarUrl" alt="Avatar" class="avatar" />
+                <img [src]="currentUser?.profile?.avatarUrl" alt="Avatar" class="avatar" />
             </mat-card-header>
             <div class="profile-text">
                 <mat-card-title>
-                    Username: {{ currentUser.username }}
+                    Username: {{ currentUser?.username }}
                 </mat-card-title>
 
                 <mat-card-subtitle>
-                    Email: {{ currentUser.email }}
+                    Email: {{ currentUser?.email }}
                 </mat-card-subtitle>
             </div>
 
             <mat-card-content class="profile-body">
-                <p>Bio: {{ currentUser.profile.bio }}</p>
-                <p>Gender: {{ currentUser.profile.gender }}</p>
+                <p>Bio: {{ currentUser?.profile?.bio }}</p>
+                <p>Gender: {{ currentUser?.profile?.gender }}</p>
             </mat-card-content>
 
             <mat-card-actions class="profile-actions">
