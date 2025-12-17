@@ -27,12 +27,30 @@ export const npcController = {
         }
     },
 
-    async list(req: any, res: Response) {
+    async list(req: AuthRequest, res: Response) {
         try {
-            // ✅ Nur öffentliche NPCs anzeigen (public === true)
-            const npcs = await MainDataSource.getRepository(NPC).find({
-                where: { public: true }
-            });
+            let query = MainDataSource.getRepository(NPC).createQueryBuilder('npc');
+            
+            // ✅ Nur öffentliche NPCs ODER eigene private NPCs
+            if (req.user?.id) {
+                // Eingeloggt: öffentliche + eigene + (Admin/Moderator sehen alle)
+                if (['admin', 'moderator'].includes(req.user?.role || '')) {
+                    // Admin/Moderator sehen ALLE NPCs
+                    query = query.orderBy('npc.name', 'ASC');
+                } else {
+                    // Normale User sehen: öffentliche + eigene
+                    query = query.where(
+                        '(npc.public = true OR npc.createdByUserId = :userId)',
+                        { userId: req.user.id }
+                    ).orderBy('npc.name', 'ASC');
+                }
+            } else {
+                // Nicht eingeloggt: nur öffentliche
+                query = query.where('npc.public = true')
+                    .orderBy('npc.name', 'ASC');
+            }
+            
+            const npcs = await query.getMany();
             res.json(npcs);
         } catch (err) {
             console.error('List NPCs error:', err);
