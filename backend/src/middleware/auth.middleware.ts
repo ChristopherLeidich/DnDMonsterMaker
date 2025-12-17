@@ -53,3 +53,21 @@ export const isModeratorOrAdmin = (
   }
   next();
 };
+
+export const optionalAuthMiddleware = (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const authHeader = req.headers.authorization;
+    if (authHeader) {
+      const token = authHeader.split(" ")[1];
+      const decoded: any = jwt.verify(token, JWT_SECRET);
+      req.user = decoded;
+    }
+  } catch (err) {
+    // Fehler ignorieren, User bleibt undefined
+  }
+  next();
+};

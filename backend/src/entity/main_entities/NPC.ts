@@ -95,6 +95,9 @@ export class NPC {
     @Column({ nullable: true })
     createdByUserId: string
 
+    @Column({ type: "boolean", default: true})
+    public: boolean
+
     @OneToOne(() => NPCAttributes, { cascade: true, eager: true })
     @JoinColumn()
     attributes: NPCAttributes

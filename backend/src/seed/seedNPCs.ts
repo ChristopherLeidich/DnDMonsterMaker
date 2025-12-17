@@ -60,6 +60,7 @@ export async function seedNPCs(faker: Faker) {
         npc.hasLegendaryActions = faker.datatype.boolean();
         npc.LegendaryCount = faker.number.int({ min: 1, max: 6 });
         npc.createdByUserId = "00000000-0000-0000-0000-000000000000";
+        npc.public = true;
 
     npc.attributes = new NPCAttributes();
         npc.attributes.strength = 14;

@@ -4,6 +4,9 @@ import { NPC } from '../entity/main_entities/NPC';
 import { NPC_Traits } from '../entity/main_entities/NPC_Traits';
 import { NPC_Actions } from '../entity/main_entities/NPC_Actions';
 import { AuthRequest } from '../middleware/auth.middleware';
+import jwt from 'jsonwebtoken';
+
+const JWT_SECRET = 'your_jwt_secret'; // Holen Sie sich das Secret aus Ihrer Konfiguration
 
 export const npcController = {
     async create(req: any, res: Response) {
@@ -26,9 +29,10 @@ export const npcController = {
 
     async list(req: any, res: Response) {
         try {
-            // Optional: Nur öffentliche NPCs anzeigen (createdByUserId === null)
-            // Oder alle anzeigen - je nach Anforderung
-            const npcs = await MainDataSource.getRepository(NPC).find();
+            // ✅ Nur öffentliche NPCs anzeigen (public === true)
+            const npcs = await MainDataSource.getRepository(NPC).find({
+                where: { public: true }
+            });
             res.json(npcs);
         } catch (err) {
             console.error('List NPCs error:', err);
@@ -45,8 +49,8 @@ export const npcController = {
             
             if (!npc) return res.status(404).json({ error: 'Not found' });
             
-            // ✅ Nur Besitzer oder Admin/Moderator darf sehen
-            if (npc.createdByUserId && npc.createdByUserId !== req.user?.id && !['admin', 'moderator'].includes(req.user?.role || '')) {
+            // ✅ Nur prüfen wenn private
+            if (!npc.public && npc.createdByUserId !== req.user?.id && !['admin', 'moderator'].includes(req.user?.role || '')) {
                 return res.status(403).json({ error: 'Not authorized to view this NPC' });
             }
             
