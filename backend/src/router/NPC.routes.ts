@@ -1,13 +1,13 @@
-import { Router } from "express";
-import { npcController } from "../controller/NPC.controller";
-import { authMiddleware } from "../middleware/auth.middleware";
+import { Router } from 'express';
+import { npcController } from '../controller/NPC.controller';
+import { authMiddleware, isModeratorOrAdmin } from '../middleware/auth.middleware';
 
-const router = Router();
+const npcRoutes = Router();
 
-router.post("/", authMiddleware.verifyToken, npcController.create);
-router.get("/", npcController.list);
-router.get("/:id", npcController.getById);
-router.put("/:id", authMiddleware.verifyToken, npcController.update);
-router.delete("/:id", authMiddleware.verifyToken, npcController.delete);
+npcRoutes.post('/', npcController.create);
+npcRoutes.get('/', npcController.list);
+npcRoutes.get('/:id', npcController.getById);
+npcRoutes.put('/:id', authMiddleware, npcController.update);
+npcRoutes.delete('/:id', authMiddleware, npcController.delete); // ← Authentifizierung erforderlich
 
-export { router as npcRoutes };
+export { npcRoutes };

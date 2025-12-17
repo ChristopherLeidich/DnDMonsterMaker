@@ -92,7 +92,7 @@ export class NPC {
     @Column({ type: "int", nullable: true, default: 3 })
     LegendaryCount: number
 
-    @Column({ type: "uuid" })
+    @Column({ nullable: true })
     createdByUserId: string
 
     @OneToOne(() => NPCAttributes, { cascade: true, eager: true })
