@@ -17,6 +17,7 @@ import { UserdataService } from '../../services/userdata.service';
 import { UserData } from '../../models/userdata.model';
 import { AuthService } from '../../services/auth/auth.service';
 import { MatIconModule } from '@angular/material/icon';
+import { catchError, of } from 'rxjs';
 
 
 @Component({
@@ -28,19 +29,32 @@ import { MatIconModule } from '@angular/material/icon';
 export class AdmindashboardComponent {
   readonly username = model('');
   readonly password = model('');
-  readonly dialog = inject(MatDialog);
   userservices = inject(UserdataService);
   snackBar = inject(MatSnackBarModule);
 
   displayedColumns: string[] = ['id', 'username', 'email', 'role', 'bio', 'gender', 'avatarUrl'];
 
   dataSourceUserData = new MatTableDataSource<UserData>();
-
+  authService = inject(AuthService);
+  isLoggedIn$ = this.authService.currentUser$;
+  errorMessage = '';
   totalItems: number = 0;
   pageSize: number = 10;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
-  userData = toSignal(this.userservices.getAllUsers(), { initialValue: [] });
+  userData = toSignal(
+    this.userservices.getAllUsers().pipe(
+      catchError((err) => {
+        if (err.status === 401 || err.status === 403) {
+          this.errorMessage = 'You must be logged in as an admin to view this page.';
+        } else {
+          this.errorMessage = 'Failed to load users.';
+        }
+        return of([]);
+      })
+    ),
+    { initialValue: [] }
+  );
 
 
   constructor() {
@@ -60,16 +74,6 @@ export class AdmindashboardComponent {
       // z.B. Snackbar oder alert('Kopiert!')
     });
   }
-
-  /*   get isLoggedIn(): boolean {
-      return this.authService.isAuthenticated();
-    } */
-
-  /*   deleteUser(id: number) {
-      if (confirm('Willst du diesen User wirklich löschen?')) {
-        this.userservices.deleteUser(id);
-      }
-    } */
 
   onPageChange(event: any) {
     this.pageSize = event.pageSize;

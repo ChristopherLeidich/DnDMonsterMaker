@@ -15,7 +15,7 @@ import { LoginComponent } from './components/login/login.component';
   imports: [RouterOutlet, MatSidenav, MatToolbarModule, MatListModule, MatIconModule, CommonModule, RouterModule, MatDialogModule, MatIconModule, ProfilecardComponent, MatSidenavContainer, MatSidenavContent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
-  standalone: true
+  standalone: true,
 })
 export class AppComponent {
   readonly username = model('');

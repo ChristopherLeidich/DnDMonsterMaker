@@ -45,7 +45,6 @@ export class RegisterComponent {
 
     this.auth.register(this.form.value as any).subscribe({
       next: () => {
-        // Close dialog and return username to login dialog
         this.dialogRef.close(this.form.value.username);
       },
       error: (err) => {
@@ -58,7 +57,6 @@ export class RegisterComponent {
       }
     });
   }
-
   cancel(): void {
     this.dialogRef.close();
   }

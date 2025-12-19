@@ -6,19 +6,19 @@
         {{ errorMessage }}
     </div>
 
-    <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-form-field appearance="outline" class="input">
         <mat-label>Username</mat-label>
         <input matInput [(ngModel)]="username" />
     </mat-form-field>
 
-    <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-form-field appearance="outline" class="input">
         <mat-label>Password</mat-label>
         <input matInput type="password" [(ngModel)]="password" />
     </mat-form-field>
 
 </mat-dialog-content>
 
-<mat-dialog-actions align="end">
+<mat-dialog-actions align="end" class="actions">
 
     <button mat-button (click)="openRegister()" color="primary">
         Register

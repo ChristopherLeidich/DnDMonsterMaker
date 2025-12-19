@@ -9,14 +9,14 @@ const JWT_SECRET = process.env['JWT_SECRET'] || 'your-secret-key';
 export const userController = {
   async create(req: Request, res: Response) {
     try {
-      const { username, email, password } = req.body;
-      
+      const { username, email, password, gender, bio, avatarUrl } = req.body;
+
       // ✅ Nutze userService zum Hashen
       const hashedPassword = await userService.hashPassword(password);
-      
-      const user = new User({ username, email, password: hashedPassword });
+
+      const user = new User({ username, email, password: hashedPassword, gender, bio, avatarUrl });
       await user.save();
-      
+
       const out = user.toObject();
       if (out?.password) {
         delete (out as any).password;
@@ -177,14 +177,14 @@ export const userController = {
         { expiresIn: "24h" }
       );
 
-      return res.json({ 
-        token, 
-        user: { 
-          id: user._id, 
-          username: user.username, 
-          email: user.email, 
-          role: user.role 
-        } 
+      return res.json({
+        token,
+        user: {
+          id: user._id,
+          username: user.username,
+          email: user.email,
+          role: user.role
+        }
       });
     } catch (err) {
       logger.error("Login error:", err);

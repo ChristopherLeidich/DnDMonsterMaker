@@ -27,7 +27,9 @@ export interface DialogData {
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule
-  ]
+  ],
+  providers: [{ provide: MatDialogRef, useValue: {} },
+  { provide: MAT_DIALOG_DATA, useValue: {} }]
 })
 export class LoginComponent {
   username = '';
@@ -36,7 +38,7 @@ export class LoginComponent {
   loading = false;
   errorMessage = '';
 
-  dialogRef = inject(MatDialogRef<LoginComponent>);
+  dialogRef = inject(MatDialogRef);
   dialog = inject(MatDialog);
   auth = inject(AuthService);
   data = inject<DialogData>(MAT_DIALOG_DATA);

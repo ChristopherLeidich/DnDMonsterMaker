@@ -1,3 +1,9 @@
+<mat-card *ngIf="errorMessage" class="error-card">
+  <mat-card-content class="error-text">
+    {{ errorMessage }}
+  </mat-card-content>
+</mat-card>
+
 <div class="admin-dashboard">
   <mat-card>
     <mat-card-header>

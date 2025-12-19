@@ -39,7 +39,7 @@ export class AuthService {
     bio: string;
     avatarUrl: string;
   }) {
-    return this.http.post(`${this.API}/register`, data);
+    return this.http.post(`${this.API}/`, data);
   }
 
   logout(): void {
