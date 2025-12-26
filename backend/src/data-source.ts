@@ -13,7 +13,7 @@ export const MainDataSource = new DataSource({
     password: process.env.MAINDB_PASSWORD || "example",
     database: process.env.MAINDB_NAME || "maindb",
     synchronize: true,
-    logging: true,
+    logging: false,
     entities: ["src/entity/main_entities/*.{js,ts}"],
     migrations: [],
     subscribers: [],

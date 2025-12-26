@@ -244,7 +244,6 @@
       </div>
     </div>
 
-    <!-- TRAITS & SPECIAL ABILITIES -->
     <div class="form-section">
       <h2 class="section-title">Traits & Special Abilities</h2>
       
@@ -296,7 +295,6 @@
       </button>
     </div>
 
-    <!-- ACTIONS -->
     <div class="form-section">
       <h2 class="section-title">Actions</h2>
       
@@ -395,6 +393,99 @@
       <button type="button" class="btn-add-action" (click)="addAction()">
         + Add Action
       </button>
+    </div>
+
+    <div class="form-section">
+      <h2 class="section-title">Legendary Actions</h2>
+      
+      <div class="legendary-toggle-row">
+        <div class="checkbox-field">
+          <input 
+            type="checkbox" 
+            id="hasLegendaryActions" 
+            formControlName="hasLegendaryActions"
+          >
+          <label for="hasLegendaryActions">This creature has Legendary Actions</label>
+        </div>
+
+        <div class="form-field legendary-count-field" *ngIf="hasLegendaryActionsEnabled">
+          <label for="legendaryActionCount">Legendary Actions per Round</label>
+          <input 
+            type="number" 
+            id="legendaryActionCount" 
+            formControlName="legendaryActionCount"
+            min="1"
+            max="10"
+          >
+        </div>
+      </div>
+
+      <div class="legendary-actions-content" *ngIf="hasLegendaryActionsEnabled">
+        <div class="legendary-actions-list" formArrayName="legendaryActions">
+          <div 
+            *ngFor="let legendaryAction of legendaryActionsFormArray.controls; let i = index" 
+            [formGroupName]="i"
+            class="legendary-action-item"
+          >
+            <div class="legendary-action-header">
+              <h3 class="legendary-action-number">Legendary Action {{ i + 1 }}</h3>
+              <button 
+                type="button" 
+                class="btn-remove-legendary-action" 
+                (click)="removeLegendaryAction(i)"
+              >
+                Remove
+              </button>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field legendary-name-field">
+                <label [for]="'legendaryActionName' + i">Action Name *</label>
+                <input 
+                  type="text" 
+                  [id]="'legendaryActionName' + i" 
+                  formControlName="actionName"
+                  placeholder="e.g. Tail Attack"
+                >
+              </div>
+
+              <div class="form-field legendary-cost-field">
+                <label [for]="'legendaryActionCost' + i">Cost *</label>
+                <select 
+                  [id]="'legendaryActionCost' + i" 
+                  formControlName="cost"
+                >
+                  <option [value]="1">1 Action</option>
+                  <option [value]="2">2 Actions</option>
+                  <option [value]="3">3 Actions</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label [for]="'legendaryActionDescription' + i">Action Description *</label>
+              <textarea 
+                [id]="'legendaryActionDescription' + i" 
+                formControlName="actionDescription"
+                rows="3"
+                placeholder="e.g. The dragon makes a tail attack."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="empty-state" *ngIf="legendaryActionsFormArray.length === 0">
+            <p>No legendary actions added yet. Click "Add Legendary Action" to create powerful end-of-turn abilities!</p>
+          </div>
+        </div>
+
+        <button type="button" class="btn-add-legendary-action" (click)="addLegendaryAction()">
+          + Add Legendary Action
+        </button>
+      </div>
+
+      <div class="legendary-disabled-hint" *ngIf="!hasLegendaryActionsEnabled">
+        <p>Enable "This creature has Legendary Actions" above to add legendary actions.</p>
+      </div>
     </div>
 
     <div class="form-actions">

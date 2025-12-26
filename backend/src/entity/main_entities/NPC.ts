@@ -122,6 +122,6 @@ export class NPC {
     @OneToMany(() => NPC_Spells, spells => spells.npc, { cascade: true })
     spells: NPC_Spells[]
 
-    @OneToMany(() => NPC_Legendary_Actions, legendaryActions => legendaryActions.npc, { cascade: true })
+    @OneToMany(() => NPC_Legendary_Actions, legendaryActions => legendaryActions.npc, { cascade: true, eager: true })
     legendaryActions: NPC_Legendary_Actions[]
 }

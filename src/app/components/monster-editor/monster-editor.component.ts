@@ -68,8 +68,37 @@ export class MonsterEditorComponent implements OnInit
             wisdom: [10, [Validators.required, Validators.min(1), Validators.max(99)]],
             charisma: [10, [Validators.required, Validators.min(1), Validators.max(99)]],
             traits: this.formBuilder.array([]),
-            actions: this.formBuilder.array([])
+            actions: this.formBuilder.array([]),
+            hasLegendaryActions: [false],
+            legendaryActionCount: [3, [Validators.min(1), Validators.max(10)]],
+            legendaryActions: this.formBuilder.array([])
         });
+
+        this.setupLegendaryActionsListener();
+    }
+
+    private setupLegendaryActionsListener(): void
+    {
+        const hasLegendaryActionsControl = this.monsterForm.get('hasLegendaryActions');
+        
+        hasLegendaryActionsControl?.valueChanges.subscribe(
+            (hasLegendaryActionsEnabled: boolean) => 
+            {
+                const legendaryActionCountControl = this.monsterForm.get('legendaryActionCount');
+                
+                if (hasLegendaryActionsEnabled) 
+                {
+                    legendaryActionCountControl?.enable();
+                } 
+                else 
+                {
+                    legendaryActionCountControl?.disable();
+                    this.clearAllLegendaryActions();
+                }
+            }
+        );
+
+        this.monsterForm.get('legendaryActionCount')?.disable();
     }
 
     get traitsFormArray(): FormArray 
@@ -82,10 +111,19 @@ export class MonsterEditorComponent implements OnInit
         return this.monsterForm.get('actions') as FormArray;
     }
 
+    get legendaryActionsFormArray(): FormArray 
+    {
+        return this.monsterForm.get('legendaryActions') as FormArray;
+    }
+
+    get hasLegendaryActionsEnabled(): boolean
+    {
+        return this.monsterForm.get('hasLegendaryActions')?.value === true;
+    }
+
     createTraitFormGroup(): FormGroup 
     {
-        return this.formBuilder.group
-        (
+        return this.formBuilder.group(
             {
                 traitTitle: ['', Validators.required],
                 traitDescription: ['', Validators.required]
@@ -95,8 +133,7 @@ export class MonsterEditorComponent implements OnInit
 
     createActionFormGroup(): FormGroup 
     {
-        return this.formBuilder.group
-        (
+        return this.formBuilder.group(
             {
                 actionName: ['', Validators.required],
                 actionDescription: ['', Validators.required],
@@ -109,30 +146,59 @@ export class MonsterEditorComponent implements OnInit
         );
     }
 
+    createLegendaryActionFormGroup(): FormGroup 
+    {
+        return this.formBuilder.group(
+            {
+                actionName: ['New Legendary Action', Validators.required],
+                actionDescription: ['Describe the legendary action here.', Validators.required],
+                cost: [1, [Validators.required, Validators.min(1), Validators.max(3)]]
+            }
+        );
+    }
+
     addTrait(): void 
     {
-        this.traitsFormArray.push
-        (
+        this.traitsFormArray.push(
             this.createTraitFormGroup()
         );
     }
 
-    removeTrait(index: number): void 
+    removeTrait(traitIndex: number): void 
     {
-        this.traitsFormArray.removeAt(index);
+        this.traitsFormArray.removeAt(traitIndex);
     }
 
     addAction(): void 
     {
-        this.actionsFormArray.push
-        (
+        this.actionsFormArray.push(
             this.createActionFormGroup()
         );
     }
 
-    removeAction(index: number): void 
+    removeAction(actionIndex: number): void 
     {
-        this.actionsFormArray.removeAt(index);
+        this.actionsFormArray.removeAt(actionIndex);
+    }
+
+    addLegendaryAction(): void 
+    {
+        this.legendaryActionsFormArray.push(
+            this.createLegendaryActionFormGroup()
+        );
+    }
+
+    removeLegendaryAction(legendaryActionIndex: number): void 
+    {
+        this.legendaryActionsFormArray.removeAt(legendaryActionIndex);
+    }
+
+    clearAllLegendaryActions(): void
+    {
+        while (this.legendaryActionsFormArray.length > 0) 
+        {
+            this.legendaryActionsFormArray.removeAt(0);
+        }
     }
 
     private checkEditMode(): void 
@@ -150,6 +216,22 @@ export class MonsterEditorComponent implements OnInit
     private loadMonsterForEdit(monsterId: string): void 
     {
         this.isLoading = true;
+        
+        while (this.traitsFormArray.length > 0) 
+        {
+            this.traitsFormArray.removeAt(0);
+        }
+        
+        while (this.actionsFormArray.length > 0) 
+        {
+            this.actionsFormArray.removeAt(0);
+        }
+        
+        while (this.legendaryActionsFormArray.length > 0) 
+        {
+            this.legendaryActionsFormArray.removeAt(0);
+        }
+        
         this.npcService.getNpcById(monsterId).subscribe(
         {
             next: (monster) => 
@@ -168,8 +250,7 @@ export class MonsterEditorComponent implements OnInit
 
     private populateForm(monster: any): void 
     {
-        this.monsterForm.patchValue
-        (
+        this.monsterForm.patchValue(
             {
                 name: monster.name,
                 species: monster.species,
@@ -191,19 +272,19 @@ export class MonsterEditorComponent implements OnInit
                 constitution: monster.attributes?.constitution || 10,
                 intelligence: monster.attributes?.intelligence || 10,
                 wisdom: monster.attributes?.wisdom || 10,
-                charisma: monster.attributes?.charisma || 10
+                charisma: monster.attributes?.charisma || 10,
+                hasLegendaryActions: monster.hasLegendaryActions || false,
+                legendaryActionCount: monster.LegendaryCount || 3
             }
         );
 
         if (monster.traits && monster.traits.length > 0) 
         {
-            monster.traits.forEach
-            (
+            monster.traits.forEach(
                 (trait: any) => 
                 {
                     const traitGroup = this.createTraitFormGroup();
-                    traitGroup.patchValue
-                    (
+                    traitGroup.patchValue(
                         {
                             traitTitle: trait.traitTitle,
                             traitDescription: trait.traitDescription
@@ -216,13 +297,11 @@ export class MonsterEditorComponent implements OnInit
 
         if (monster.actions && monster.actions.length > 0) 
         {
-            monster.actions.forEach
-            (
+            monster.actions.forEach(
                 (action: any) => 
                 {
                     const actionGroup = this.createActionFormGroup();
-                    actionGroup.patchValue
-                    (
+                    actionGroup.patchValue(
                         {
                             actionName: action.actionName,
                             actionDescription: action.actionDescription,
@@ -234,6 +313,24 @@ export class MonsterEditorComponent implements OnInit
                         }
                     );
                     this.actionsFormArray.push(actionGroup);
+                }
+            );
+        }
+
+        if (monster.legendaryActions && monster.legendaryActions.length > 0) 
+        {
+            monster.legendaryActions.forEach(
+                (legendaryAction: any) => 
+                {
+                    const legendaryActionGroup = this.createLegendaryActionFormGroup();
+                    legendaryActionGroup.patchValue(
+                        {
+                            actionName: legendaryAction.actionName,
+                            actionDescription: legendaryAction.actionDescription,
+                            cost: legendaryAction.cost
+                        }
+                    );
+                    this.legendaryActionsFormArray.push(legendaryActionGroup);
                 }
             );
         }
@@ -287,7 +384,8 @@ export class MonsterEditorComponent implements OnInit
             DamageVulnerabilities: [],
             ConditionImmunities: [],
             isSpellcaster: false,
-            hasLegendaryActions: false,
+            hasLegendaryActions: formValue.hasLegendaryActions,
+            LegendaryCount: formValue.legendaryActionCount,
             createdByUserId: '00000000-0000-0000-0000-000000000000',
             attributes: {
                 strength: formValue.strength,
@@ -333,7 +431,7 @@ export class MonsterEditorComponent implements OnInit
             traits: formValue.traits || [],
             actions: formValue.actions || [],
             spells: [],
-            legendaryActions: []
+            legendaryActions: formValue.legendaryActions || []
         };
         
         return monsterData;

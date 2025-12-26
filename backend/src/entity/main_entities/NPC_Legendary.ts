@@ -15,6 +15,6 @@ export class NPC_Legendary_Actions {
     @Column()
     cost: number
 
-    @ManyToOne(() => NPC, npc => npc.legendaryActions, { onDelete: 'CASCADE', eager: true })
+    @ManyToOne(() => NPC, npc => npc.legendaryActions, { onDelete: 'CASCADE', })
     npc: NPC
 }
