@@ -58,27 +58,27 @@
     <div class="statblock-section ability-scores-grid">
       <div class="ability-score-block">
         <span class="ability-name">STR</span>
-        <span class="ability-value">{{ currentNpc.attributes?.strength ?? 10 }} ({{ getAbilityModifierString(currentNpc.attributes?.strength_modifier ?? 0) }})</span>
+        <span class="ability-value">{{ currentNpc.attributes.strength }} ({{ getAbilityModifierString(currentNpc.attributes.strength_modifier) }})</span>
       </div>
       <div class="ability-score-block">
         <span class="ability-name">DEX</span>
-        <span class="ability-value">{{ currentNpc.attributes?.dexterity ?? 10 }} ({{ getAbilityModifierString(currentNpc.attributes?.dexterity_modifier ?? 0) }})</span>
+        <span class="ability-value">{{ currentNpc.attributes.dexterity }} ({{ getAbilityModifierString(currentNpc.attributes.dexterity_modifier) }})</span>
       </div>
       <div class="ability-score-block">
         <span class="ability-name">CON</span>
-        <span class="ability-value">{{ currentNpc.attributes?.constitution ?? 10 }} ({{ getAbilityModifierString(currentNpc.attributes?.constitution_modifier ?? 0) }})</span>
+        <span class="ability-value">{{ currentNpc.attributes.constitution }} ({{ getAbilityModifierString(currentNpc.attributes.constitution_modifier) }})</span>
       </div>
       <div class="ability-score-block">
         <span class="ability-name">INT</span>
-        <span class="ability-value">{{ currentNpc.attributes?.intelligence ?? 10 }} ({{ getAbilityModifierString(currentNpc.attributes?.intelligence_modifier ?? 0) }})</span>
+        <span class="ability-value">{{ currentNpc.attributes.intelligence }} ({{ getAbilityModifierString(currentNpc.attributes.intelligence_modifier) }})</span>
       </div>
       <div class="ability-score-block">
         <span class="ability-name">WIS</span>
-        <span class="ability-value">{{ currentNpc.attributes?.wisdom ?? 10 }} ({{ getAbilityModifierString(currentNpc.attributes?.wisdom_modifier ?? 0) }})</span>
+        <span class="ability-value">{{ currentNpc.attributes.wisdom }} ({{ getAbilityModifierString(currentNpc.attributes.wisdom_modifier) }})</span>
       </div>
       <div class="ability-score-block">
         <span class="ability-name">CHA</span>
-        <span class="ability-value">{{ currentNpc.attributes?.charisma ?? 10 }} ({{ getAbilityModifierString(currentNpc.attributes?.charisma_modifier ?? 0) }})</span>
+        <span class="ability-value">{{ currentNpc.attributes.charisma }} ({{ getAbilityModifierString(currentNpc.attributes.charisma_modifier) }})</span>
       </div>
     </div>
 
@@ -122,6 +122,7 @@
     </svg>
 
     <div class="statblock-section" *ngIf="currentNpc.traits && currentNpc.traits.length > 0">
+      <h2 class="section-heading">Traits</h2>
       <div class="creature-trait" *ngFor="let trait of currentNpc.traits">
         <p class="trait-content">
           <span class="trait-title">{{ trait.traitTitle }}.</span>
@@ -154,7 +155,7 @@
       </div>
     </div>
 
-    <svg class="divider-line" height="5" width="100%" *ngIf="currentNpc.isSpellcaster && currentNpc.spells && currentNpc.spells.length > 0">
+    <svg class="divider-line" height="5" width="100%" *ngIf="(currentNpc.traits && currentNpc.traits.length > 0) || (currentNpc.isSpellcaster && currentNpc.spells && currentNpc.spells.length > 0)">
       <polyline points="0,0 400,2.5 0,5"></polyline>
     </svg>
 
