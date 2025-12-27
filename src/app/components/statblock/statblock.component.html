@@ -11,14 +11,12 @@
           <button 
             class="menu-trigger" 
             (click)="toggleMenu($event)"
-            [attr.aria-expanded]="isMenuOpen"
-          >
+            [attr.aria-expanded]="isMenuOpen">
             ⋮
           </button>
           <div 
             class="menu-dropdown" 
-            *ngIf="isMenuOpen"
-          >
+            *ngIf="isMenuOpen">
             <button class="menu-item edit-item" (click)="navigateToEdit()">
               <span class="menu-icon">✏️</span>
               Edit Monster
@@ -185,7 +183,6 @@
         </p>
       </div>
     </div>
-
   </div>
 
   <div class="loading-state" *ngIf="isLoading">

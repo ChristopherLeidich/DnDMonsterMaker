@@ -45,9 +45,7 @@ export class MonsterEditorComponent implements OnInit
         private npcService: NpcService,
         private route: ActivatedRoute,
         private router: Router
-    ) 
-    {
-    }
+    ) {}
 
     ngOnInit(): void 
     {

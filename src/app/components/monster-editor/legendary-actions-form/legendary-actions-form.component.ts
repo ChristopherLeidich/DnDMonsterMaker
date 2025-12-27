@@ -17,8 +17,7 @@ import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } fr
                         <input 
                             type="checkbox" 
                             id="hasLegendaryActions" 
-                            formControlName="hasLegendaryActions"
-                        >
+                            formControlName="hasLegendaryActions">
                         <label for="hasLegendaryActions">This creature has Legendary Actions</label>
                     </div>
 
@@ -29,8 +28,7 @@ import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } fr
                             id="legendaryActionCount" 
                             formControlName="legendaryActionCount"
                             min="1"
-                            max="10"
-                        >
+                            max="10">
                     </div>
                 </div>
 
@@ -40,15 +38,13 @@ import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } fr
                             <div 
                                 *ngFor="let legendaryAction of legendaryActionsFormArray.controls; let legendaryIndex = index" 
                                 [formGroupName]="legendaryIndex"
-                                class="legendary-action-item"
-                            >
+                                class="legendary-action-item">
                                 <div class="legendary-action-header">
                                     <h3 class="legendary-action-number">Legendary Action {{ legendaryIndex + 1 }}</h3>
                                     <button 
                                         type="button" 
                                         class="btn-remove-legendary-action" 
-                                        (click)="removeLegendaryAction(legendaryIndex)"
-                                    >
+                                        (click)="removeLegendaryAction(legendaryIndex)">
                                         Remove
                                     </button>
                                 </div>
@@ -60,16 +56,14 @@ import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } fr
                                             type="text" 
                                             [id]="'legendaryActionName' + legendaryIndex" 
                                             formControlName="actionName"
-                                            placeholder="e.g. Tail Attack"
-                                        >
+                                            placeholder="e.g. Tail Attack">
                                     </div>
 
                                     <div class="form-field legendary-cost-field">
                                         <label [for]="'legendaryActionCost' + legendaryIndex">Cost *</label>
                                         <select 
                                             [id]="'legendaryActionCost' + legendaryIndex" 
-                                            formControlName="cost"
-                                        >
+                                            formControlName="cost">
                                             <option [value]="1">1 Action</option>
                                             <option [value]="2">2 Actions</option>
                                             <option [value]="3">3 Actions</option>
@@ -83,8 +77,7 @@ import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } fr
                                         [id]="'legendaryActionDescription' + legendaryIndex" 
                                         formControlName="actionDescription"
                                         rows="3"
-                                        placeholder="e.g. The dragon makes a tail attack."
-                                    ></textarea>
+                                        placeholder="e.g. The dragon makes a tail attack."></textarea>
                                 </div>
                             </div>
 
@@ -114,9 +107,7 @@ export class LegendaryActionsFormComponent
     constructor
     (
         private formBuilder: FormBuilder
-    ) 
-    {
-    }
+    ) {}
 
     get legendaryActionsFormArray(): FormArray 
     {

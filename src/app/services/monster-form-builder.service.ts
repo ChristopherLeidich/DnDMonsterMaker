@@ -13,9 +13,7 @@ export class MonsterFormBuilderService
     constructor
     (
         private formBuilder: FormBuilder
-    ) 
-    {
-    }
+    ) {}
 
     createMonsterForm(): FormGroup 
     {

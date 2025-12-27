@@ -17,15 +17,13 @@ import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } fr
                         <div 
                             *ngFor="let trait of traitsFormArray.controls; let traitIndex = index" 
                             [formGroupName]="traitIndex"
-                            class="trait-item"
-                        >
+                            class="trait-item">
                             <div class="trait-header">
                                 <h3 class="trait-number">Trait {{ traitIndex + 1 }}</h3>
                                 <button 
                                     type="button" 
                                     class="btn-remove-trait" 
-                                    (click)="removeTrait(traitIndex)"
-                                >
+                                    (click)="removeTrait(traitIndex)">
                                     Remove
                                 </button>
                             </div>
@@ -36,8 +34,7 @@ import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } fr
                                     type="text" 
                                     [id]="'traitTitle' + traitIndex" 
                                     formControlName="traitTitle"
-                                    placeholder="e.g. Pack Tactics"
-                                >
+                                    placeholder="e.g. Pack Tactics">
                             </div>
 
                             <div class="form-field">
@@ -46,8 +43,7 @@ import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } fr
                                     [id]="'traitDescription' + traitIndex" 
                                     formControlName="traitDescription"
                                     rows="3"
-                                    placeholder="e.g. The creature has advantage on attack rolls against a creature if..."
-                                ></textarea>
+                                    placeholder="e.g. The creature has advantage on attack rolls against a creature if..."></textarea>
                             </div>
                         </div>
 
@@ -72,9 +68,7 @@ export class TraitsFormComponent
     constructor
     (
         private formBuilder: FormBuilder
-    ) 
-    {
-    }
+    ) {}
 
     get traitsFormArray(): FormArray 
     {

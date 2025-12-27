@@ -18,15 +18,13 @@ import { ActionTypes, AttackTypes, DamageType } from '../../../models/npc.enums'
                         <div 
                             *ngFor="let action of actionsFormArray.controls; let actionIndex = index" 
                             [formGroupName]="actionIndex"
-                            class="action-item"
-                        >
+                            class="action-item">
                             <div class="action-header">
                                 <h3 class="action-number">Action {{ actionIndex + 1 }}</h3>
                                 <button 
                                     type="button" 
                                     class="btn-remove-action" 
-                                    (click)="removeAction(actionIndex)"
-                                >
+                                    (click)="removeAction(actionIndex)">
                                     Remove
                                 </button>
                             </div>
@@ -38,8 +36,7 @@ import { ActionTypes, AttackTypes, DamageType } from '../../../models/npc.enums'
                                         type="text" 
                                         [id]="'actionName' + actionIndex" 
                                         formControlName="actionName"
-                                        placeholder="e.g. Bite, Claw, Multiattack"
-                                    >
+                                        placeholder="e.g. Bite, Claw, Multiattack">
                                 </div>
 
                                 <div class="form-field">
@@ -56,8 +53,7 @@ import { ActionTypes, AttackTypes, DamageType } from '../../../models/npc.enums'
                                     [id]="'actionDescription' + actionIndex" 
                                     formControlName="actionDescription"
                                     rows="3"
-                                    placeholder="e.g. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage."
-                                ></textarea>
+                                    placeholder="e.g. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage."></textarea>
                             </div>
 
                             <div class="form-row">
@@ -75,8 +71,7 @@ import { ActionTypes, AttackTypes, DamageType } from '../../../models/npc.enums'
                                         type="number" 
                                         [id]="'attackBonus' + actionIndex" 
                                         formControlName="attackBonus"
-                                        placeholder="e.g. 5"
-                                    >
+                                        placeholder="e.g. 5">
                                 </div>
                             </div>
 
@@ -87,8 +82,7 @@ import { ActionTypes, AttackTypes, DamageType } from '../../../models/npc.enums'
                                         type="text" 
                                         [id]="'damageDice' + actionIndex" 
                                         formControlName="damageDice"
-                                        placeholder="e.g. 1d8+3 or 2d6+2"
-                                    >
+                                        placeholder="e.g. 1d8+3 or 2d6+2">
                                 </div>
 
                                 <div class="form-field">
