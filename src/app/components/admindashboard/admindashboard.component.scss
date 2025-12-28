@@ -186,3 +186,13 @@
   object-position: center;
   display: block;
 }
+
+.admin-dashboard,
+mat-card,
+.mat-table {
+  overflow: visible !important;
+}
+
+.role-form-field {
+  padding: 5px;
+}

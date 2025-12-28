@@ -18,17 +18,21 @@ import { UserData } from '../../models/userdata.model';
 import { AuthService } from '../../services/auth/auth.service';
 import { MatIconModule } from '@angular/material/icon';
 import { catchError, of } from 'rxjs';
+import { UserRole } from '../../models/userdata.model';
+import { MatSelectModule } from '@angular/material/select';
+import { MatOptionModule } from '@angular/material/core';
 
 
 @Component({
   selector: 'app-admindashboard',
-  imports: [MatTableModule, MatPaginatorModule, MatButtonModule, MatCardModule, CommonModule, RouterModule, MatFormFieldModule, MatInputModule, FormsModule, MatIconModule],
+  imports: [MatTableModule, MatPaginatorModule, MatButtonModule, MatCardModule, CommonModule, RouterModule, MatFormFieldModule, MatInputModule, FormsModule, MatIconModule, MatSelectModule, MatOptionModule],
   templateUrl: './admindashboard.component.html',
   styleUrl: './admindashboard.component.scss'
 })
 export class AdmindashboardComponent {
   readonly username = model('');
   readonly password = model('');
+  readonly roles: UserRole[] = ['user', 'moderator', 'admin'];
   userservices = inject(UserdataService);
   snackBar = inject(MatSnackBar);
 
@@ -77,6 +81,18 @@ export class AdmindashboardComponent {
     this.dataSourceUserData.paginator = this.paginator;
   }
 
+  updateRole(user: UserData, newRole: UserRole) {
+    this.userservices.updateUserRole(user.id || user.id!, newRole).subscribe({
+      next: (updatedUser) => {
+        user.role = updatedUser.role; // instant UI update
+      },
+      error: () => {
+        this.snackBar.open('Failed to update role', 'Close', {
+          duration: 3000
+        });
+      }
+    });
+  }
 
   onLogout(): void {
     //this.authService.logout();

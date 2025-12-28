@@ -145,6 +145,26 @@ export const userController = {
     }
   },
 
+  async updateRole(req: Request, res: Response) {
+    const { id } = req.params;
+    const { role } = req.body;
+
+    if (!Object.values(UserRole).includes(role)) {
+      return res.status(400).json({ message: 'Invalid role' });
+    }
+
+    const user = await User.findByIdAndUpdate(
+      id,
+      { role },
+      { new: true, select: '-password' }
+    );
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    res.json(user);
+  },
+
   async remove(req: Request, res: Response) {
     try {
       const { id } = req.params;
