@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { userController } from "../controller/User.controller";
-import { authMiddleware } from "../middleware/auth.middleware";
+import { authMiddleware, isAdmin } from '../middleware/auth.middleware';
 
 const router = Router();
 
@@ -10,7 +10,7 @@ router.post("/", userController.create);
 router.get("/all", userController.list); // Nur zu Testzwecken, später entfernen
 
 // Geschützt: alle User auflisten (nur Admins)
-router.get("/", authMiddleware.verifyToken, authMiddleware.isAdmin, userController.list);
+router.get("/", authMiddleware, isAdmin, userController.list);
 
 router.get("/me", authMiddleware.verifyToken, userController.me);
 

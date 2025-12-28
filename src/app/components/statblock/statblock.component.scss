@@ -58,6 +58,114 @@
     margin-bottom: 0.3rem;
 }
 
+.header-content 
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.header-text 
+{
+    flex: 1;
+}
+
+.header-menu 
+{
+    position: relative;
+    margin-left: 1rem;
+    margin-top: -0.25rem;
+}
+
+.menu-trigger 
+{
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: #58180d;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    line-height: 1;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+}
+
+.menu-trigger:hover 
+{
+    background: rgba(88, 24, 13, 0.1);
+}
+
+.menu-dropdown 
+{
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #fdf8ed;
+    border: 2px solid #58180d;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    min-width: 180px;
+    margin-top: 0.25rem;
+}
+
+.menu-item 
+{
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.875rem 1.25rem;
+    border: none;
+    background: #fdf8ed;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.menu-item:first-child 
+{
+    border-radius: 6px 6px 0 0;
+}
+
+.menu-item:last-child 
+{
+    border-radius: 0 0 6px 6px;
+}
+
+.menu-item:hover 
+{
+    background: #f9f5e8;
+}
+
+.edit-item 
+{
+    color: #58180d;
+}
+
+.edit-item:hover 
+{
+    background: rgba(88, 24, 13, 0.1);
+}
+
+.delete-item 
+{
+    color: #c0392b;
+    border-top: 1px solid #e0d5c7;
+}
+
+.delete-item:hover 
+{
+    background: rgba(192, 57, 43, 0.1);
+}
+
+.menu-icon 
+{
+    font-size: 1.2rem;
+}
+
 .creature-name 
 {
     font-family: 'Libre Baskerville', serif;
@@ -259,5 +367,10 @@
     {
         box-shadow: none;
         page-break-inside: avoid;
+    }
+
+    .header-menu 
+    {
+        display: none;
     }
 }

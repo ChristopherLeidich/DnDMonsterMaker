@@ -28,6 +28,6 @@ export class NPC_Actions {
     @Column({ type: "varchar", nullable: true })
     damageType: DamageType | null
 
-    @ManyToOne(() => NPC, npc => npc.actions, { onDelete: 'CASCADE', eager: true })
+    @ManyToOne(() => NPC, npc => npc.actions, { onDelete: 'CASCADE' })
     npc: NPC
 }

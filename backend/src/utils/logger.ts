@@ -2,8 +2,21 @@ import winston from "winston";
 import * as path from "path";
 import * as fs from "fs";
 
-// Erstelle logs Ordner falls nicht vorhanden
-const logsDir = path.join(__dirname, "../../logs");
+const startTimestamp = new Date()
+  .toISOString()
+  .replace(/[:.]/g, "-");
+
+// Logs-Verzeichnis relativ zum aktuellen Arbeitsverzeichnis des Prozesses
+const logsDir = path.resolve(process.cwd(), "logs");
+
+// Debug: prüfe, was im Container ankommt
+console.log("LOGGER INIT", {
+  LOGGING: process.env.LOGGING,
+  NODE_ENV: process.env.NODE_ENV,
+  cwd: process.cwd(),
+  logsDir,
+});
+
 if (!fs.existsSync(logsDir)) {
   fs.mkdirSync(logsDir, { recursive: true });
 }
@@ -17,20 +30,18 @@ const logger = winston.createLogger({
     })
   ),
   transports: [
-    // Datei für alle Logs
     new winston.transports.File({
-      filename: path.join(logsDir, "app.log"),
-      maxsize: 5242880, // 5MB
-      maxFiles: 5
+      filename: path.join(logsDir, `log-${startTimestamp}.log`),
+      maxsize: 5242880,
+      maxFiles: 5,
     }),
-    // Separate Datei für Errors
     new winston.transports.File({
-      filename: path.join(logsDir, "error.log"),
+      filename: path.join(logsDir, `error-${startTimestamp}.log`),
       level: "error",
       maxsize: 5242880,
-      maxFiles: 5
-    })
-  ]
+      maxFiles: 5,
+    }),
+  ],
 });
 
 // Console Output nur wenn LOGGING=true

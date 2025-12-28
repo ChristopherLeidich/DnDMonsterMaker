@@ -34,7 +34,7 @@ export const userController = {
       const users = await User.find().select('-password');
       return res.json(users);
     } catch (err) {
-      console.error("userController.list error:", err);
+      logger.error("userController.list error:", err);
       return res.status(500).json({ error: 'Failed to fetch users' });
     }
   },

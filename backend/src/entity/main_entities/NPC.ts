@@ -92,8 +92,11 @@ export class NPC {
     @Column({ type: "int", nullable: true, default: 3 })
     LegendaryCount: number
 
-    @Column({ type: "uuid" })
+    @Column({ nullable: true })
     createdByUserId: string
+
+    @Column({ type: "boolean", default: true})
+    public: boolean
 
     @OneToOne(() => NPCAttributes, { cascade: true, eager: true })
     @JoinColumn()
@@ -110,15 +113,15 @@ export class NPC {
     @OneToMany(() => NPC_Senses, senses => senses.npc, { cascade: true })
     senses: NPC_Senses[]
 
-    @OneToMany(() => NPC_Traits, traits => traits.npc, { cascade: true })
+    @OneToMany(() => NPC_Traits, traits => traits.npc, { cascade: true, eager: true })
     traits: NPC_Traits[]
 
-    @OneToMany(() => NPC_Actions, actions => actions.npc, { cascade: true })
+    @OneToMany(() => NPC_Actions, actions => actions.npc, { cascade: true, eager: true })
     actions: NPC_Actions[]
 
     @OneToMany(() => NPC_Spells, spells => spells.npc, { cascade: true })
     spells: NPC_Spells[]
 
-    @OneToMany(() => NPC_Legendary_Actions, legendaryActions => legendaryActions.npc, { cascade: true })
+    @OneToMany(() => NPC_Legendary_Actions, legendaryActions => legendaryActions.npc, { cascade: true, eager: true })
     legendaryActions: NPC_Legendary_Actions[]
 }
