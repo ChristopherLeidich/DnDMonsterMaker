@@ -3,7 +3,7 @@ export type UserRole = 'user' | 'admin' | 'moderator';
 export interface UserProfile {
     gender: string;
     bio: string;
-    avatarUrl: string;
+    avatarUrl?: string;
 }
 
 export interface UserData {

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { UserData } from '../models/userdata.model';
+import { UserData, UserRole } from '../models/userdata.model';
 import { AuthService } from './auth/auth.service';
 
 @Injectable({ providedIn: 'root' })
@@ -23,5 +23,12 @@ export class UserdataService {
   // Example: profile update
   updateProfile(profile: Partial<UserData>) {
     return this.http.put(`${this.API}/me`, profile);
+  }
+
+  updateUserRole(userId: string, role: UserRole) {
+    return this.http.patch<UserData>(
+      `${this.API}/${userId}/role`,
+      { role }
+    );
   }
 }

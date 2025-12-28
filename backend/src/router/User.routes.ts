@@ -22,7 +22,7 @@ router.get("/:id", authMiddleware.verifyToken, userController.getById);
 
 router.get("/:id/profile", authMiddleware.verifyToken, userController.getProfile);
 
-
+router.patch("/:id/role", authMiddleware.verifyToken, authMiddleware.isAdmin, userController.updateRole);
 
 router.put("/:id", authMiddleware.verifyToken, userController.update);
 

@@ -9,17 +9,19 @@ import { MatCard } from '@angular/material/card';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ProfilecardComponent } from './components/profilecard/profilecard.component';
 import { LoginComponent } from './components/login/login.component';
+import { AuthService } from './services/auth/auth.service';
 
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, MatSidenav, MatToolbarModule, MatListModule, MatIconModule, CommonModule, RouterModule, MatDialogModule, MatIconModule, ProfilecardComponent, MatSidenavContainer, MatSidenavContent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
-  standalone: true
+  standalone: true,
 })
 export class AppComponent {
   readonly username = model('');
   readonly password = model('');
+  readonly auth = inject(AuthService);
   title = 'dnd_monstermaker';
   readonly dialog = inject(MatDialog);
   openLogin(): void {

@@ -19,7 +19,7 @@
       <a mat-list-item class="matlistitem" routerLink="/statblock">
         Statblock Demo
       </a>
-      <a mat-list-item class="matlistitem" routerLink="/admin">
+      <a mat-list-item *ngIf="(auth.currentUser$ | async)?.role === 'admin'" class="matlistitem" routerLink="/admin">
         Admin Dashboard
       </a>
     </mat-nav-list>

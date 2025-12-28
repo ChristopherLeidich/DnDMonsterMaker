@@ -10,12 +10,12 @@ const JWT_SECRET = process.env['JWT_SECRET'] || 'your-secret-key';
 export const userController = {
   async create(req: Request, res: Response) {
     try {
-      const { username, email, password } = req.body;
+      const { username, email, password, gender, bio, avatarUrl } = req.body;
 
       // ✅ Nutze userService zum Hashen
       const hashedPassword = await userService.hashPassword(password);
 
-      const user = new User({ username, email, password: hashedPassword });
+      const user = new User({ username, email, password: hashedPassword, gender, bio, avatarUrl });
       await user.save();
 
       const out = user.toObject();
@@ -34,7 +34,7 @@ export const userController = {
       const users = await User.find().select('-password');
       return res.json(users);
     } catch (err) {
-      logger.error("userController.list error:", err);
+      console.error("userController.list error:", err);
       return res.status(500).json({ error: 'Failed to fetch users' });
     }
   },
@@ -184,8 +184,7 @@ export const userController = {
           id: user._id,
           username: user.username,
           email: user.email,
-          role: user.role,
-          profile: user.profile,
+          role: user.role
         }
       });
     } catch (err) {

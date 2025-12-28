@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
@@ -17,7 +17,6 @@ export interface DialogData {
 
 @Component({
   selector: 'app-login',
-  standalone: true,
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
   imports: [
@@ -29,7 +28,7 @@ export interface DialogData {
     MatButtonModule
   ]
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   username = '';
   password = '';
   errorMessage = '';
@@ -38,14 +37,19 @@ export class LoginComponent {
   loading = false;
   errorMessage = '';
 
-  dialogRef = inject(MatDialogRef<LoginComponent>);
+  // dialogRef = inject(MatDialogRef);
   dialog = inject(MatDialog);
+  auth = inject(AuthService);
   data = inject<DialogData>(MAT_DIALOG_DATA);
 
   constructor(
-    private auth: AuthService,
     private router: Router,
-  ) { }
+    private dialogRef: MatDialogRef<LoginComponent>
+  ) {
+  }
+
+  ngOnInit(): void {
+  }
 
   onClose(): void {
     this.dialogRef.close();

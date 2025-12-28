@@ -6,6 +6,16 @@
   box-sizing: border-box;
 }
 
+.error-card {
+  background: #fdecea;
+  border-left: 4px solid #e53935;
+}
+
+.error-text {
+  color: #c62828;
+  font-weight: 500;
+}
+
 .admin-dashboard {
   mat-card {
     background: linear-gradient(135deg, #c3a67d, #a5865b);
@@ -175,4 +185,14 @@
   object-fit: cover;
   object-position: center;
   display: block;
+}
+
+.admin-dashboard,
+mat-card,
+.mat-table {
+  overflow: visible !important;
+}
+
+.role-form-field {
+  padding: 5px;
 }

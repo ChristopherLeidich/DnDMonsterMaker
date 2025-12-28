@@ -32,9 +32,12 @@ export class RegisterComponent {
     username: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
     password: ['', Validators.required],
-    gender: ['', Validators.required],
-    bio: ['', Validators.required],
-    avatarUrl: ['', Validators.required],
+
+    profile: this.fb.group({
+      gender: ['', Validators.required],
+      bio: ['', Validators.required],
+      avatarUrl: ['']
+    })
   });
 
   submit(): void {
@@ -45,7 +48,6 @@ export class RegisterComponent {
 
     this.auth.register(this.form.value as any).subscribe({
       next: () => {
-        // Close dialog and return username to login dialog
         this.dialogRef.close(this.form.value.username);
       },
       error: (err) => {
@@ -58,7 +60,6 @@ export class RegisterComponent {
       }
     });
   }
-
   cancel(): void {
     this.dialogRef.close();
   }

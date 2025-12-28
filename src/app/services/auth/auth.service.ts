@@ -35,11 +35,22 @@ export class AuthService {
     username: string;
     email: string;
     password: string;
-    gender: string;
-    bio: string;
-    avatarUrl: string;
+    profile: {
+      gender: string,
+      bio: string,
+      avatarUrl: string
+    }
   }) {
-    return this.http.post(`${this.API}/register`, data);
+    return this.http.post(`${this.API}/`, {
+      username: data.username,
+      email: data.email,
+      password: data.password,
+      profile: {
+        gender: data.profile.gender,
+        bio: data.profile.bio,
+        avatarUrl: data.profile.avatarUrl
+      }
+    });
   }
 
   logout(): void {
