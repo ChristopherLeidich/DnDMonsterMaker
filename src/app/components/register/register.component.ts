@@ -32,9 +32,12 @@ export class RegisterComponent {
     username: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
     password: ['', Validators.required],
-    gender: ['', Validators.required],
-    bio: ['', Validators.required],
-    avatarUrl: ['', Validators.required],
+
+    profile: this.fb.group({
+      gender: ['', Validators.required],
+      bio: ['', Validators.required],
+      avatarUrl: ['']
+    })
   });
 
   submit(): void {

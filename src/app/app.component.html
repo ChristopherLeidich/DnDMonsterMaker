@@ -14,7 +14,7 @@
       <a mat-list-item class="matlistitem" routerLink="/character-list">
         Characters
       </a>
-      <a mat-list-item class="matlistitem" routerLink="/admin">
+      <a mat-list-item *ngIf="(auth.currentUser$ | async)?.role === 'admin'" class="matlistitem" routerLink="/admin">
         Admin Dashboard
       </a>
 

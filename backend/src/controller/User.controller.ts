@@ -14,7 +14,13 @@ export const userController = {
       // ✅ Nutze userService zum Hashen
       const hashedPassword = await userService.hashPassword(password);
 
-      const user = new User({ username, email, password: hashedPassword, gender, bio, avatarUrl });
+      const user = new User({
+        username, email, password: hashedPassword, profile: {
+          gender,
+          bio,
+          avatarUrl
+        }
+      });
       await user.save();
 
       const out = user.toObject();

@@ -9,7 +9,6 @@ export class AuthGuard implements CanActivate {
 
   constructor(
     private auth: AuthService,
-    private router: Router,
     private dialog: MatDialog
   ) { }
 

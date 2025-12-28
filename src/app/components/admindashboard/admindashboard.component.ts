@@ -2,7 +2,7 @@ import { Component, effect, inject, ViewChild, AfterViewInit, ChangeDetectionStr
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatTableModule } from '@angular/material/table';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
-import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -22,7 +22,7 @@ import { catchError, of } from 'rxjs';
 
 @Component({
   selector: 'app-admindashboard',
-  imports: [MatTableModule, MatPaginatorModule, MatSnackBarModule, MatButtonModule, MatCardModule, CommonModule, RouterModule, MatFormFieldModule, MatInputModule, FormsModule, MatIconModule],
+  imports: [MatTableModule, MatPaginatorModule, MatButtonModule, MatCardModule, CommonModule, RouterModule, MatFormFieldModule, MatInputModule, FormsModule, MatIconModule],
   templateUrl: './admindashboard.component.html',
   styleUrl: './admindashboard.component.scss'
 })
@@ -30,7 +30,7 @@ export class AdmindashboardComponent {
   readonly username = model('');
   readonly password = model('');
   userservices = inject(UserdataService);
-  snackBar = inject(MatSnackBarModule);
+  snackBar = inject(MatSnackBar);
 
   displayedColumns: string[] = ['id', 'username', 'email', 'role', 'bio', 'gender', 'avatarUrl'];
 
@@ -61,9 +61,7 @@ export class AdmindashboardComponent {
 
 
     effect(() => {
-      const users = this.userData();
-      this.dataSourceUserData.data = users;
-      this.totalItems = users.length;
+      this.dataSourceUserData.data = this.userData();
     });
 
   }
@@ -75,13 +73,7 @@ export class AdmindashboardComponent {
     });
   }
 
-  onPageChange(event: any) {
-    this.pageSize = event.pageSize;
-    this.dataSourceUserData.paginator = this.paginator;
-  }
-
   ngAfterViewInit() {
-    // Ensure the paginator is linked to the dataSource after the view has been initialized
     this.dataSourceUserData.paginator = this.paginator;
   }
 
