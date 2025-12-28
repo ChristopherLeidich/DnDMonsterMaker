@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { SpellService } from './spell.service';
+import { RoleGuard } from './roleguard.service';
 
-describe('SpellService', () => {
-  let service: SpellService;
+describe('RoleGuard', () => {
+  let service: RoleGuard;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(SpellService);
+    service = TestBed.inject(RoleGuard);
   });
 
   it('should be created', () => {

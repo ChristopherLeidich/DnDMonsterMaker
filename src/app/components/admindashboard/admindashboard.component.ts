@@ -1,4 +1,5 @@
 import { Component, effect, inject, ViewChild, AfterViewInit, ChangeDetectionStrategy, model } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { MatTableModule } from '@angular/material/table';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
@@ -12,7 +13,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { FormsModule } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { UserDataService } from '../../services/userdata.service';
+import { UserdataService } from '../../services/userdata.service';
 import { UserData } from '../../models/userdata.model';
 import { AuthService } from '../../services/auth/auth.service';
 import { MatIconModule } from '@angular/material/icon';
@@ -28,7 +29,7 @@ export class AdmindashboardComponent {
   readonly username = model('');
   readonly password = model('');
   readonly dialog = inject(MatDialog);
-  userservices = inject(UserDataService)
+  userservices = inject(UserdataService);
   snackBar = inject(MatSnackBarModule);
 
   displayedColumns: string[] = ['id', 'username', 'email', 'role', 'bio', 'gender', 'avatarUrl'];
@@ -39,16 +40,14 @@ export class AdmindashboardComponent {
   pageSize: number = 10;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
-
-  userData = this.userservices.userData();
+  userData = toSignal(this.userservices.getAllUsers(), { initialValue: [] });
 
 
   constructor() {
-    this.userservices.getUserData();
 
 
     effect(() => {
-      const users = this.userservices.userData();
+      const users = this.userData();
       this.dataSourceUserData.data = users;
       this.totalItems = users.length;
     });
