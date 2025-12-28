@@ -21,7 +21,6 @@ import { LoginComponent } from '../login/login.component';
   ],
   templateUrl: './profilecard.component.html',
   styleUrls: ['./profilecard.component.scss'],
-  imports: [CommonModule, MatCardModule, MatButtonModule, MatIconModule]
 })
 export class ProfilecardComponent {
   private auth = inject(AuthService);

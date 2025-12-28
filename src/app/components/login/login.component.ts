@@ -34,9 +34,6 @@ export class LoginComponent implements OnInit {
   errorMessage = '';
   loading: boolean = false;
 
-  loading = false;
-  errorMessage = '';
-
   // dialogRef = inject(MatDialogRef);
   dialog = inject(MatDialog);
   auth = inject(AuthService);
