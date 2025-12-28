@@ -8,6 +8,7 @@ import { NPC_Senses } from "../entity/main_entities/NPC_Senses";
 import { NPC_Traits } from "../entity/main_entities/NPC_Traits";
 import { NPC_Spells } from "../entity/main_entities/NPC_Spells";
 import { Alignment, Size, DamageType, Condition, NPCType, Attributes, DiceValues, SpellLevel, SpellComponent, MagicSchool, units, MovementType, Senses, ProficiencieLevel } from "../entity/main_entities/utilitys/enum";
+import logger from "../utils/logger";
 
 enum ArmorNotes {
   NATURAL_ARMOR = "Natural Armor",
@@ -29,7 +30,7 @@ export async function seedNPCs(faker: Faker) {
     const npcRepository = MainDataSource.getRepository(NPC);
     const existingNPC = await npcRepository.findOne({ where: {} });
     if (existingNPC) {
-      console.info(`ℹ️ NPC ${existingNPC.name} already exists`);
+      logger.info(`ℹ️ NPC ${existingNPC.name} already exists`);
       return;
     }
     const npc = new NPC();
@@ -175,8 +176,8 @@ export async function seedNPCs(faker: Faker) {
       npc.spells.push(spell1);
 
     await npcRepository.save(npc);
-    console.info(`✅ NPC ${npc.name} created`);
+    logger.info(`✅ NPC ${npc.name} created`);
   } catch (err) {
-    console.error("Seeding NPCs error:", err);
+    logger.error("Seeding NPCs error:", err);
   }
 }

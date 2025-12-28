@@ -53,6 +53,7 @@
     "docker:up:loud": "docker-compose up",
     "docker:down": "docker-compose down -v",
     "docker:logs": "docker-compose logs -f",
-    "docker:rebuild": "docker-compose up -d --build"
+    "docker:rebuild": "docker-compose up -d --build",
+    "docker:logging": "docker-compose logs backend"
   }
 }

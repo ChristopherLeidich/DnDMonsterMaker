@@ -43,8 +43,10 @@ services:
     restart: always
     ports:
       - "3000:3000"
+    volumes:
+      - ./logs:/app/logs   # <‑ Pfade ggf. anpassen
     environment:
-      - LOGGING=false
+      - LOGGING=true                       # siehe Punkt 2
       # PostgreSQL Umgebungsvariablen
       - MAINDB_HOST=maindb
       - MAINDB_PORT=5432

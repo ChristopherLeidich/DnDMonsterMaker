@@ -6,12 +6,13 @@ import { NPC_Actions } from '../entity/main_entities/NPC_Actions';
 import { NPC_Legendary_Actions } from '../entity/main_entities/NPC_Legendary';
 import { AuthRequest } from '../middleware/auth.middleware';
 import jwt from 'jsonwebtoken';
+import logger from '../utils/logger';
 
-const JWT_SECRET = 'your_jwt_secret'; // Holen Sie sich das Secret aus Ihrer Konfiguration
+const JWT_SECRET = process.env.JWT_SECRET;
 
-console.log('==========================================');
-console.log('NPC CONTROLLER LOADED - VERSION 2.0');
-console.log('==========================================');
+logger.info('==========================================');
+logger.info('NPC CONTROLLER LOADED - VERSION 2.0');
+logger.info('==========================================');
 
 
 export const npcController = {
@@ -25,13 +26,13 @@ export const npcController = {
                 createdByUserId: req.user?.id || null
             });
             
-console.log('💾 SAVED NPC:', npc);
-console.log('Legendary Actions in saved NPC:', npc.legendaryActions);
+logger.info('💾 SAVED NPC:', npc);
+logger.info('Legendary Actions in saved NPC:', npc.legendaryActions);
 
-            console.log(`NPC created by ${req.user?.username || 'Anonymous'}`);
+            logger.info(`NPC created by ${req.user?.username || 'Anonymous'}`);
             res.status(201).json(npc);
         } catch (err) {
-            console.error('Create NPC error:', err);
+            logger.error('Create NPC error:', err);
             res.status(400).json({ error: 'Could not create NPC' });
         }
     },
@@ -62,7 +63,7 @@ console.log('Legendary Actions in saved NPC:', npc.legendaryActions);
             const npcs = await query.getMany();
             res.json(npcs);
         } catch (err) {
-            console.error('List NPCs error:', err);
+            logger.error('List NPCs error:', err);
             res.status(500).json({ error: 'Failed to fetch NPCs' });
         }
     },
@@ -83,16 +84,16 @@ console.log('Legendary Actions in saved NPC:', npc.legendaryActions);
             
             res.json(npc);
         } catch (err) {
-            console.error('Get NPC error:', err);
+            logger.error('Get NPC error:', err);
             res.status(500).json({ error: 'Failed to fetch NPC' });
         }
     },
 
     async update(req: AuthRequest, res: Response) 
     {
-        console.log('========================================');
-        console.log('UPDATE METHOD CALLED - VERSION 4.0 - FIXED');
-        console.log('========================================');
+        logger.info('========================================');
+        logger.info('UPDATE METHOD CALLED - VERSION 4.0 - FIXED');
+        logger.info('========================================');
         
         try 
         {
@@ -117,23 +118,23 @@ console.log('Legendary Actions in saved NPC:', npc.legendaryActions);
             
             // WICHTIG: Zuerst die alten Relations löschen
             await traitsRepository.delete({ npc: { id: npcId } });
-            console.log('✅ Traits deleted');
+            logger.info('✅ Traits deleted');
             
             await actionsRepository.delete({ npc: { id: npcId } });
-            console.log('✅ Actions deleted');
+            logger.info('✅ Actions deleted');
             
             await legendaryActionsRepository.delete({ npc: { id: npcId } });
-            console.log('✅ Legendary Actions deleted');
+            logger.info('✅ Legendary Actions deleted');
             
-            console.log('🔥 Starting to save new relations...');
+            logger.info('🔥 Starting to save new relations...');
             
             const traitsData = req.body.traits || [];
             const actionsData = req.body.actions || [];
             const legendaryActionsData = req.body.legendaryActions || [];
             
-            console.log('Traits to save:', traitsData.length);
-            console.log('Actions to save:', actionsData.length);
-            console.log('Legendary Actions to save:', legendaryActionsData.length);
+            logger.info('Traits to save:', traitsData.length);
+            logger.info('Actions to save:', actionsData.length);
+            logger.info('Legendary Actions to save:', legendaryActionsData.length);
             
             // Basis-Daten des NPCs aktualisieren
             npc.name = req.body.name;
@@ -167,7 +168,7 @@ console.log('Legendary Actions in saved NPC:', npc.legendaryActions);
             npc.legendaryActions = [];
             
             await npcRepository.save(npc);
-            console.log('✅ NPC base data saved (with empty relations)');
+            logger.info('✅ NPC base data saved (with empty relations)');
             
             // Jetzt die neuen Relations einzeln speichern
             for (const trait of traitsData) 
@@ -178,7 +179,7 @@ console.log('Legendary Actions in saved NPC:', npc.legendaryActions);
                     npc: npc
                 });
             }
-            console.log('✅ Traits saved');
+            logger.info('✅ Traits saved');
             
             for (const action of actionsData) 
             {
@@ -193,7 +194,7 @@ console.log('Legendary Actions in saved NPC:', npc.legendaryActions);
                     npc: npc
                 });
             }
-            console.log('✅ Actions saved');
+            logger.info('✅ Actions saved');
             
             for (const legendaryAction of legendaryActionsData) 
             {
@@ -204,7 +205,7 @@ console.log('Legendary Actions in saved NPC:', npc.legendaryActions);
                     npc: npc
                 });
             }
-            console.log('✅ Legendary Actions saved');
+            logger.info('✅ Legendary Actions saved');
             
             // Jetzt den kompletten NPC mit allen neuen Relations laden
             const updatedNPC = await npcRepository.findOne({
@@ -212,12 +213,12 @@ console.log('Legendary Actions in saved NPC:', npc.legendaryActions);
                 relations: ['traits', 'actions', 'legendaryActions', 'attributes', 'speed', 'skills', 'senses']
             });
             
-            console.log(`NPC ${npcId} updated by ${req.user?.username}`);
+            logger.info(`NPC ${npcId} updated by ${req.user?.username}`);
             res.json(updatedNPC);
         } 
         catch (err) 
         {
-            console.error('Update NPC error:', err);
+            logger.error('Update NPC error:', err);
             res.status(500).json({ error: 'Failed to update NPC' });
         }
     },
@@ -241,7 +242,7 @@ console.log('Legendary Actions in saved NPC:', npc.legendaryActions);
             const isModerator = ['admin', 'moderator'].includes(req.user?.role || '');
 
             if (!isOwner && !isModerator) {
-                console.error(`Unauthorized delete attempt by ${req.user?.username} for NPC ${npcId}`);
+                logger.error(`Unauthorized delete attempt by ${req.user?.username} for NPC ${npcId}`);
                 return res.status(403).json({ error: 'Not authorized to delete this NPC' });
             }
 
@@ -261,10 +262,10 @@ console.log('Legendary Actions in saved NPC:', npc.legendaryActions);
             const legendaryActionsRepository = MainDataSource.getRepository(NPC_Legendary_Actions);
             await legendaryActionsRepository.delete({ npc: { id: npcId } });
             
-            console.log(`NPC ${npcId} deleted by ${req.user?.username} (role: ${req.user?.role})`);
+            logger.info(`NPC ${npcId} deleted by ${req.user?.username} (role: ${req.user?.role})`);
             res.status(204).send();
         } catch (err) {
-            console.error('Delete NPC error:', err);
+            logger.error('Delete NPC error:', err);
             res.status(500).json({ error: 'Failed to delete NPC' });
         }
     }
