@@ -1,2 +1,114 @@
 <app-header></app-header>
-<p>homepage works!</p>
+
+<div class="landing-container">
+
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Create Epic D&D Monsters</h1>
+      <p class="hero-description">
+        Design, customize, and share professional D&D 5e creature stat blocks with our intuitive monster maker.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" routerLink="/monster/create">
+          <span class="btn-icon">✨</span>
+          Create Monster
+        </button>
+        <button class="btn-secondary" routerLink="/monster-list">
+          <span class="btn-icon">📚</span>
+          Browse Monsters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <h2 class="section-title">Why Use Monster Maker?</h2>
+    
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📝</div>
+        <h3 class="feature-title">Easy Creation</h3>
+        <p class="feature-description">
+          Intuitive editor with all the fields you need. No confusing menus or complex forms.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🎲</div>
+        <h3 class="feature-title">Complete Stat Blocks</h3>
+        <p class="feature-description">
+          Professional D&D 5e format with traits, actions, legendary actions, and more.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💾</div>
+        <h3 class="feature-title">Save & Share</h3>
+        <p class="feature-description">
+          Keep all your creations in one place. Edit anytime. Share with your players.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3 class="feature-title">Quick Edit</h3>
+        <p class="feature-description">
+          Found a typo? Need to adjust CR? Update your monsters in seconds.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="preview-section">
+    <h2 class="section-title">See What You Can Create</h2>
+    
+    <div class="preview-container">
+      <div class="preview-statblock">
+        <div class="preview-header">
+          <h3 class="preview-creature-name">Ancient Red Dragon</h3>
+          <p class="preview-creature-type">Gargantuan Dragon, Chaotic Evil</p>
+        </div>
+        
+        <div class="preview-divider"></div>
+        
+        <div class="preview-stats">
+          <div class="preview-stat">
+            <span class="preview-label">Armor Class</span>
+            <span class="preview-value">22 (natural armor)</span>
+          </div>
+          <div class="preview-stat">
+            <span class="preview-label">Hit Points</span>
+            <span class="preview-value">546 (28d20+252)</span>
+          </div>
+          <div class="preview-stat">
+            <span class="preview-label">Challenge</span>
+            <span class="preview-value">24 (62,000 XP)</span>
+          </div>
+        </div>
+        
+        <div class="preview-cta">
+          <p class="preview-text">Create your own legendary creatures!</p>
+          <button class="btn-primary-small" routerLink="/monster/create">Get Started</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2 class="cta-title">Ready to Build Your Bestiary?</h2>
+      <p class="cta-description">Join dungeon masters around the world creating custom monsters.</p>
+      <button class="btn-primary-large" routerLink="/monster/create">
+        Start Creating Now
+      </button>
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    <div class="footer-content">
+      <p class="footer-text">D&D Monster Maker © 2025</p>
+      <p class="footer-subtext">Dungeons & Dragons is a trademark of Wizards of the Coast</p>
+    </div>
+  </footer>
+
+</div>
