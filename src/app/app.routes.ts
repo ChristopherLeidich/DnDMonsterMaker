@@ -7,13 +7,12 @@ import { MonsterEditorComponent } from './components/monster-editor/monster-edit
 import { AuthGuard } from './services/auth/auth.guard';
 
 export const routes: Routes = [
-  { path: 'homepage', component: HomepageComponent },
+  { path: '', component: HomepageComponent },
+  { path: 'homepage', redirectTo: '', pathMatch: 'full' },
   { path: 'admin', canActivate: [AuthGuard], component: AdminpageComponent },
-  { path: '', redirectTo: '/homepage', pathMatch: 'full' },
   { path: 'monster-list', component: MonsterListComponent },
-  { path: 'monster/new', component: MonsterEditorComponent },
+  { path: 'monster/create', component: MonsterEditorComponent }, 
   { path: 'monster/:id/edit', component: MonsterEditorComponent },
   { path: 'monster/:id', component: StatblockComponent },
-  { path: 'statblock', component: StatblockComponent },
-  { path: '', redirectTo: '/homepage', pathMatch: 'full' }
+  { path: '**', redirectTo: '' } 
 ];
