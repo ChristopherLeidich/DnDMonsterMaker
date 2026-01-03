@@ -40,7 +40,7 @@
     "pino": "^10.1.0",
     "postgresql": "^0.0.1",
     "reflect-metadata": "^0.2.2",
-    "typeorm": "^0.3.27",
+    "typeorm": "^0.3.28",
     "winston": "^3.18.3"
   },
   "scripts": {
