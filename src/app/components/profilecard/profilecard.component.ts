@@ -1,53 +1,41 @@
 
-import { Component, effect, inject, Input, model } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
-import { UserData, UserProfile } from '../../models/userdata.model';
-import { UserDataService } from '../../services/userdata.service';
-import { MatTableDataSource } from '@angular/material/table';
-import { MatDialog } from '@angular/material/dialog';
-import { LoginComponent } from '../login/login.component';
-import { MatButton, MatButtonModule } from '@angular/material/button';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+
 import { AuthService } from '../../services/auth/auth.service';
-import { MatIcon } from "@angular/material/icon";
+import { LoginComponent } from '../login/login.component';
 
 @Component({
   selector: 'app-profilecard',
-  imports: [CommonModule, MatCardModule, MatButtonModule, MatIcon],
+  standalone: true,
+  imports: [
+    CommonModule,
+    MatCardModule,
+    MatButtonModule,
+    MatIconModule,
+    MatDialogModule
+  ],
   templateUrl: './profilecard.component.html',
-  styleUrls: ['./profilecard.component.scss']
+  styleUrls: ['./profilecard.component.scss'],
+  imports: [CommonModule, MatCardModule, MatButtonModule, MatIconModule]
 })
 export class ProfilecardComponent {
-  @Input() user: UserData | null = null;
+  private auth = inject(AuthService);
+  private dialog = inject(MatDialog);
 
-  authService = inject(AuthService);
-  userDataService = inject(UserDataService);
-
-  currentUser: UserData | null = null;
-  currentUserProfile: UserProfile | null = null;
-  isLoggedIn = false;
-
-  constructor(private dialog: MatDialog) {
-    // Subscribe to auth state
-    effect(() => {
-      // Derive logged-in state from the public getCurrentUser() method
-      this.authService.getCurrentUser().subscribe(user => {
-        this.isLoggedIn = !!user;
-        this.currentUser ?? null;
-        this.currentUserProfile ?? null;
-      });
-    });
-  }
+  /** Reactive streams */
+  currentUser$ = this.auth.currentUser$;
+  isLoggedIn$ = this.auth.isLoggedIn$;
 
   openLogin(): void {
-    const dialogRef = this.dialog.open(LoginComponent);
-    dialogRef.afterClosed().subscribe(() => {
-      // Auth state will update automatically via effect
-    });
+    this.dialog.open(LoginComponent);
   }
 
   logout(): void {
-    this.authService.logout();
-    this.currentUser = null;
+    this.auth.logout();
   }
 }

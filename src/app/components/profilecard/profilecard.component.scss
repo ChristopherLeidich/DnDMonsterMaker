@@ -1,41 +1,93 @@
 #profile_container {
-    border-bottom: 2px solid rgb(255, 255, 255);
-    border-top: 2px solid rgb(255, 255, 255);
-    padding: 10px;
-    text-align: center;
+    padding: 20px;
     background: linear-gradient(135deg, #8e7b58, #bda06f);
+    display: flex;
+    justify-content: center;
 }
 
+/* Floating card */
+.profile-card {
+    width: 100%;
+    max-width: 360px;
+    border-radius: 20px;
+    padding: 20px;
+
+    background: #b6a48a;
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.25);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 14px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Header */
 .profile-header {
     display: flex;
-    flex-direction: column;
-}
-
-.profile-image {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background-image: var(--avatar-url);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-.profile-header-text {
-    display: inline-block;
-    text-align: left;
-    font-size: small;
-}
-
-.login-button {
-    width: fit-content;
-    margin-left: 20px;
-    font-size: large;
-    padding: 5px 15px;
-}
-
-.icon-and-login {
-    display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+/* Avatar */
+.avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 2px solid white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Text */
+.profile-text h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2c2c2c;
+}
+
+.profile-text p {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* Body */
+.profile-body {
+    font-size: 0.9rem;
+    color: #444;
+    line-height: 1.4;
+}
+
+/* Actions */
+.profile-actions {
+    margin-top: 16px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.auth-button {
+    background-color: #ffffff !important;
+    color: #333 !important;
+
+    border-radius: 999px; // pill shape
+    padding: 8px 20px;
+
+    font-weight: 500;
+    letter-spacing: 0.3px;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: all 0.25s ease;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }

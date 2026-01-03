@@ -1,49 +1,27 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { UserData } from '../models/userdata.model';
+import { AuthService } from './auth/auth.service';
 
-@Injectable({
-    providedIn: 'root'
-})
-export class UserDataService {
-    private userDataSignal = signal<UserData[]>([]);
+@Injectable({ providedIn: 'root' })
+export class UserdataService {
+  private readonly API = 'http://localhost:3000/api/users';
 
-    constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) { }
 
+  // Fetch fresh profile data (useful on app load or refresh)
+  getMe(): Observable<UserData> {
+    return this.http.get<UserData>(`${this.API}/me`);
+  }
 
+  // Admin / social feature
+  getAllUsers(): Observable<UserData[]> {
+    return this.http.get<UserData[]>(`${this.API}/all`);
+  }
 
-    getUserData() {
-        this.http.get<UserData[]>('http://localhost:3000/api/users/all')
-            .subscribe(response => {
-                this.userDataSignal.set(response);
-            });
-    }
-    addUserData(userData: UserData) {
-        this.http.post('http://localhost:3000/api/users', userData)
-            .subscribe(() => this.getUserData());
-    }
-    get userData() {
-        return this.userDataSignal;
-    }
-
-    updateUserData(id: number, userData: Partial<UserData>) {
-        this.http.put(`http://localhost:3000/api/users/${id}`, userData)
-            .subscribe(() => this.getUserData());
-    }
-
-    deleteUser(id: number) {
-        this.http.delete(`http://localhost:3000/api/users/${id}`)
-            .subscribe(() => this.getUserData());
-    }
-
-    registerUser(username: string, email: string, password: string, gender: string, bio: string, avatarUrl: string) {
-        return this.http.post('http://localhost:3000/api/users/', {
-            username,
-            email,
-            password,
-            gender,
-            bio,
-            avatarUrl
-        });
-    }
+  // Example: profile update
+  updateProfile(profile: Partial<UserData>) {
+    return this.http.put(`${this.API}/me`, profile);
+  }
 }

@@ -1,40 +1,53 @@
-<h1 mat-dialog-title>Register</h1>
-<mat-dialog-content>
-  <h3>Create a new Account</h3>
-  <mat-form-field appearance="fill">
+<h2 mat-dialog-title>Register</h2>
+
+<mat-dialog-content [formGroup]="form">
+
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <mat-form-field appearance="outline" class="full">
     <mat-label>Username</mat-label>
-    <input matInput [(ngModel)]="username" name="username" required />
+    <input matInput formControlName="username" />
+    <mat-error *ngIf="form.controls.username.invalid">
+      Username is required
+    </mat-error>
   </mat-form-field>
 
-  <mat-form-field appearance="fill">
-    <mat-label>Password</mat-label>
-    <input matInput [(ngModel)]="password" name="password" type="password" required />
-  </mat-form-field>
-
-  <mat-form-field appearance="fill">
+  <mat-form-field appearance="outline" class="full">
     <mat-label>Email</mat-label>
-    <input matInput [formControl]="email" placeholder="pat@example.com" (blur)="updateErrorMessage()" required
-      type="email" />
-    <mat-error *ngIf="errorMessage()">{{ errorMessage() }}</mat-error>
+    <input matInput formControlName="email" />
+    <mat-error *ngIf="form.controls.email.hasError('email')">
+      Invalid email
+    </mat-error>
   </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Password</mat-label>
+    <input matInput type="password" formControlName="password" />
+  </mat-form-field>
+
   <h3>Profile Information</h3>
-  <mat-form-field appearance="fill">
+
+  <mat-form-field appearance="outline" class="full">
     <mat-label>Gender</mat-label>
-    <input matInput [(ngModel)]="gender" name="gender" required />
+    <input matInput formControlName="gender" />
   </mat-form-field>
 
-  <mat-form-field appearance="fill">
+  <mat-form-field appearance="outline" class="full">
     <mat-label>Bio</mat-label>
-    <textarea matInput [(ngModel)]="bio" name="bio" required></textarea>
+    <textarea matInput formControlName="bio"></textarea>
   </mat-form-field>
 
-  <mat-form-field appearance="fill">
+  <mat-form-field appearance="outline" class="full">
     <mat-label>Avatar URL</mat-label>
-    <input matInput [(ngModel)]="avatarUrl" name="avatarUrl" required />
+    <input matInput formControlName="avatarUrl" />
   </mat-form-field>
+
 </mat-dialog-content>
 
-<mat-dialog-actions>
-  <button mat-button (click)="register()">Register</button>
-  <button mat-button [mat-dialog-close]="username" cdkFocusInitial>Continue</button>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancel</button>
+
+  <button mat-raised-button color="primary" (click)="submit()" [disabled]="loading || form.invalid">
+    {{ loading ? 'Registering...' : 'Register' }}
+  </button>
 </mat-dialog-actions>
