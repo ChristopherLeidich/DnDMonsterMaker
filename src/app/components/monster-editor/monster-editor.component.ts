@@ -114,6 +114,10 @@ export class MonsterEditorComponent implements OnInit
             this.monsterId = idParam;
             this.loadMonsterForEdit(idParam);
         }
+        else
+        {
+            this.isLoading = false;
+        }
     }
 
     private loadMonsterForEdit

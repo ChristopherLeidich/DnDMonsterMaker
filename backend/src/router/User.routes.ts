@@ -7,25 +7,28 @@ const router = Router();
 // Public: Registrierung
 router.post("/", userController.create);
 
-router.get("/all", userController.list); // Nur zu Testzwecken, später entfernen
-
-// Geschützt: alle User auflisten (nur Admins)
-router.get("/", authMiddleware, isAdmin, userController.list);
-
-router.get("/me", authMiddleware.verifyToken, userController.me);
-
+// Public: Login
 router.post("/login", userController.login);
 
-router.get("/:id", authMiddleware.verifyToken, userController.getById);
+// Nur zu Testzwecken (später entfernen oder mit Admin schützen)
+router.get("/all", userController.list);
 
+// Geschützt: Aktueller User (braucht nur Token)
+router.get("/me", authMiddleware, userController.me);
 
+// Geschützt: User Profile abrufen (eigener Account oder Admin)
+router.get("/:id/profile", authMiddleware, userController.getProfile);
 
-router.get("/:id/profile", authMiddleware.verifyToken, userController.getProfile);
+// Geschützt: Einzelnen User anzeigen (eigener Account oder Admin)
+router.get("/:id", authMiddleware, userController.getById);
 
-router.patch("/:id/role", authMiddleware.verifyToken, authMiddleware.isAdmin, userController.updateRole);
+// Geschützt: Alle User auflisten (nur Admins)
+router.get("/", authMiddleware, isAdmin, userController.list);
 
-router.put("/:id", authMiddleware.verifyToken, userController.update);
+// Geschützt: User aktualisieren (eigener User oder Admin)
+router.put("/:id", authMiddleware, userController.update);
 
-router.delete("/:id", authMiddleware.verifyToken, userController.remove);
+// Geschützt: User löschen (Admin oder eigener User)
+router.delete("/:id", authMiddleware, userController.remove);
 
 export { router as userRoutes };

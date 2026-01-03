@@ -11,8 +11,8 @@ export const routes: Routes = [
   { path: 'homepage', redirectTo: '', pathMatch: 'full' },
   { path: 'admin', canActivate: [AuthGuard], component: AdminpageComponent },
   { path: 'monster-list', component: MonsterListComponent },
-  { path: 'monster/create', component: MonsterEditorComponent }, 
+  { path: 'monster/create', component: MonsterEditorComponent },
   { path: 'monster/:id/edit', component: MonsterEditorComponent },
   { path: 'monster/:id', component: StatblockComponent },
-  { path: '**', redirectTo: '' } 
+  { path: '**', redirectTo: '' }
 ];
