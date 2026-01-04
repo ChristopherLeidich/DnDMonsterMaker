@@ -7,28 +7,6 @@
     min-height: 100vh;
 }
 
-.list-header 
-{
-    text-align: center;
-    margin-bottom: 3rem;
-}
-
-.list-header h1 
-{
-    font-size: 3rem;
-    font-weight: 700;
-    color: #2c3e50;
-    margin: 0 0 0.5rem 0;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.subtitle 
-{
-    font-size: 1.2rem;
-    color: #5a6c7d;
-    margin: 0;
-}
-
 .loading-state,
 .error-state,
 .empty-state 
@@ -358,11 +336,6 @@
     .monster-list-container 
     {
         padding: 1rem;
-    }
-
-    .list-header h1 
-    {
-        font-size: 2rem;
     }
 
     .monsters-grid 

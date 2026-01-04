@@ -14,5 +14,6 @@ export const routes: Routes = [
   { path: 'monster/create', component: MonsterEditorComponent },
   { path: 'monster/:id/edit', component: MonsterEditorComponent },
   { path: 'monster/:id', component: StatblockComponent },
+  { path: 'statblock', component: StatblockComponent },
   { path: '**', redirectTo: '' }
 ];

@@ -1,9 +1,9 @@
-<div class="editor-container">
-  <div class="editor-header">
-    <h1>{{ isEditMode ? 'Edit Monster' : 'Create New Monster' }}</h1>
-    <p class="subtitle">{{ isEditMode ? 'Update your creature' : 'Design your own D&D creature' }}</p>
-  </div>
+<app-header 
+  [mainTitle]="isEditMode ? 'Edit Monster' : 'Create New Monster'" 
+  [subTitle]="isEditMode ? 'Update your creature' : 'Design your own D&D creature'">
+</app-header>
 
+<div class="editor-container">
   <div class="loading-state" *ngIf="isLoading">
     <div class="loading-spinner"></div>
     <p>{{ isEditMode ? 'Loading monster...' : 'Saving monster...' }}</p>

@@ -9,27 +9,6 @@
     min-height: 100vh;
 }
 
-.editor-header 
-{
-    text-align: center;
-    margin-bottom: 3rem;
-}
-
-.editor-header h1 
-{
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: #2c3e50;
-    margin: 0 0 0.5rem 0;
-}
-
-.subtitle 
-{
-    font-size: 1.1rem;
-    color: #5a6c7d;
-    margin: 0;
-}
-
 .loading-state,
 .error-state 
 {
@@ -181,11 +160,6 @@
     .editor-container 
     {
         padding: 1rem;
-    }
-
-    .editor-header h1 
-    {
-        font-size: 2rem;
     }
 
     .abilities-grid 

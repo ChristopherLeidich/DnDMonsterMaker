@@ -1,9 +1,9 @@
-<div class="monster-list-container">
-  <div class="list-header">
-    <h1>Monster Collection</h1>
-    <p class="subtitle">Browse all creatures from the bestiary</p>
-  </div>
+<app-header 
+  [mainTitle]="'Monster Collection'" 
+  [subTitle]="'Browse all creatures from the bestiary'">
+</app-header>
 
+<div class="monster-list-container">
   <div class="loading-state" *ngIf="isLoading">
     <div class="loading-spinner"></div>
     <p>Loading monsters...</p>
