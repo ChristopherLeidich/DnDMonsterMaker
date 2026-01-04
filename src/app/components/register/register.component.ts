@@ -36,7 +36,7 @@ export class RegisterComponent {
     profile: this.fb.group({
       gender: ['', Validators.required],
       bio: ['', Validators.required],
-      avatarUrl: ['']
+      avatarUrl: ['favicon.ico', Validators.required]
     })
   });
 
