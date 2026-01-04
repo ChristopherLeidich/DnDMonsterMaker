@@ -9,16 +9,16 @@ const JWT_SECRET = process.env['JWT_SECRET'] || 'your-secret-key';
 export const userController = {
   async create(req: Request, res: Response) {
     try {
-      const { username, email, password, gender, bio, avatarUrl } = req.body;
+      const { username, email, password, profile } = req.body;
 
       // ✅ Nutze userService zum Hashen
       const hashedPassword = await userService.hashPassword(password);
 
       const user = new User({
         username, email, password: hashedPassword, profile: {
-          gender,
-          bio,
-          avatarUrl
+          gender: profile?.gender,
+          bio: profile?.bio,
+          avatarUrl: profile?.avatarUrl
         }
       });
       await user.save();

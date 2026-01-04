@@ -31,4 +31,8 @@ export class UserdataService {
       { role }
     );
   }
+
+  deleteUser(userId: string) {
+    return this.http.delete(`${this.API}/${userId}`);
+  }
 }

@@ -36,7 +36,7 @@ export class AdmindashboardComponent {
   userservices = inject(UserdataService);
   snackBar = inject(MatSnackBar);
 
-  displayedColumns: string[] = ['id', 'username', 'email', 'role', 'bio', 'gender', 'avatarUrl'];
+  displayedColumns: string[] = ['id', 'username', 'email', 'role', 'bio', 'gender', 'avatarUrl', 'delete'];
 
   dataSourceUserData = new MatTableDataSource<UserData>();
   authService = inject(AuthService);
@@ -88,6 +88,20 @@ export class AdmindashboardComponent {
       },
       error: () => {
         this.snackBar.open('Failed to update role', 'Close', {
+          duration: 3000
+        });
+      }
+    });
+  }
+
+  deleteUser(user: UserData) {
+    this.userservices.deleteUser(user.id || user.id!).subscribe({
+      next: () => {
+        // Entferne den Benutzer aus der lokalen Datenquelle
+        this.dataSourceUserData.data = this.dataSourceUserData.data.filter(u => u.id !== user.id);
+      },
+      error: () => {
+        this.snackBar.open('Failed to delete user', 'Close', {
           duration: 3000
         });
       }
