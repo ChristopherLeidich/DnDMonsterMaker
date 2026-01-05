@@ -46,6 +46,7 @@ export class MonsterDataMapperService
             isSpellcaster: false,
             hasLegendaryActions: formValue.hasLegendaryActions,
             LegendaryCount: formValue.legendaryActionCount,
+            public: formValue.public !== undefined ? formValue.public : true,
             createdByUserId: '00000000-0000-0000-0000-000000000000',
             attributes: this.buildAttributesObject(formValue, abilityModifier),
             speed: this.buildSpeedObject(),
@@ -136,6 +137,7 @@ export class MonsterDataMapperService
             intelligence: monster.attributes?.intelligence || 10,
             wisdom: monster.attributes?.wisdom || 10,
             charisma: monster.attributes?.charisma || 10,
+            public: monster.public !== undefined ? monster.public : true,
             hasLegendaryActions: monster.hasLegendaryActions || false,
             legendaryActionCount: monster.LegendaryCount || 3
         };

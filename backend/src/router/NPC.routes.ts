@@ -4,7 +4,7 @@ import { authMiddleware, optionalAuthMiddleware } from '../middleware/auth.middl
 
 const npcRoutes = Router();
 
-npcRoutes.post('/', npcController.create);
+npcRoutes.post('/', authMiddleware, npcController.create);
 npcRoutes.get('/', optionalAuthMiddleware, npcController.list);
 npcRoutes.get('/:id', optionalAuthMiddleware, npcController.getById);
 npcRoutes.put('/:id', authMiddleware, npcController.update);
