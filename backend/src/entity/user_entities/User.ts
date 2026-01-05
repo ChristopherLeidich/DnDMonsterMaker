@@ -89,3 +89,4 @@ export const UserSchema: Schema<IUser> = new Schema<IUser>(
 );
 
 export const User = mongoose.model<IUser>('User', UserSchema);
+export const Profile = mongoose.model<IProfile>('Profile', ProfileSchema);
