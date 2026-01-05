@@ -91,9 +91,7 @@ logger.info('Legendary Actions in saved NPC:', npc.legendaryActions);
 
     async update(req: AuthRequest, res: Response) 
     {
-        logger.info('========================================');
-        logger.info('UPDATE METHOD CALLED - VERSION 4.0 - FIXED');
-        logger.info('========================================');
+        logger.info('Update NPC at ID:', req.params.id);
         
         try 
         {
@@ -230,6 +228,8 @@ logger.info('Legendary Actions in saved NPC:', npc.legendaryActions);
             const actionsRepository = MainDataSource.getRepository(NPC_Actions);
             
             const npcId = req.params.id;
+
+            logger.info('Delete NPC at ID:', req.params.id);
             
             // NPC finden
             const npc = await npcRepository.findOne({ where: { id: npcId } });

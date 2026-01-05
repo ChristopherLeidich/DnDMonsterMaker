@@ -22,6 +22,7 @@ export const userController = {
       if (out?.password) {
         delete (out as any).password;
       }
+      logger.info('User created with ID:', user._id);
       return res.status(201).json(out);
     } catch (err) {
       logger.error("Create user error:", err);
@@ -86,6 +87,7 @@ export const userController = {
   async update(req: Request, res: Response) {
     try {
       const { id } = req.params;
+      logger.info('Update user at ID:', id);
       const user = await User.findById(id);
       if (!user) return res.status(404).json({ error: 'Not found' });
 
@@ -115,6 +117,7 @@ export const userController = {
   async updateProfile(req: Request, res: Response) {
     try {
       const { id } = req.params;
+      logger.info('Update profile for user ID:', id);
       const user = await User.findById(id);
       if (!user) return res.status(404).json({ error: 'Not found' });
 
@@ -143,6 +146,7 @@ export const userController = {
   async remove(req: Request, res: Response) {
     try {
       const { id } = req.params;
+      logger.info('Delete user at ID:', id);
       const user = await User.findByIdAndDelete(id);
       if (!user) return res.status(404).json({ error: 'Not found' });
       return res.status(204).send();
