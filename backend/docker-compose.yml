@@ -12,7 +12,7 @@ services:
     volumes:
       - db_data:/var/lib/postgresql/data
       - ./src:/app/src
-      - /app/node_modules 
+      - /app/node_modules
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d maindb"]
       interval: 5s
@@ -20,7 +20,7 @@ services:
       retries: 10
 
   userdb:
-    image: mongo:7.0  # Korrekter Image-Name
+    image: mongo:7.0
     container_name: userdb
     restart: always
     environment:
@@ -32,11 +32,11 @@ services:
     volumes:
       - user_db_data:/data/db
     healthcheck:
-      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]  # Aktualisierter Healthcheck
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
       interval: 10s
       timeout: 5s
       retries: 10
-  
+
   backend:
     build: .
     container_name: backend
@@ -44,23 +44,20 @@ services:
     ports:
       - "3000:3000"
     volumes:
-      - ./logs:/app/logs   # <‑ Pfade ggf. anpassen
+      - ./logs:/app/logs
     environment:
-      - LOGGING=true                       # siehe Punkt 2
-      # PostgreSQL Umgebungsvariablen
+      - LOGGING=true
       - MAINDB_HOST=maindb
       - MAINDB_PORT=5432
       - MAINDB_USER=postgres
       - MAINDB_PASSWORD=example
       - MAINDB_NAME=maindb
-      # MongoDB Umgebungsvariablen
       - MONGODB_URI=mongodb://mongodb:example@userdb:27017/userdb?authSource=admin
       - USERDB_HOST=userdb
       - USERDB_PORT=27017
       - USERDB_USER=mongodb
       - USERDB_PASSWORD=example
       - USERDB_NAME=userdb
-      # JWT
       - JWT_SECRET=01fdbd8c32d09923d9a7b31d6ccaedeb5c651011ba327418c21a08183532923f
     depends_on:
       maindb:

@@ -67,7 +67,7 @@ export const optionalAuthMiddleware = (
       req.user = decoded;
     }
   } catch (err) {
-    // Fehler ignorieren, User bleibt undefined
+
   }
   next();
 };

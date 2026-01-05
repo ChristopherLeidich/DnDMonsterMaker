@@ -1,8 +1,6 @@
 import bcrypt from 'bcryptjs';
-import { IUser } from '../entity/user_entities/User';
 
 export const userService = {
-  // Hash Password
   async hashPassword(password: string): Promise<string> {
     try {
       const salt = await bcrypt.genSalt(10);
@@ -12,7 +10,6 @@ export const userService = {
     }
   },
 
-  // Compare Password
   async comparePassword(candidatePassword: string, hashedPassword: string): Promise<boolean> {
     try {
       return await bcrypt.compare(candidatePassword, hashedPassword);

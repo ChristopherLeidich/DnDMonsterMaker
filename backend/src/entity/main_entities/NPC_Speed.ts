@@ -1,8 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column } from "typeorm"
 import { units, MovementType } from "./utilitys/enum"
 
-
-
 @Entity()
 export class NPC_Speed {
     @PrimaryGeneratedColumn("uuid")

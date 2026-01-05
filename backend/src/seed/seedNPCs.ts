@@ -67,7 +67,7 @@ export async function seedNPCs(faker: Faker) {
         npc.attributes.strength = 14;
         npc.attributes.strength_modifier = 2;
         npc.attributes.strength_save = 4;
-        
+
         npc.attributes.dexterity = 12;
         npc.attributes.dexterity_modifier = 1;
         npc.attributes.dexterity_save = 3;
@@ -97,54 +97,36 @@ export async function seedNPCs(faker: Faker) {
 
     npc.skills = new NPC_Skills();
         npc.skills.athletics = 4;
-        npc.skills.athleticsAttribute = Attributes.STRENGTH;
-        npc.skills.athleticsProficiencie = ProficiencieLevel.PROFICIENT;
 
         npc.skills.acrobatics = 1;
-        npc.skills.acrobaticsAttribute = Attributes.DEXTERITY;
-        npc.skills.acrobaticsProficiencie = ProficiencieLevel.UNTRAINED;
 
         npc.skills.sleightOfHand = 1;
-        npc.skills.sleightOfHandAttribute = Attributes.DEXTERITY;
-        npc.skills.sleightOfHandProficiencie = ProficiencieLevel.UNTRAINED;
 
         npc.skills.arcana = -4;
-        npc.skills.arcanaAttribute = Attributes.INTELLIGENCE;
-        npc.skills.arcanaProficiencie = ProficiencieLevel.UNTRAINED;
 
         npc.skills.history = -4;
-        npc.skills.historyAttribute = Attributes.INTELLIGENCE;
-        npc.skills.historyProficiencie = ProficiencieLevel.UNTRAINED;
 
         npc.skills.investigation = -4;
-        npc.skills.investigationAttribute = Attributes.INTELLIGENCE;
-        npc.skills.investigationProficiencie = ProficiencieLevel.UNTRAINED;
 
         npc.skills.nature = -4;
-        npc.skills.natureAttribute = Attributes.INTELLIGENCE;
-        npc.skills.natureProficiencie = ProficiencieLevel.UNTRAINED;
 
         npc.skills.nature = -4;
-        npc.skills.natureAttribute = Attributes.INTELLIGENCE;
-        npc.skills.natureProficiencie = ProficiencieLevel.UNTRAINED;
 
         npc.skills.perception = 2;
-        npc.skills.perceptionAttribute = Attributes.WISDOM;
-        npc.skills.perceptionProficiencie = ProficiencieLevel.UNTRAINED;
-    
+
     npc.senses = [];
       const sense1 = new NPC_Senses();
           sense1.type = Senses.DARKVISION;
           sense1.range = 60;
           sense1.unit = units.FT;
         npc.senses.push(sense1);
-      
+
       const sense2 = new NPC_Senses();
           sense2.type = Senses.TREMORSENSE;
           sense2.range = 30;
           sense2.unit = units.FT;
         npc.senses.push(sense2);
-        
+
       const sense3 = new NPC_Senses();
           sense3.type = "Keen Smell";
           sense3.range = 0;

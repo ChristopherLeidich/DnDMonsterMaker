@@ -8,9 +8,8 @@ export async function seedAll() {
   try {
     const testUserExists = await User.findOne({ email: "test@example.local" });
     if (!testUserExists) {
-      // ✅ Nutze userService
       const hashedPassword = await userService.hashPassword("12345");
-      
+
       const testUser = new User({
         username: "TomTest",
         email: "test@example.local",

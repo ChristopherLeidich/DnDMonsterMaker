@@ -10,21 +10,18 @@ logger.info("=== BACKEND STARTED ===");
 
 export async function startServer() {
     try {
-        // 1. Datenbanken initialisieren
         logger.info("Initializing Main Data Source...");
         await MainDataSource.initialize();
         logger.info("Main Data Source initialized!");
 
-        // 2. MongoDB verbinden (warten bis verbunden)
         logger.info("Connecting to MongoDB for User data...");
         await connectMongoDB();
         logger.info("MongoDB for User data connected!");
 
         logger.info("Running seeds...");
-        await seedAll(); // <-- HIER aufrufen
+        await seedAll();
         logger.info("✅ Seeding completed");
 
-        // 3. Server starten
         const app = createApp();
         const PORT = process.env.PORT ? parseInt(process.env.PORT) : 3000;
 

@@ -6,10 +6,8 @@ const startTimestamp = new Date()
   .toISOString()
   .replace(/[:.]/g, "-");
 
-// Logs-Verzeichnis relativ zum aktuellen Arbeitsverzeichnis des Prozesses
 const logsDir = path.resolve(process.cwd(), "logs");
 
-// Debug: prüfe, was im Container ankommt
 console.log("LOGGER INIT", {
   LOGGING: process.env.LOGGING,
   NODE_ENV: process.env.NODE_ENV,
@@ -44,12 +42,10 @@ const logger = winston.createLogger({
   ],
 });
 
-// Console Output nur wenn LOGGING=true
 if (process.env["LOGGING"] === "true") {
   logger.add(new winston.transports.Console());
 }
 
-// Bei "production" nur Warn/Errors loggen
 if (process.env["NODE_ENV"] === "production") {
   logger.level = "warn";
 }

@@ -1,5 +1,4 @@
 import { Entity, PrimaryGeneratedColumn, Column } from "typeorm"
-import { Attributes, ProficiencieLevel } from "./utilitys/enum"
 
 @Entity()
 export class NPC_Skills {
