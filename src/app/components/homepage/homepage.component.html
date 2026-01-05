@@ -25,36 +25,48 @@
     <h2 class="section-title">Why Use Monster Maker?</h2>
     
     <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon">📝</div>
+      <div class="feature-card" (click)="onEasyCreationClick()">
+        <div class="feature-icon">🖋️</div>
         <h3 class="feature-title">Easy Creation</h3>
         <p class="feature-description">
           Intuitive editor with all the fields you need. No confusing menus or complex forms.
         </p>
+        <div class="feature-cta">
+          <span class="cta-text">Start Creating →</span>
+        </div>
       </div>
 
-      <div class="feature-card">
+      <div class="feature-card" (click)="onCompleteStatBlocksClick()">
         <div class="feature-icon">🎲</div>
         <h3 class="feature-title">Complete Stat Blocks</h3>
         <p class="feature-description">
           Professional D&D 5e format with traits, actions, legendary actions, and more.
         </p>
+        <div class="feature-cta">
+          <span class="cta-text">View Demo →</span>
+        </div>
       </div>
 
-      <div class="feature-card">
+      <div class="feature-card" (click)="onSaveAndShareClick()">
         <div class="feature-icon">💾</div>
         <h3 class="feature-title">Save & Share</h3>
         <p class="feature-description">
           Keep all your creations in one place. Edit anytime. Share with your players.
         </p>
+        <div class="feature-cta">
+          <span class="cta-text">Get Started →</span>
+        </div>
       </div>
 
-      <div class="feature-card">
-        <div class="feature-icon">⚡</div>
-        <h3 class="feature-title">Quick Edit</h3>
+      <div class="feature-card feature-card-disabled">
+        <div class="feature-icon">📤</div>
+        <h3 class="feature-title">Import & Export</h3>
         <p class="feature-description">
-          Found a typo? Need to adjust CR? Update your monsters in seconds.
+          Coming Soon: Export your monsters as JSON files and share them with the community.
         </p>
+        <div class="feature-cta">
+          <span class="cta-text">Coming Soon →</span>
+        </div>
       </div>
     </div>
   </section>
@@ -91,16 +103,6 @@
           <button class="btn-primary-small" routerLink="/monster/create">Get Started</button>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="cta-section">
-    <div class="cta-content">
-      <h2 class="cta-title">Ready to Build Your Bestiary?</h2>
-      <p class="cta-description">Join dungeon masters around the world creating custom monsters.</p>
-      <button class="btn-primary-large" routerLink="/monster/create">
-        Start Creating Now
-      </button>
     </div>
   </section>
 
