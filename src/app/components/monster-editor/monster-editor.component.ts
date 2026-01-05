@@ -9,6 +9,7 @@ import { ActionsFormComponent } from './actions-form/actions-form.component';
 import { LegendaryActionsFormComponent } from './legendary-actions-form/legendary-actions-form.component';
 import { MonsterFormBuilderService } from '../../services/monster-form-builder.service';
 import { MonsterDataMapperService } from '../../services/monster-data-mapper.service';
+import { HeaderComponent } from '../header/header.component';
 
 @Component
 (
@@ -20,7 +21,8 @@ import { MonsterDataMapperService } from '../../services/monster-data-mapper.ser
             ReactiveFormsModule,
             TraitsFormComponent,
             ActionsFormComponent,
-            LegendaryActionsFormComponent
+            LegendaryActionsFormComponent,
+            HeaderComponent
         ],
         templateUrl: './monster-editor.component.html',
         styleUrl: './monster-editor.component.scss'
@@ -113,6 +115,10 @@ export class MonsterEditorComponent implements OnInit
             this.isEditMode = true;
             this.monsterId = idParam;
             this.loadMonsterForEdit(idParam);
+        }
+        else
+        {
+            this.isLoading = false;
         }
     }
 

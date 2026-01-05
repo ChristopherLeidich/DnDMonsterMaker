@@ -41,6 +41,7 @@ export class MonsterFormBuilderService
                 intelligence: [10, [Validators.required, Validators.min(1), Validators.max(99)]],
                 wisdom: [10, [Validators.required, Validators.min(1), Validators.max(99)]],
                 charisma: [10, [Validators.required, Validators.min(1), Validators.max(99)]],
+                public: [true],
                 traits: this.formBuilder.array([]),
                 actions: this.formBuilder.array([]),
                 hasLegendaryActions: [false],

@@ -3,12 +3,13 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { NpcService } from '../../services/npc.service';
 import { NPC } from '../../models/npc.interfaces';
+import { HeaderComponent } from '../header/header.component';
 
 @Component
 (
   {
       selector: 'app-monster-list',
-      imports: [CommonModule],
+      imports: [CommonModule, HeaderComponent],
       templateUrl: './monster-list.component.html',
       styleUrl: './monster-list.component.scss'
   }

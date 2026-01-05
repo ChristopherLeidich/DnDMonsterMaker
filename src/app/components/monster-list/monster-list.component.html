@@ -1,9 +1,9 @@
-<div class="monster-list-container">
-  <div class="list-header">
-    <h1>Monster Collection</h1>
-    <p class="subtitle">Browse all creatures from the bestiary</p>
-  </div>
+<app-header 
+  [mainTitle]="'Monster Collection'" 
+  [subTitle]="'Browse all creatures from the bestiary'">
+</app-header>
 
+<div class="monster-list-container">
   <div class="loading-state" *ngIf="isLoading">
     <div class="loading-spinner"></div>
     <p>Loading monsters...</p>
@@ -17,8 +17,8 @@
   <div class="monsters-grid" *ngIf="!isLoading && !errorMessage">
     <div 
       class="monster-card" 
-      *ngFor="let monster of allMonsters"
-    >
+      *ngFor="let monster of allMonsters">
+
       <div class="card-header">
         <div class="header-content" (click)="openMonsterDetail(monster.id)">
           <h2 class="monster-name">{{ monster.name }}</h2>
@@ -28,14 +28,13 @@
           <button 
             class="menu-trigger" 
             (click)="toggleMenu($event, monster.id)"
-            [attr.aria-expanded]="openMenuId === monster.id"
-          >
+            [attr.aria-expanded]="openMenuId === monster.id">
             ⋮
           </button>
           <div 
             class="menu-dropdown" 
-            *ngIf="openMenuId === monster.id"
-          >
+            *ngIf="openMenuId === monster.id">
+            
             <button class="menu-item edit-item" (click)="editMonster($event, monster.id)">
               <span class="menu-icon">✏️</span>
               Edit
