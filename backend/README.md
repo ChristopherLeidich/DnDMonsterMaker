@@ -8,4 +8,5 @@ Steps to run this project:
 
 4. To Start everything simply run `npm run docker:up`
     - To start the docker with log Messages simpliy run `npm run docker:up:loud` instead
+    - To get log data run `npm run docker:logging` instead to create .log files
 5. To remove all Containers ad Volumes run `docker-compose down -v` or `npm run docker:down`
