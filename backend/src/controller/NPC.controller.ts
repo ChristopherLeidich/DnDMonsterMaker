@@ -20,7 +20,6 @@ export const npcController = {
         try {
             const npcRepository = MainDataSource.getRepository(NPC);
             
-            // ✅ createdByUserId ist optional (null wenn nicht eingeloggt)
             const npc = await npcRepository.save({
                 ...req.body,
                 createdByUserId: req.user?.id || null
@@ -41,21 +40,16 @@ logger.info('Legendary Actions in saved NPC:', npc.legendaryActions);
         try {
             let query = MainDataSource.getRepository(NPC).createQueryBuilder('npc');
             
-            // ✅ Nur öffentliche NPCs ODER eigene private NPCs
             if (req.user?.id) {
-                // Eingeloggt: öffentliche + eigene + (Admin/Moderator sehen alle)
                 if (['admin', 'moderator'].includes(req.user?.role || '')) {
-                    // Admin/Moderator sehen ALLE NPCs
                     query = query.orderBy('npc.name', 'ASC');
                 } else {
-                    // Normale User sehen: öffentliche + eigene
                     query = query.where(
                         '(npc.public = true OR npc.createdByUserId = :userId)',
                         { userId: req.user.id }
                     ).orderBy('npc.name', 'ASC');
                 }
-            } else {
-                // Nicht eingeloggt: nur öffentliche
+            } else {    
                 query = query.where('npc.public = true')
                     .orderBy('npc.name', 'ASC');
             }
@@ -77,7 +71,6 @@ logger.info('Legendary Actions in saved NPC:', npc.legendaryActions);
             
             if (!npc) return res.status(404).json({ error: 'Not found' });
             
-            // ✅ Nur prüfen wenn private
             if (!npc.public && npc.createdByUserId !== req.user?.id && !['admin', 'moderator'].includes(req.user?.role || '')) {
                 return res.status(403).json({ error: 'Not authorized to view this NPC' });
             }
@@ -91,8 +84,6 @@ logger.info('Legendary Actions in saved NPC:', npc.legendaryActions);
 
     async update(req: AuthRequest, res: Response) 
     {
-        logger.info('Update NPC at ID:', req.params.id);
-        
         try 
         {
             const npcRepository = MainDataSource.getRepository(NPC);
@@ -101,7 +92,9 @@ logger.info('Legendary Actions in saved NPC:', npc.legendaryActions);
             const legendaryActionsRepository = MainDataSource.getRepository(NPC_Legendary_Actions);
             
             const npcId = req.params.id;
-            
+
+            logger.info('Update NPC at ID:', npcId);
+
             let npc = await npcRepository.findOne({
                 where: { id: npcId },
                 relations: ['attributes', 'speed', 'skills']
@@ -114,7 +107,6 @@ logger.info('Legendary Actions in saved NPC:', npc.legendaryActions);
                 return res.status(403).json({ error: 'Not authorized to update this NPC' });
             }
             
-            // WICHTIG: Zuerst die alten Relations löschen
             await traitsRepository.delete({ npc: { id: npcId } });
             logger.info('✅ Traits deleted');
             
@@ -134,7 +126,6 @@ logger.info('Legendary Actions in saved NPC:', npc.legendaryActions);
             logger.info('Actions to save:', actionsData.length);
             logger.info('Legendary Actions to save:', legendaryActionsData.length);
             
-            // Basis-Daten des NPCs aktualisieren
             npc.name = req.body.name;
             npc.species = req.body.species;
             npc.creatureType = req.body.creatureType;
@@ -157,10 +148,7 @@ logger.info('Legendary Actions in saved NPC:', npc.legendaryActions);
             npc.isSpellcaster = req.body.isSpellcaster;
             npc.hasLegendaryActions = req.body.hasLegendaryActions;
             npc.LegendaryCount = req.body.LegendaryCount;
-            
-            // ⭐ HIER IST DER FIX ⭐
-            // Die gecachten Relations müssen geleert werden, bevor wir den NPC speichern
-            // Sonst speichert TypeORM die alten Relations wieder mit (wegen cascade: true)
+    
             npc.traits = [];
             npc.actions = [];
             npc.legendaryActions = [];
@@ -168,7 +156,6 @@ logger.info('Legendary Actions in saved NPC:', npc.legendaryActions);
             await npcRepository.save(npc);
             logger.info('✅ NPC base data saved (with empty relations)');
             
-            // Jetzt die neuen Relations einzeln speichern
             for (const trait of traitsData) 
             {
                 await traitsRepository.save({
@@ -205,7 +192,6 @@ logger.info('Legendary Actions in saved NPC:', npc.legendaryActions);
             }
             logger.info('✅ Legendary Actions saved');
             
-            // Jetzt den kompletten NPC mit allen neuen Relations laden
             const updatedNPC = await npcRepository.findOne({
                 where: { id: npcId },
                 relations: ['traits', 'actions', 'legendaryActions', 'attributes', 'speed', 'skills', 'senses']
@@ -229,15 +215,14 @@ logger.info('Legendary Actions in saved NPC:', npc.legendaryActions);
             
             const npcId = req.params.id;
 
-            logger.info('Delete NPC at ID:', req.params.id);
+            logger.info('Delete NPC at ID:', npcId);
             
-            // NPC finden
             const npc = await npcRepository.findOne({ where: { id: npcId } });
             if (!npc) {
                 return res.status(404).json({ error: 'NPC not found' });
             }
 
-            // ✅ Authorization Check
+            
             const isOwner = npc.createdByUserId === req.user?.id;
             const isModerator = ['admin', 'moderator'].includes(req.user?.role || '');
 
@@ -246,13 +231,10 @@ logger.info('Legendary Actions in saved NPC:', npc.legendaryActions);
                 return res.status(403).json({ error: 'Not authorized to delete this NPC' });
             }
 
-            // Traits löschen
             await traitsRepository.delete({ npc: { id: npcId } });
             
-            // Actions löschen
             await actionsRepository.delete({ npc: { id: npcId } });
-            
-            // NPC löschen
+           
             const deleteResult = await npcRepository.delete(npcId);
             
             if (deleteResult.affected === 0) {
