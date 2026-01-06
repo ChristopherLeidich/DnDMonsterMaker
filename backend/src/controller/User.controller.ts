@@ -3,7 +3,7 @@ import { Profile, User, UserRole } from '../entity/user_entities/User';
 import { userService } from '../services/userService';
 import jwt from 'jsonwebtoken';
 import logger from '../utils/logger';
-import { profile } from 'console';
+
 
 const JWT_SECRET = process.env['JWT_SECRET'] || 'your-secret-key';
 
@@ -12,13 +12,20 @@ export const userController = {
     try {
 
       const { username, email, password, profile } = req.body;
-      const profileInstance = new Profile({ bio: profile.bio, gender: profile.gender, avatarUrl: profile.avatarUrl });
-
+      
+      const profileData = profile
+        ? {
+            bio: profile.bio,
+            gender: profile.gender,
+            avatarUrl: profile.avatarUrl,
+          }
+        : undefined;
+        
       // ✅ Nutze userService zum Hashen
       const hashedPassword = await userService.hashPassword(password);
 
       const user = new User({
-        username, email, password: hashedPassword, profile: profileInstance
+        username, email, password: hashedPassword, profile: profileData
       });
       await user.save();
 
