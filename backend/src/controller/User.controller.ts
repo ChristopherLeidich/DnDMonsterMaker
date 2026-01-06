@@ -21,7 +21,6 @@ export const userController = {
           }
         : undefined;
         
-      // ✅ Nutze userService zum Hashen
       const hashedPassword = await userService.hashPassword(password);
 
       const user = new User({
@@ -107,7 +106,6 @@ export const userController = {
       if (username) user.username = username;
       if (email) user.email = email;
       if (password) {
-        // ✅ Hash neues Passwort
         user.password = await userService.hashPassword(password);
       }
 
@@ -180,7 +178,6 @@ export const userController = {
         return res.status(401).json({ error: "Benutzer nicht gefunden" });
       }
 
-      // ✅ Nutze userService zum Vergleichen
       const isPasswordValid = await userService.comparePassword(password, user.password);
 
       if (!isPasswordValid) {
