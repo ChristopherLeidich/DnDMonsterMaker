@@ -23,7 +23,7 @@ describe("npcController.create", () => {
     (MainDataSource.getRepository as jest.Mock).mockReturnValue({ save: saveMock });
 
     const req: any = {
-      body: { name: "Goblin" }, // public nicht gesetzt -> Default greift
+      body: { name: "Goblin" }, 
       user: { id: "user-1", username: "Tester" },
     };
 
@@ -73,7 +73,7 @@ describe("npcController.getById", () => {
     await npcController.getById(req, res);
 
     expect(findOneMock).toHaveBeenCalled();
-    // bei Erfolg normalerweise Status 200 -> status nicht (oder mit 200) aufgerufen
+    
     expect(json).toHaveBeenCalledWith(
       expect.objectContaining({
         id: "1",
@@ -99,7 +99,7 @@ describe("npcController.getById", () => {
     await npcController.getById(req, res);
 
     expect(status).toHaveBeenCalledWith(404);
-    expect(json).toHaveBeenCalledWith(expect.any(Object)); // z.B. { error: 'NPC not found' }
+    expect(json).toHaveBeenCalledWith(expect.any(Object)); 
   });
 
   it("verweigert Zugriff (403) auf privaten NPC für fremden User", async () => {
@@ -124,7 +124,7 @@ describe("npcController.getById", () => {
     await npcController.getById(req, res);
 
     expect(status).toHaveBeenCalledWith(403);
-    expect(json).toHaveBeenCalledWith(expect.any(Object)); // z.B. { error: 'Not authorized' }
+    expect(json).toHaveBeenCalledWith(expect.any(Object)); 
   });
 
   it("erlaubt Besitzer Zugriff auf privaten NPC", async () => {

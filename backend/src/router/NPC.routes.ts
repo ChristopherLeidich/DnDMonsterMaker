@@ -8,6 +8,6 @@ npcRoutes.post('/', authMiddleware, npcController.create);
 npcRoutes.get('/', optionalAuthMiddleware, npcController.list);
 npcRoutes.get('/:id', optionalAuthMiddleware, npcController.getById);
 npcRoutes.put('/:id', authMiddleware, npcController.update);
-npcRoutes.delete('/:id', authMiddleware, npcController.delete); // ← Authentifizierung erforderlich
+npcRoutes.delete('/:id', authMiddleware, npcController.delete); 
 
 export { npcRoutes };
