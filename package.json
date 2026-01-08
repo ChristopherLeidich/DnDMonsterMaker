@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:jest": "jest"
   },
   "private": true,
   "dependencies": {
@@ -36,6 +37,8 @@
     "@types/jest": "^30.0.0",
     "baseline-browser-mapping": "^2.9.11",
     "jasmine-core": "~5.6.0",
+    "jest": "^30.2.0",
+    "jest-preset-angular": "^16.0.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",
     "karma-coverage": "~2.2.0",
