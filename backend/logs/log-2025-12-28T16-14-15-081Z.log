@@ -1,0 +1,20 @@
+2025-12-28 16:14:15 [INFO] ==========================================
+2025-12-28 16:14:15 [INFO] NPC CONTROLLER LOADED - VERSION 2.0
+2025-12-28 16:14:15 [INFO] ==========================================
+2025-12-28 16:14:16 [INFO] === BACKEND STARTED ===
+2025-12-28 16:14:16 [INFO] Initializing Main Data Source...
+2025-12-28 16:14:16 [INFO] Main Data Source initialized!
+2025-12-28 16:14:16 [INFO] Connecting to MongoDB for User data...
+2025-12-28 16:14:16 [INFO] Connecting to MongoDB at mongodb://***:***@userdb:27017/userdb?authSource=admin
+2025-12-28 16:14:16 [INFO] MongoDB Database: userdb connected!
+2025-12-28 16:14:16 [INFO] MongoDB for User data connected!
+2025-12-28 16:14:16 [INFO] Running seeds...
+2025-12-28 16:14:16 [INFO] ✅ Test user created
+2025-12-28 16:14:16 [INFO] ✅ NPC Elsa created
+2025-12-28 16:14:16 [INFO] ✅ Seeding completed
+2025-12-28 16:14:16 [INFO] 🚀 Server running on http://localhost:3000
+2025-12-28 16:14:16 [INFO] 📚 User API available at http://localhost:3000/api/users
+2025-12-28 16:14:16 [INFO] 📖 NPC API available at http://localhost:3000/api/npcs/
+2025-12-28 16:14:16 [INFO] 🔍 DebugSetting UserData available at http://localhost:3000/api/users/all
+2025-12-28 16:14:16 [INFO] 💓 Health check at http://localhost:3000/health
+2025-12-28 16:14:16 [INFO] 🚀 Server running on http://localhost:3000

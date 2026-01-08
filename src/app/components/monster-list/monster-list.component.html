@@ -1,0 +1,86 @@
+<app-header 
+  [mainTitle]="'Monster Collection'" 
+  [subTitle]="'Browse all creatures from the bestiary'">
+</app-header>
+
+<div class="monster-list-container">
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="loading-spinner"></div>
+    <p>Loading monsters...</p>
+  </div>
+
+  <div class="error-state" *ngIf="errorMessage && !isLoading">
+    <p class="error-message">{{ errorMessage }}</p>
+    <button class="retry-button" (click)="loadAllMonsters()">Retry</button>
+  </div>
+
+  <div class="monsters-grid" *ngIf="!isLoading && !errorMessage">
+    <div 
+      class="monster-card" 
+      *ngFor="let monster of allMonsters">
+
+      <div class="card-header">
+        <div class="header-content" (click)="openMonsterDetail(monster.id)">
+          <h2 class="monster-name">{{ monster.name }}</h2>
+          <span class="challenge-rating">{{ getChallengeRatingDisplay(monster.challengeRating) }}</span>
+        </div>
+        <div class="card-menu">
+          <button 
+            class="menu-trigger" 
+            (click)="toggleMenu($event, monster.id)"
+            [attr.aria-expanded]="openMenuId === monster.id">
+            ⋮
+          </button>
+          <div 
+            class="menu-dropdown" 
+            *ngIf="openMenuId === monster.id">
+            
+            <button class="menu-item edit-item" (click)="editMonster($event, monster.id)">
+              <span class="menu-icon">✏️</span>
+              Edit
+            </button>
+            <button class="menu-item delete-item" (click)="deleteMonster($event, monster.id)">
+              <span class="menu-icon">🗑️</span>
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-body" (click)="openMonsterDetail(monster.id)">
+        <div class="monster-info-row">
+          <span class="info-label">Type:</span>
+          <span class="info-value">{{ getMonsterTypeAndSize(monster) }}</span>
+        </div>
+
+        <div class="monster-info-row">
+          <span class="info-label">Alignment:</span>
+          <span class="info-value">{{ monster.alignment }}</span>
+        </div>
+
+        <div class="monster-stats">
+          <div class="stat-box">
+            <span class="stat-label">AC</span>
+            <span class="stat-value">{{ monster.armorClass }}</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">HP</span>
+            <span class="stat-value">{{ monster.hitPoints }}</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">XP</span>
+            <span class="stat-value">{{ monster.experiencePoints }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer" (click)="openMonsterDetail(monster.id)">
+        <span class="view-details">View Details →</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && !errorMessage && allMonsters.length === 0">
+    <p>No monsters found in the bestiary.</p>
+  </div>
+</div>

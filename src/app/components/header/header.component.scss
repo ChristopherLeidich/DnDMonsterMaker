@@ -1,0 +1,32 @@
+header 
+{
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #58180d, #7a1f11);
+    width: 100%;
+    text-align: center;
+    gap: 1rem;
+}
+
+body 
+{
+    margin: 0;
+    padding: 0;
+    font-family: 'Open Sans', sans-serif;
+}
+
+#website_title 
+{
+    color: #fdf8ed;
+    font-size: 2.5rem;
+    margin: 0.5rem 0 0 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+#website_subtitle 
+{
+    color: #f9f5e8;
+    font-size: 1.2rem;
+    margin: 0 0 0.5rem 0;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+}
