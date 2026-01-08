@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { AdminpageComponent } from './adminpage.component';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient } from '@angular/common/http';
 
 describe('AdminpageComponent', () => {
   let component: AdminpageComponent;
@@ -8,9 +10,10 @@ describe('AdminpageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AdminpageComponent]
+      imports: [AdminpageComponent],
+      providers: [provideHttpClientTesting(), provideHttpClient()]
     })
-    .compileComponents();
+      .compileComponents();
 
     fixture = TestBed.createComponent(AdminpageComponent);
     component = fixture.componentInstance;
