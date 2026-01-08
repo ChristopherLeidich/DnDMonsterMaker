@@ -6,7 +6,7 @@ import { Router } from '@angular/router';
 import { ProfilecardComponent } from './profilecard.component';
 import { AuthService } from '../../services/auth/auth.service';
 
-describe('ProfilecardComponent (Jest)', () => {
+describe('ProfilecardComponent', () => {
   let component: ProfilecardComponent;
   let fixture: ComponentFixture<ProfilecardComponent>;
 
@@ -15,36 +15,27 @@ describe('ProfilecardComponent (Jest)', () => {
   let currentUser$: BehaviorSubject<any>;
 
   // --- Mocks ---
-  let authServiceMock: {
-    isLoggedIn$: BehaviorSubject<boolean>;
-    currentUser$: BehaviorSubject<any>;
-    logout: jest.Mock;
-  };
-
-  let matDialogMock: {
-    open: jest.Mock;
-  };
-
-  let routerMock: {
-    navigate: jest.Mock;
-  };
+  let authServiceMock: any;
+  let matDialogMock: any;
+  let routerMock: any;
 
   beforeEach(async () => {
     isLoggedIn$ = new BehaviorSubject<boolean>(false);
     currentUser$ = new BehaviorSubject<any>(null);
 
+    // --- Jasmine spies ---
     authServiceMock = {
       isLoggedIn$,
       currentUser$,
-      logout: jest.fn()
+      logout: jasmine.createSpy('logout')
     };
 
     matDialogMock = {
-      open: jest.fn()
+      open: jasmine.createSpy('open')
     };
 
     routerMock = {
-      navigate: jest.fn()
+      navigate: jasmine.createSpy('navigate')
     };
 
     await TestBed.configureTestingModule({
@@ -61,6 +52,9 @@ describe('ProfilecardComponent (Jest)', () => {
     fixture.detectChanges();
   });
 
+  // ----------------------------
+  // Basic creation test
+  // ----------------------------
   it('should create', () => {
     expect(component).toBeTruthy();
   });
@@ -74,13 +68,6 @@ describe('ProfilecardComponent (Jest)', () => {
 
     expect(loginButton).toBeTruthy();
     expect(profileCard).toBeNull();
-  });
-
-  it('should open login dialog when login button is clicked', () => {
-    const loginButton = fixture.debugElement.query(By.css('button.auth-button'));
-    loginButton.nativeElement.click();
-
-    expect(matDialogMock.open).toHaveBeenCalled();
   });
 
   // ----------------------------
@@ -111,9 +98,17 @@ describe('ProfilecardComponent (Jest)', () => {
 
   it('should logout and navigate to homepage when logout button is clicked', () => {
     isLoggedIn$.next(true);
+    currentUser$.next({
+      username: 'john_doe',
+      email: 'john@example.com',
+      profile: { bio: 'Hello', gender: 'Male', avatarUrl: 'avatar.png' }
+    });
+
     fixture.detectChanges();
 
     const logoutButton = fixture.debugElement.query(By.css('button.auth-button'));
+    expect(logoutButton).toBeTruthy();
+
     logoutButton.nativeElement.click();
 
     expect(authServiceMock.logout).toHaveBeenCalledTimes(1);

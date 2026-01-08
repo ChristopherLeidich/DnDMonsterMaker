@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { MonsterListComponent } from './monster-list.component';
+import { provideHttpClient } from '@angular/common/http';
 
 describe('MonsterListComponent', () => {
   let component: MonsterListComponent;
@@ -8,9 +9,10 @@ describe('MonsterListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MonsterListComponent]
+      imports: [MonsterListComponent],
+      providers: [provideHttpClientTesting(), provideHttpClient()]
     })
-    .compileComponents();
+      .compileComponents();
 
     fixture = TestBed.createComponent(MonsterListComponent);
     component = fixture.componentInstance;
