@@ -1,5 +1,6 @@
 import { npcController } from "./NPC.controller";
 import { MainDataSource } from "../data-source";
+import logger from "../utils/logger";
 
 jest.mock("../data-source", () => ({
   MainDataSource: {

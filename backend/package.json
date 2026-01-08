@@ -60,6 +60,7 @@
     "docker:logs": "docker-compose logs -f",
     "docker:rebuild": "docker-compose up -d --build",
     "docker:logging": "docker-compose logs backend",
-    "test": "jest"
+    "test:loud": "jest",
+    "test": "jest --silent"
   }
 }
