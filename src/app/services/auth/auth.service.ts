@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, map, Observable, tap } from 'rxjs';
+import { BehaviorSubject, map, Observable, tap, switchMap } from 'rxjs';
 import { UserData, LoginResponse } from '../../models/userdata.model';
 
 @Injectable({ providedIn: 'root' })
@@ -21,12 +21,25 @@ export class AuthService {
     }
   }
 
-  login(username: string, password: string): Observable<LoginResponse> {
+  login(username: string, password: string): Observable<LoginResponse> 
+  {
     return this.http.post<LoginResponse>(`${this.API}/login`, { username, password }).pipe(
-      tap(res => {
-        localStorage.setItem(this.TOKEN_KEY, res.token);
-        localStorage.setItem(this.USER_KEY, JSON.stringify(res.user));
-        this.userSubject.next(res.user);
+      tap(loginResponse => 
+      {
+        localStorage.setItem(this.TOKEN_KEY, loginResponse.token);
+      }),
+      switchMap(loginResponse => 
+      {
+        return this.http.get<UserData>(`${this.API}/me`, {
+          headers: { Authorization: `Bearer ${loginResponse.token}` }
+        }).pipe(
+          tap(fullUserData => 
+          {
+            localStorage.setItem(this.USER_KEY, JSON.stringify(fullUserData));
+            this.userSubject.next(fullUserData);
+          }),
+          map(() => loginResponse)
+        );
       })
     );
   }

@@ -1,8 +1,8 @@
 export type UserRole = 'user' | 'admin' | 'moderator';
 
 export interface UserProfile {
-    gender: string;
-    bio: string;
+    gender?: string;
+    bio?: string;
     avatarUrl?: string;
 }
 
@@ -11,7 +11,7 @@ export interface UserData {
     username: string;
     email: string;
     role: UserRole;
-    profile: UserProfile;
+    profile?: UserProfile;
 }
 
 export interface LoginResponse {

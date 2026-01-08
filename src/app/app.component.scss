@@ -1,26 +1,49 @@
-.sidenav {
+.sidenav 
+{
     width: 250px;
     background-color: #282829e1;
     border-radius: 0px;
+
+    mat-toolbar 
+    {
+        background: linear-gradient(90deg, #58180d 0%, #9c2b1b 50%, #58180d 100%) !important;
+        color: white;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
 }
 
-.sidenav-content {
+.sidenav-content 
+{
     background-color: #424242e1;
     padding: 20px;
 }
 
-.spacer {
+.spacer 
+{
     flex: 1 1 auto;
 }
 
-.outer-button {
-    display: flex;
-    justify-content: flex-end;
-    position: absolute;
-    background: transparent;
+.floating-burger-button 
+{
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1000;
+    background: #58180d !important;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(88, 24, 13, 0.4);
+    transition: all 0.3s ease;
 }
 
-#sidenav_title {
+.floating-burger-button:hover 
+{
+    background: #7a1f11 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(88, 24, 13, 0.5);
+}
+
+#sidenav_title 
+{
     text-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
     font-weight: bold;
     font-size: 20px;
