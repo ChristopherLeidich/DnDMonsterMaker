@@ -1,4 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
+import * as bcrypt from 'bcryptjs';
 import { IsEmail } from "class-validator"
 
 export enum UserRole {
@@ -88,5 +89,8 @@ export const UserSchema: Schema<IUser> = new Schema<IUser>(
     }
 );
 
+UserSchema.methods.comparePassword = async function (candidatePassword: string): Promise<boolean> {
+    return bcrypt.compare(candidatePassword, this.password);
+};
+
 export const User = mongoose.model<IUser>('User', UserSchema);
-export const Profile = mongoose.model<IProfile>('Profile', ProfileSchema);
