@@ -97,21 +97,13 @@ export async function seedNPCs(faker: Faker) {
 
     npc.skills = new NPC_Skills();
         npc.skills.athletics = 4;
-
         npc.skills.acrobatics = 1;
-
         npc.skills.sleightOfHand = 1;
-
         npc.skills.arcana = -4;
-
         npc.skills.history = -4;
-
         npc.skills.investigation = -4;
-
         npc.skills.nature = -4;
-
         npc.skills.nature = -4;
-
         npc.skills.perception = 2;
 
     npc.senses = [];

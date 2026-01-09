@@ -34,7 +34,6 @@ export class LoginComponent implements OnInit {
   errorMessage = '';
   loading: boolean = false;
 
-  // dialogRef = inject(MatDialogRef);
   dialog = inject(MatDialog);
   auth = inject(AuthService);
   data = inject<DialogData>(MAT_DIALOG_DATA);
@@ -73,7 +72,7 @@ export class LoginComponent implements OnInit {
 
     this.auth.login(this.username, this.password).subscribe({
       next: () => {
-        this.dialogRef.close();    // login successful → close dialog
+        this.dialogRef.close();
         this.router.navigate(['homepage']);
       },
       error: (err) => {

@@ -1,93 +1,182 @@
-#profile_container {
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap');
+
+#profile_container 
+{
     padding: 20px;
-    background: linear-gradient(135deg, #8e7b58, #bda06f);
+    background: transparent;
     display: flex;
     justify-content: center;
 }
 
-/* Floating card */
-.profile-card {
+.auth-button 
+{
+    background: #58180d !important;
+    color: white !important;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 12px rgba(88, 24, 13, 0.3);
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+.auth-button:hover 
+{
+    background: #7a1f11 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(88, 24, 13, 0.4);
+}
+
+.profile-card 
+{
     width: 100%;
     max-width: 360px;
-    border-radius: 20px;
-    padding: 20px;
-
-    background: #b6a48a;
-    backdrop-filter: blur(12px);
-
-    box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.25);
-
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 12px;
+    padding: 1.5rem;
+    background: linear-gradient(to bottom, #fdf8ed 0%, #f9f5e8 100%);
+    border: 2px solid #9c2b1b;
+    box-shadow: 
+        0 0 0 1px #9c2b1b,
+        0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    font-family: 'Noto Sans', sans-serif;
 }
 
-.profile-card:hover {
-    transform: translateY(-2px);
-    box-shadow:
-        0 14px 40px rgba(0, 0, 0, 0.3);
+.profile-card::before 
+{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #58180d 0%, #9c2b1b 50%, #58180d 100%);
+    border-radius: 12px 12px 0 0;
 }
 
-/* Header */
-.profile-header {
+.profile-card:hover 
+{
+    transform: translateY(-4px);
+    box-shadow: 
+        0 0 0 1px #9c2b1b,
+        0 8px 24px rgba(156, 43, 27, 0.3);
+}
+
+.profile-header 
+{
     display: flex;
     align-items: center;
     gap: 16px;
     margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #9c2b1b;
 }
 
-/* Avatar */
-.avatar {
-    width: 56px;
-    height: 56px;
+.avatar 
+{
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
     object-fit: cover;
-
-    border: 2px solid white;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    border: 3px solid #58180d;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
 }
 
-/* Text */
-.profile-text h3 {
-    margin: 0;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: #2c2c2c;
+.profile-card:hover .avatar 
+{
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(88, 24, 13, 0.3);
 }
 
-.profile-text p {
-    margin: 2px 0 0;
+.profile-text 
+{
+    flex: 1;
+}
+
+.profile-text mat-card-title 
+{
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #58180d;
+    margin: 0 0 0.25rem 0;
+    line-height: 1.2;
+}
+
+.profile-text mat-card-subtitle 
+{
     font-size: 0.85rem;
-    color: #666;
+    color: #5a6c7d;
+    margin: 0;
+    font-style: italic;
 }
 
-/* Body */
-.profile-body {
+.profile-body 
+{
+    margin-top: 12px;
     font-size: 0.9rem;
-    color: #444;
-    line-height: 1.4;
+    color: #3a3a3a;
+    line-height: 1.5;
 }
 
-/* Actions */
-.profile-actions {
+.profile-body p 
+{
+    margin: 0.5rem 0;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.profile-body p::before 
+{
+    content: '•';
+    color: #58180d;
+    font-weight: 700;
+}
+
+.profile-actions 
+{
     margin-top: 16px;
+    padding-top: 12px;
+    border-top: 2px solid #e0d5c7;
     display: flex;
     justify-content: flex-end;
 }
 
-.auth-button {
-    background-color: #ffffff !important;
-    color: #333 !important;
-
-    border-radius: 999px; // pill shape
+.profile-actions .auth-button 
+{
     padding: 8px 20px;
+    font-size: 0.9rem;
+}
 
-    font-weight: 500;
-    letter-spacing: 0.3px;
+@media (max-width: 768px) 
+{
+    #profile_container 
+    {
+        padding: 12px;
+    }
 
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-    transition: all 0.25s ease;
+    .profile-card 
+    {
+        max-width: 100%;
+    }
 
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+    .avatar 
+    {
+        width: 56px;
+        height: 56px;
+    }
+
+    .profile-text mat-card-title 
+    {
+        font-size: 1.1rem;
+    }
 }

@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { Profile, User, UserRole } from '../entity/user_entities/User';
+import { IProfile, User, UserRole } from '../entity/user_entities/User';
 import { userService } from '../services/userService';
 import jwt from 'jsonwebtoken';
 import logger from '../utils/logger';
@@ -196,7 +196,8 @@ export const userController = {
           id: user._id,
           username: user.username,
           email: user.email,
-          role: user.role
+          role: user.role,
+          profile: user.profile || { bio: '', gender: '', avatarUrl: 'favicon.ico' }
         }
       });
     } catch (err) {
