@@ -26,7 +26,6 @@ export class ProfilecardComponent {
   private auth = inject(AuthService);
   private dialog = inject(MatDialog);
 
-  /** Reactive streams */
   currentUser$ = this.auth.currentUser$;
   isLoggedIn$ = this.auth.isLoggedIn$;
 

@@ -54,6 +54,12 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
-## Additional Resources
+## Backend
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+To Start everything simply run `npm run docker:up`
+
+- To start the docker with log Messages simpliy run `npm run docker:up:loud` instead
+- To get log data run `npm run docker:logging` instead to create .log files
+- To run Tests in backend run `npm test`
+
+To remove all Containers ad Volumes run `docker-compose down -v` or `npm run docker:down`
