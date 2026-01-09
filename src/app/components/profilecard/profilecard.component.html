@@ -1,12 +1,9 @@
 <div id="profile_container">
-
-    <!-- NOT LOGGED IN -->
     <button *ngIf="!(isLoggedIn$ | async)" mat-raised-button class="auth-button" color="primary" (click)="openLogin()">
         <mat-icon>login</mat-icon>
         Login
     </button>
 
-    <!-- LOGGED IN -->
     <mat-card *ngIf="isLoggedIn$ | async" class="profile-card">
         <ng-container *ngIf="currentUser$ | async as currentUser">
 
@@ -31,8 +28,6 @@
             <mat-card-actions class="profile-actions">
                 <button mat-button class="auth-button" (click)="logout()">Logout</button>
             </mat-card-actions>
-
         </ng-container>
     </mat-card>
-
 </div>

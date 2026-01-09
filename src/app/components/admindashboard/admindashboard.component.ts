@@ -8,11 +8,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-//import { LoginComponent } from "../login/login.component";
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { FormsModule } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
 import { UserdataService } from '../../services/userdata.service';
 import { UserData } from '../../models/userdata.model';
 import { AuthService } from '../../services/auth/auth.service';
@@ -72,8 +70,6 @@ export class AdmindashboardComponent {
 
   copyToClipboard(text: string) {
     navigator.clipboard.writeText(text).then(() => {
-      // Optional: Feedback für den User
-      // z.B. Snackbar oder alert('Kopiert!')
     });
   }
 
@@ -84,7 +80,7 @@ export class AdmindashboardComponent {
   updateRole(user: UserData, newRole: UserRole) {
     this.userservices.updateUserRole(user.id || user.id!, newRole).subscribe({
       next: (updatedUser) => {
-        user.role = updatedUser.role; // instant UI update
+        user.role = updatedUser.role;
       },
       error: () => {
         this.snackBar.open('Failed to update role', 'Close', {
@@ -95,9 +91,6 @@ export class AdmindashboardComponent {
   }
 
   onLogout(): void {
-    //this.authService.logout();
-    // Optional: Seite neu laden oder zur Login-Seite navigieren
     window.location.reload();
-    // oder: this.router.navigate(['/login']);
   }
 }

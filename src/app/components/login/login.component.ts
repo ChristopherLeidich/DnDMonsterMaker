@@ -6,7 +6,6 @@ import { MatDialog, MatDialogRef, MatDialogModule, MAT_DIALOG_DATA } from '@angu
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
-
 import { RegisterComponent } from '../register/register.component';
 import { AuthService } from '../../services/auth/auth.service';
 
@@ -34,7 +33,6 @@ export class LoginComponent implements OnInit {
   errorMessage = '';
   loading: boolean = false;
 
-  // dialogRef = inject(MatDialogRef);
   dialog = inject(MatDialog);
   auth = inject(AuthService);
   data = inject<DialogData>(MAT_DIALOG_DATA);
@@ -42,11 +40,9 @@ export class LoginComponent implements OnInit {
   constructor(
     private router: Router,
     private dialogRef: MatDialogRef<LoginComponent>
-  ) {
-  }
+  ) {}
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   onClose(): void {
     this.dialogRef.close();
@@ -73,7 +69,7 @@ export class LoginComponent implements OnInit {
 
     this.auth.login(this.username, this.password).subscribe({
       next: () => {
-        this.dialogRef.close();    // login successful → close dialog
+        this.dialogRef.close();
         this.router.navigate(['homepage']);
       },
       error: (err) => {

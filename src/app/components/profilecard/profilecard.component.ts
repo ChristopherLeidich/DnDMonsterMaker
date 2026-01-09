@@ -1,4 +1,3 @@
-
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
@@ -26,7 +25,6 @@ export class ProfilecardComponent {
   private auth = inject(AuthService);
   private dialog = inject(MatDialog);
 
-  /** Reactive streams */
   currentUser$ = this.auth.currentUser$;
   isLoggedIn$ = this.auth.isLoggedIn$;
 

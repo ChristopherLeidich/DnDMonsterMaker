@@ -65,56 +65,22 @@ export interface NPCSkills
 {
     id: string;
     athletics: number;
-    athleticsAttribute: Attributes;
-    athleticsProficiencie: ProficiencyLevel;
     acrobatics: number;
-    acrobaticsAttribute: Attributes;
-    acrobaticsProficiencie: ProficiencyLevel;
     sleightOfHand: number;
-    sleightOfHandAttribute: Attributes;
-    sleightOfHandProficiencie: ProficiencyLevel;
     arcana: number;
-    arcanaAttribute: Attributes;
-    arcanaProficiencie: ProficiencyLevel;
     history: number;
-    historyAttribute: Attributes;
-    historyProficiencie: ProficiencyLevel;
     investigation: number;
-    investigationAttribute: Attributes;
-    investigationProficiencie: ProficiencyLevel;
     nature: number;
-    natureAttribute: Attributes;
-    natureProficiencie: ProficiencyLevel;
     religion: number;
-    religionAttribute: Attributes;
-    religionProficiencie: ProficiencyLevel;
     animalHandling: number;
-    animalHandlingAttribute: Attributes;
-    animalHandlingProficiencie: ProficiencyLevel;
     insight: number;
-    insightAttribute: Attributes;
-    insightProficiencie: ProficiencyLevel;
     medicine: number;
-    medicineAttribute: Attributes;
-    medicineProficiencie: ProficiencyLevel;
     perception: number;
-    perceptionAttribute: Attributes;
-    perceptionProficiencie: ProficiencyLevel;
     survival: number;
-    survivalAttribute: Attributes;
-    survivalProficiencie: ProficiencyLevel;
     deception: number;
-    deceptionAttribute: Attributes;
-    deceptionProficiencie: ProficiencyLevel;
     intimidation: number;
-    intimidationAttribute: Attributes;
-    intimidationProficiencie: ProficiencyLevel;
     performance: number;
-    performanceAttribute: Attributes;
-    performanceProficiencie: ProficiencyLevel;
     persuasion: number;
-    persuasionAttribute: Attributes;
-    persuasionProficiencie: ProficiencyLevel;
 }
 
 export interface NPCSenses 

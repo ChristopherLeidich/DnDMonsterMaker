@@ -10,11 +10,9 @@ describe('ProfilecardComponent', () => {
   let component: ProfilecardComponent;
   let fixture: ComponentFixture<ProfilecardComponent>;
 
-  // --- Reactive streams ---
   let isLoggedIn$: BehaviorSubject<boolean>;
   let currentUser$: BehaviorSubject<any>;
 
-  // --- Mocks ---
   let authServiceMock: any;
   let matDialogMock: any;
   let routerMock: any;
@@ -23,7 +21,6 @@ describe('ProfilecardComponent', () => {
     isLoggedIn$ = new BehaviorSubject<boolean>(false);
     currentUser$ = new BehaviorSubject<any>(null);
 
-    // --- Jasmine spies ---
     authServiceMock = {
       isLoggedIn$,
       currentUser$,
@@ -52,16 +49,10 @@ describe('ProfilecardComponent', () => {
     fixture.detectChanges();
   });
 
-  // ----------------------------
-  // Basic creation test
-  // ----------------------------
   it('should create', () => {
     expect(component).toBeTruthy();
   });
 
-  // ----------------------------
-  // LOGGED OUT
-  // ----------------------------
   it('should show login button when not logged in', () => {
     const loginButton = fixture.debugElement.query(By.css('button.auth-button'));
     const profileCard = fixture.debugElement.query(By.css('mat-card'));
@@ -70,9 +61,6 @@ describe('ProfilecardComponent', () => {
     expect(profileCard).toBeNull();
   });
 
-  // ----------------------------
-  // LOGGED IN
-  // ----------------------------
   it('should show profile card with user data when logged in', () => {
     isLoggedIn$.next(true);
     currentUser$.next({
